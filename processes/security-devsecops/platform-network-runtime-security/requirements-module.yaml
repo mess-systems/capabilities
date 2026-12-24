@@ -1,0 +1,78 @@
+# Манифест модуля M-RUNTIME-SEC «Безопасность платформ, сетей и среды исполнения».
+# Требования описаны в requirements/T-<DOM>-NNN.md в формате каталога mess-systems/requirements.
+# Режимы принятия те же, что в adoption.yaml репозитория requirements: inherit, refine, waive.
+
+id: M-RUNTIME-SEC
+title: 'Безопасность платформ, сетей и среды исполнения'
+domain: security-devsecops
+metamodel: archimate-4
+status: draft
+owner: role-security-engineers
+
+requirements:
+  catalog: https://github.com/mess-systems/requirements
+  release: 0.1.0
+  reused:
+    - {id: T-ADLC-001, title: Ограничение сетевого выхода сред исполнения агентов, stage: 1}
+    - {id: T-ADLC-002, title: Исполнение агентов без доступа к управлению контейнерами хоста, stage: 1}
+  new:
+    - {id: T-NET-001, file: requirements/T-NET-001.md, stage: 1}
+    - {id: T-NET-002, file: requirements/T-NET-002.md, stage: 3}
+    - {id: T-SEC-017, file: requirements/T-SEC-017.md, stage: 1}
+    - {id: T-SEC-018, file: requirements/T-SEC-018.md, stage: 2}
+    - {id: T-SEC-019, file: requirements/T-SEC-019.md, stage: 2}
+
+proposed_set:
+  id: runtime-security-baseline
+  kind: set
+  title: 'Безопасность платформ, сетей и runtime'
+  items: [T-ADLC-001, T-ADLC-002, T-NET-001, T-NET-002, T-SEC-017, T-SEC-018, T-SEC-019]
+
+motivation:
+  stakeholders: [stk-plat, stk-sec]
+  drivers: [drv-flat, drv-cfg]
+  goals: [goal-seg, goal-hard]
+  requirement_links:
+    req-seg: T-NET-001
+    req-mtls: T-NET-002
+    req-hard: T-SEC-017
+    req-rt: T-SEC-018
+    req-edge: T-SEC-019
+    req-egress: T-ADLC-001
+    req-nodock: {requirement: T-ADLC-002, requirementKind: constraint}
+
+groupings:
+  - id: runtime-workloads
+    title: Продуктивные рабочие нагрузки
+    membership: 'контейнеры, виртуальные машины и песочницы в продуктиве'
+    attach:
+      - {id: T-NET-001, mode: inherit}
+      - {id: T-SEC-017, mode: inherit}
+      - {id: T-SEC-018, mode: inherit}
+
+inheritance_rules:
+  - Требование привязывается к группировке связью Aggregation от группировки к Requirement.
+  - Вложенная группировка наследует требования родительской; циклы запрещены.
+  - Элемент в нескольких группировках получает объединение требований без дублей.
+  - Действующие требования вычисляются, в элемент не копируются; для каждого видно источник (группировка и модуль).
+  - Исключение или уточнение задаётся только через adoption.yaml проекта (waive с причиной, владельцем и сроком пересмотра; refine со ссылкой by).
+  - Изменение членства или привязки, предложенное агентом, применяется только после принятия proposal человеком.
+
+standards:
+  - {standard: NIST CSF 2.0, ids: [PR.PS, PR.IR]}
+  - {standard: OWASP SAMM v2.2.0, ids: [Environment Management, Operational Management]}
+  - {standard: DevSecOps Assessment Framework, ids: [T-PROD-NETWORK, T-PROD-RUN]}
+
+mappings:
+  - framework: NIST CSF 2.0
+    url: https://www.nist.gov/cyberframework
+    ids: [PR.PS, PR.IR]
+  - framework: OWASP SAMM v2.2.0
+    url: https://owaspsamm.org/model/
+    ids: [Environment Management, Operational Management]
+  - framework: DevSecOps Assessment Framework
+    url: https://github.com/Jet-Security-Team/DevSecOps-Assessment-Framework
+    license: Beer-Ware Revision 42
+    ids: [T-PROD-NETWORK, T-PROD-RUN]
+
+reference_model: reference-model.arch.json

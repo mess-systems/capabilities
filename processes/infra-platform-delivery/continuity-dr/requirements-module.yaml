@@ -1,0 +1,74 @@
+# Манифест модуля M-CONTINUITY «Непрерывность ИТ-услуг и аварийное восстановление».
+# Требования описаны в requirements/T-<DOM>-NNN.md в формате каталога mess-systems/requirements.
+# Режимы принятия те же, что в adoption.yaml репозитория requirements: inherit, refine, waive.
+
+id: M-CONTINUITY
+title: Непрерывность ИТ-услуг и аварийное восстановление
+domain: infra-platform-delivery
+metamodel: archimate-4
+status: draft
+owner: role-continuity-manager
+
+requirements:
+  catalog: https://github.com/mess-systems/requirements
+  release: 0.1.0
+  reused:
+    - {id: T-INFRA-001, title: Отказоустойчивое развёртывание в Kubernetes, stage: 2}
+  new:
+    - {id: T-INFRA-005, file: requirements/T-INFRA-005.md, stage: 1}
+    - {id: T-INFRA-006, file: requirements/T-INFRA-006.md, stage: 1}
+    - {id: T-INFRA-007, file: requirements/T-INFRA-007.md, stage: 2}
+    - {id: T-INFRA-008, file: requirements/T-INFRA-008.md, stage: 2}
+
+proposed_set:
+  id: continuity-dr-baseline
+  kind: set
+  title: Непрерывность ИТ-услуг и DR
+  items: [T-INFRA-001, T-INFRA-005, T-INFRA-006, T-INFRA-007, T-INFRA-008]
+
+motivation:
+  stakeholders: [stk-bcm, stk-ops, stk-biz]
+  drivers: [drv-ransom, drv-untested]
+  goals: [goal-rto, goal-immutable]
+  requirement_links:
+    req-rto: T-INFRA-005
+    req-bkp: T-INFRA-006
+    req-drill: T-INFRA-007
+    req-drp: T-INFRA-008
+    req-ha: T-INFRA-001
+
+groupings:
+  - id: mission-critical-systems
+    title: Бизнес-критичные системы
+    membership: 'системы, длительный простой которых наносит существенный ущерб'
+    attach:
+      - {id: T-INFRA-005, mode: inherit}
+      - {id: T-INFRA-006, mode: inherit}
+      - {id: T-INFRA-007, mode: inherit}
+      - {id: T-INFRA-008, mode: inherit}
+
+inheritance_rules:
+  - Требование привязывается к группировке связью Aggregation от группировки к Requirement.
+  - Вложенная группировка наследует требования родительской; циклы запрещены.
+  - Элемент в нескольких группировках получает объединение требований без дублей.
+  - Действующие требования вычисляются, в элемент не копируются; для каждого видно источник (группировка и модуль).
+  - Исключение или уточнение задаётся только через adoption.yaml проекта (waive с причиной, владельцем и сроком пересмотра; refine со ссылкой by).
+  - Изменение членства или привязки, предложенное агентом, применяется только после принятия proposal человеком.
+
+standards:
+  - {standard: COBIT 7, ids: [DSS04]}
+  - {standard: ITIL (Version 5) / ITIL 4, ids: [Service continuity management]}
+  - {standard: NIST CSF 2.0, ids: [PR.IR, RC.RP]}
+
+mappings:
+  - framework: COBIT 7
+    url: https://www.isaca.org/resources/cobit
+    ids: [DSS04]
+  - framework: ITIL (Version 5) / ITIL 4
+    url: https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154
+    ids: [Service continuity management]
+  - framework: NIST CSF 2.0
+    url: https://www.nist.gov/cyberframework
+    ids: [PR.IR, RC.RP]
+
+reference_model: reference-model.arch.json

@@ -1,0 +1,81 @@
+# Манифест модуля M-SUPPLY-CHAIN «Безопасность цепочки поставок, зависимостей и артефактов».
+# Требования описаны в requirements/T-<DOM>-NNN.md в формате каталога mess-systems/requirements.
+# Режимы принятия те же, что в adoption.yaml репозитория requirements: inherit, refine, waive.
+
+id: M-SUPPLY-CHAIN
+title: 'Безопасность цепочки поставок, зависимостей и артефактов'
+domain: security-devsecops
+metamodel: archimate-4
+status: draft
+owner: role-security-engineers
+
+requirements:
+  catalog: https://github.com/mess-systems/requirements
+  release: 0.1.0
+  reused:
+    - {id: T-IAM-025, title: Краткоживущие токены автоматизации с привязкой к источнику, stage: 2}
+    - {id: T-IAM-027, title: Секреты не попадают в репозитории и образы, stage: 1}
+  new:
+    - {id: T-SDLC-009, file: requirements/T-SDLC-009.md, stage: 2}
+    - {id: T-SDLC-010, file: requirements/T-SDLC-010.md, stage: 3}
+    - {id: T-SDLC-011, file: requirements/T-SDLC-011.md, stage: 1}
+    - {id: T-SDLC-012, file: requirements/T-SDLC-012.md, stage: 2}
+
+proposed_set:
+  id: supply-chain-baseline
+  kind: set
+  title: Безопасность цепочки поставок и артефактов
+  items: [T-IAM-025, T-IAM-027, T-SDLC-009, T-SDLC-010, T-SDLC-011, T-SDLC-012]
+
+motivation:
+  stakeholders: [stk-sec, stk-plat, stk-dev]
+  drivers: [drv-poison, drv-tamper]
+  goals: [goal-trust, goal-prov, goal-build]
+  requirement_links:
+    req-sbom: T-SDLC-009
+    req-sign: T-SDLC-010
+    req-deps: T-SDLC-011
+    req-build: T-SDLC-012
+    req-tok: T-IAM-025
+    req-nosec: {requirement: T-IAM-027, requirementKind: constraint}
+
+groupings:
+  - id: artifact-pipelines
+    title: Конвейеры и реестры артефактов
+    membership: 'реестры контейнеров, пакетов и сборочные линии релизов'
+    attach:
+      - {id: T-SDLC-009, mode: inherit}
+      - {id: T-SDLC-010, mode: inherit}
+      - {id: T-SDLC-011, mode: inherit}
+      - {id: T-SDLC-012, mode: inherit}
+
+inheritance_rules:
+  - Требование привязывается к группировке связью Aggregation от группировки к Requirement.
+  - Вложенная группировка наследует требования родительской; циклы запрещены.
+  - Элемент в нескольких группировках получает объединение требований без дублей.
+  - Действующие требования вычисляются, в элемент не копируются; для каждого видно источник (группировка и модуль).
+  - Исключение или уточнение задаётся только через adoption.yaml проекта (waive с причиной, владельцем и сроком пересмотра; refine со ссылкой by).
+  - Изменение членства или привязки, предложенное агентом, применяется только после принятия proposal человеком.
+
+standards:
+  - {standard: NIST CSF 2.0, ids: [GV.SC]}
+  - {standard: NIST SSDF 1.1, ids: [PO.3, PS.2, PS.3]}
+  - {standard: OWASP SAMM v2.2.0, ids: [Secure Build]}
+  - {standard: DevSecOps Assessment Framework, ids: [T-ADI-DEP, T-ADI-ART, T-DEV-BLD, T-DEV-SCM, T-DEV-CICD, T-CODE-IMG, T-CODE-DOCKERFS]}
+
+mappings:
+  - framework: NIST CSF 2.0
+    url: https://www.nist.gov/cyberframework
+    ids: [GV.SC]
+  - framework: NIST SSDF 1.1
+    url: https://csrc.nist.gov/projects/ssdf
+    ids: [PO.3, PS.2, PS.3]
+  - framework: OWASP SAMM v2.2.0
+    url: https://owaspsamm.org/model/
+    ids: [Secure Build]
+  - framework: DevSecOps Assessment Framework
+    url: https://github.com/Jet-Security-Team/DevSecOps-Assessment-Framework
+    license: Beer-Ware Revision 42
+    ids: [T-ADI-DEP, T-ADI-ART, T-DEV-BLD, T-DEV-SCM, T-DEV-CICD, T-CODE-IMG, T-CODE-DOCKERFS]
+
+reference_model: reference-model.arch.json

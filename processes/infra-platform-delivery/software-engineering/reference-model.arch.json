@@ -1,0 +1,880 @@
+{
+  "$schema": "https://mess.systems/schemas/linked-workspace/archjson/1.json",
+  "name": "M-SW-ENG Разработка ПО и инженерные практики: типовое решение",
+  "elements": [
+    {
+      "id": "stk-dev",
+      "type": "STAKEHOLDER",
+      "name": "Разработчики"
+    },
+    {
+      "id": "stk-lead",
+      "type": "STAKEHOLDER",
+      "name": "Тимлиды и архитекторы"
+    },
+    {
+      "id": "drv-merge",
+      "type": "DRIVER",
+      "name": "Долгие ветки порождают сложные конфликты и отложенные дефекты"
+    },
+    {
+      "id": "drv-debt",
+      "type": "DRIVER",
+      "name": "Накопленный техдолг снижает скорость изменений"
+    },
+    {
+      "id": "asm-sw",
+      "type": "ASSESSMENT",
+      "name": "Зрелость инженерных практик"
+    },
+    {
+      "id": "goal-vc",
+      "type": "GOAL",
+      "name": "Все исходные коды, конфигурации и схемы хранятся под контролем версий"
+    },
+    {
+      "id": "goal-qual",
+      "type": "GOAL",
+      "name": "Изменения проходят короткий цикл ревью и поддерживают сопровождаемость кода"
+    },
+    {
+      "id": "out-branch",
+      "type": "OUTCOME",
+      "name": "Короткие ветки разработки"
+    },
+    {
+      "id": "out-review",
+      "type": "OUTCOME",
+      "name": "Обязательное ревью изменений"
+    },
+    {
+      "id": "prn-small",
+      "type": "PRINCIPLE",
+      "name": "Небольшие проверяемые изменения сливаются ежедневно"
+    },
+    {
+      "id": "prn-repo",
+      "type": "PRINCIPLE",
+      "name": "Всё, что нужно для сборки и запуска, версионируется в репозитории"
+    },
+    {
+      "id": "req-vc",
+      "type": "REQUIREMENT",
+      "name": "Контроль версий и защита веток",
+      "properties": {
+        "requirementId": "T-SDLC-001"
+      }
+    },
+    {
+      "id": "req-review",
+      "type": "REQUIREMENT",
+      "name": "Обязательное код-ревью",
+      "properties": {
+        "requirementId": "T-SDLC-002"
+      }
+    },
+    {
+      "id": "req-tbd",
+      "type": "REQUIREMENT",
+      "name": "Короткие ветки (trunk-based)",
+      "properties": {
+        "requirementId": "T-SDLC-003"
+      }
+    },
+    {
+      "id": "req-maint",
+      "type": "REQUIREMENT",
+      "name": "Сопровождаемость и техдолг",
+      "properties": {
+        "requirementId": "T-SDLC-004"
+      }
+    },
+    {
+      "id": "req-hooks",
+      "type": "REQUIREMENT",
+      "name": "Конфигурация и хуки из репозитория",
+      "properties": {
+        "requirementId": "T-ADLC-003"
+      }
+    },
+    {
+      "id": "role-dev",
+      "type": "ROLE",
+      "name": "Разработчик"
+    },
+    {
+      "id": "role-reviewer",
+      "type": "ROLE",
+      "name": "Владелец кода / ревьюер"
+    },
+    {
+      "id": "proc-dev",
+      "type": "PROCESS",
+      "name": "Разработка и ревью изменений"
+    },
+    {
+      "id": "app-git",
+      "type": "APPLICATION_COMPONENT",
+      "name": "Платформа контроля версий"
+    },
+    {
+      "id": "app-lint",
+      "type": "APPLICATION_COMPONENT",
+      "name": "Анализатор качества кода"
+    },
+    {
+      "id": "do-code",
+      "type": "DATA_OBJECT",
+      "name": "Исходный код и тесты"
+    },
+    {
+      "id": "do-debt",
+      "type": "DATA_OBJECT",
+      "name": "Реестр технического долга"
+    },
+    {
+      "id": "svc-scm",
+      "type": "SERVICE",
+      "name": "Сервис совместной разработки кода"
+    },
+    {
+      "id": "sys-app-repo",
+      "type": "APPLICATION_COMPONENT",
+      "name": "Основной репозиторий сервиса"
+    },
+    {
+      "id": "grp-application-repos",
+      "type": "GROUPING",
+      "name": "Репозитории приложений и библиотек",
+      "properties": {
+        "groupingId": "application-repos"
+      },
+      "memberIds": [
+        "sys-app-repo"
+      ]
+    },
+    {
+      "id": "pl-0",
+      "type": "PLATEAU",
+      "name": "PL-0 «Без единых правил»"
+    },
+    {
+      "id": "asm-gap-1",
+      "type": "ASSESSMENT",
+      "name": "ASM-1: нет защиты веток и ревью"
+    },
+    {
+      "id": "wp-1",
+      "type": "WORK_PACKAGE",
+      "name": "WP-1 Защита веток и обязательное ревью"
+    },
+    {
+      "id": "dl-1",
+      "type": "DELIVERABLE",
+      "name": "DL-1 Правила репозиториев и CODEOWNERS"
+    },
+    {
+      "id": "pl-1",
+      "type": "PLATEAU",
+      "name": "PL-1 «Базовый контроль версий»"
+    },
+    {
+      "id": "asm-gap-2",
+      "type": "ASSESSMENT",
+      "name": "ASM-2: долгие ветки и нет единого линтинга"
+    },
+    {
+      "id": "wp-2",
+      "type": "WORK_PACKAGE",
+      "name": "WP-2 Линтеры и короткие ветки"
+    },
+    {
+      "id": "dl-2",
+      "type": "DELIVERABLE",
+      "name": "DL-2 Проверки стиля в CI и регламент ветвления"
+    },
+    {
+      "id": "pl-2",
+      "type": "PLATEAU",
+      "name": "PL-2 «Сопровождаемая разработка»"
+    },
+    {
+      "id": "asm-gap-3",
+      "type": "ASSESSMENT",
+      "name": "ASM-3: нет системного учёта техдолга"
+    },
+    {
+      "id": "wp-3",
+      "type": "WORK_PACKAGE",
+      "name": "WP-3 Флаги функций и учёт техдолга"
+    },
+    {
+      "id": "dl-3",
+      "type": "DELIVERABLE",
+      "name": "DL-3 Бэклог техдолга и практика feature flags"
+    },
+    {
+      "id": "pl-3",
+      "type": "PLATEAU",
+      "name": "PL-3 «Зрелая инженерная культура»"
+    }
+  ],
+  "relations": [
+    {
+      "id": "rel-1",
+      "type": "ASSOCIATION",
+      "source": "stk-dev",
+      "target": "drv-merge"
+    },
+    {
+      "id": "rel-2",
+      "type": "ASSOCIATION",
+      "source": "stk-lead",
+      "target": "drv-debt"
+    },
+    {
+      "id": "rel-3",
+      "type": "ASSOCIATION",
+      "source": "drv-merge",
+      "target": "asm-sw"
+    },
+    {
+      "id": "rel-4",
+      "type": "ASSOCIATION",
+      "source": "drv-debt",
+      "target": "asm-sw"
+    },
+    {
+      "id": "rel-5",
+      "type": "INFLUENCE",
+      "source": "asm-sw",
+      "target": "goal-vc"
+    },
+    {
+      "id": "rel-6",
+      "type": "INFLUENCE",
+      "source": "asm-sw",
+      "target": "goal-qual"
+    },
+    {
+      "id": "rel-7",
+      "type": "REALIZATION",
+      "source": "out-branch",
+      "target": "goal-vc"
+    },
+    {
+      "id": "rel-8",
+      "type": "REALIZATION",
+      "source": "out-review",
+      "target": "goal-qual"
+    },
+    {
+      "id": "rel-9",
+      "type": "INFLUENCE",
+      "source": "prn-small",
+      "target": "goal-vc"
+    },
+    {
+      "id": "rel-10",
+      "type": "INFLUENCE",
+      "source": "prn-repo",
+      "target": "goal-qual"
+    },
+    {
+      "id": "rel-11",
+      "type": "REALIZATION",
+      "source": "req-vc",
+      "target": "goal-vc"
+    },
+    {
+      "id": "rel-12",
+      "type": "REALIZATION",
+      "source": "req-review",
+      "target": "goal-qual"
+    },
+    {
+      "id": "rel-13",
+      "type": "REALIZATION",
+      "source": "req-tbd",
+      "target": "goal-vc"
+    },
+    {
+      "id": "rel-14",
+      "type": "REALIZATION",
+      "source": "req-maint",
+      "target": "goal-qual"
+    },
+    {
+      "id": "rel-15",
+      "type": "REALIZATION",
+      "source": "req-hooks",
+      "target": "goal-vc"
+    },
+    {
+      "id": "rel-16",
+      "type": "ASSIGNMENT",
+      "source": "role-dev",
+      "target": "proc-dev"
+    },
+    {
+      "id": "rel-17",
+      "type": "ASSIGNMENT",
+      "source": "role-reviewer",
+      "target": "proc-dev"
+    },
+    {
+      "id": "rel-18",
+      "type": "REALIZATION",
+      "source": "proc-dev",
+      "target": "svc-scm"
+    },
+    {
+      "id": "rel-19",
+      "type": "SERVING",
+      "source": "app-git",
+      "target": "proc-dev"
+    },
+    {
+      "id": "rel-20",
+      "type": "SERVING",
+      "source": "app-lint",
+      "target": "app-git"
+    },
+    {
+      "id": "rel-21",
+      "type": "ACCESS",
+      "source": "app-git",
+      "target": "do-code"
+    },
+    {
+      "id": "rel-22",
+      "type": "ACCESS",
+      "source": "app-lint",
+      "target": "do-debt"
+    },
+    {
+      "id": "rel-23",
+      "type": "REALIZATION",
+      "source": "app-git",
+      "target": "req-vc"
+    },
+    {
+      "id": "rel-24",
+      "type": "REALIZATION",
+      "source": "proc-dev",
+      "target": "req-review"
+    },
+    {
+      "id": "rel-25",
+      "type": "REALIZATION",
+      "source": "proc-dev",
+      "target": "req-tbd"
+    },
+    {
+      "id": "rel-26",
+      "type": "REALIZATION",
+      "source": "app-lint",
+      "target": "req-maint"
+    },
+    {
+      "id": "rel-27",
+      "type": "REALIZATION",
+      "source": "app-git",
+      "target": "req-hooks"
+    },
+    {
+      "id": "rel-28",
+      "type": "AGGREGATION",
+      "source": "grp-application-repos",
+      "target": "req-vc",
+      "properties": {
+        "module": "M-SW-ENG"
+      }
+    },
+    {
+      "id": "rel-29",
+      "type": "AGGREGATION",
+      "source": "grp-application-repos",
+      "target": "req-review",
+      "properties": {
+        "module": "M-SW-ENG"
+      }
+    },
+    {
+      "id": "rel-30",
+      "type": "AGGREGATION",
+      "source": "grp-application-repos",
+      "target": "req-maint",
+      "properties": {
+        "module": "M-SW-ENG"
+      }
+    },
+    {
+      "id": "rel-31",
+      "type": "ASSOCIATION",
+      "source": "asm-gap-1",
+      "target": "pl-0"
+    },
+    {
+      "id": "rel-32",
+      "type": "ASSOCIATION",
+      "source": "asm-gap-1",
+      "target": "pl-1"
+    },
+    {
+      "id": "rel-33",
+      "type": "REALIZATION",
+      "source": "wp-1",
+      "target": "dl-1"
+    },
+    {
+      "id": "rel-34",
+      "type": "REALIZATION",
+      "source": "wp-1",
+      "target": "pl-1"
+    },
+    {
+      "id": "rel-35",
+      "type": "ASSOCIATION",
+      "source": "asm-gap-2",
+      "target": "pl-1"
+    },
+    {
+      "id": "rel-36",
+      "type": "ASSOCIATION",
+      "source": "asm-gap-2",
+      "target": "pl-2"
+    },
+    {
+      "id": "rel-37",
+      "type": "REALIZATION",
+      "source": "wp-2",
+      "target": "dl-2"
+    },
+    {
+      "id": "rel-38",
+      "type": "REALIZATION",
+      "source": "wp-2",
+      "target": "pl-2"
+    },
+    {
+      "id": "rel-39",
+      "type": "ASSOCIATION",
+      "source": "asm-gap-3",
+      "target": "pl-2"
+    },
+    {
+      "id": "rel-40",
+      "type": "ASSOCIATION",
+      "source": "asm-gap-3",
+      "target": "pl-3"
+    },
+    {
+      "id": "rel-41",
+      "type": "REALIZATION",
+      "source": "wp-3",
+      "target": "dl-3"
+    },
+    {
+      "id": "rel-42",
+      "type": "REALIZATION",
+      "source": "wp-3",
+      "target": "pl-3"
+    }
+  ],
+  "views": [
+    {
+      "id": "motivation",
+      "name": "Мотивация",
+      "viewNodes": [
+        {
+          "elementId": "stk-dev",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "elementId": "stk-lead",
+          "x": 280,
+          "y": 40
+        },
+        {
+          "elementId": "drv-merge",
+          "x": 40,
+          "y": 170
+        },
+        {
+          "elementId": "drv-debt",
+          "x": 280,
+          "y": 170
+        },
+        {
+          "elementId": "asm-sw",
+          "x": 40,
+          "y": 300
+        },
+        {
+          "elementId": "goal-vc",
+          "x": 40,
+          "y": 430
+        },
+        {
+          "elementId": "goal-qual",
+          "x": 280,
+          "y": 430
+        },
+        {
+          "elementId": "out-branch",
+          "x": 40,
+          "y": 560
+        },
+        {
+          "elementId": "out-review",
+          "x": 280,
+          "y": 560
+        },
+        {
+          "elementId": "prn-small",
+          "x": 520,
+          "y": 560
+        },
+        {
+          "elementId": "prn-repo",
+          "x": 760,
+          "y": 560
+        },
+        {
+          "elementId": "req-vc",
+          "x": 40,
+          "y": 690
+        },
+        {
+          "elementId": "req-review",
+          "x": 280,
+          "y": 690
+        },
+        {
+          "elementId": "req-tbd",
+          "x": 520,
+          "y": 690
+        },
+        {
+          "elementId": "req-maint",
+          "x": 760,
+          "y": 690
+        },
+        {
+          "elementId": "req-hooks",
+          "x": 1000,
+          "y": 690
+        }
+      ],
+      "viewEdges": [
+        {
+          "relationId": "rel-1"
+        },
+        {
+          "relationId": "rel-2"
+        },
+        {
+          "relationId": "rel-3"
+        },
+        {
+          "relationId": "rel-4"
+        },
+        {
+          "relationId": "rel-5"
+        },
+        {
+          "relationId": "rel-6"
+        },
+        {
+          "relationId": "rel-7"
+        },
+        {
+          "relationId": "rel-8"
+        },
+        {
+          "relationId": "rel-9"
+        },
+        {
+          "relationId": "rel-10"
+        },
+        {
+          "relationId": "rel-11"
+        },
+        {
+          "relationId": "rel-12"
+        },
+        {
+          "relationId": "rel-13"
+        },
+        {
+          "relationId": "rel-14"
+        },
+        {
+          "relationId": "rel-15"
+        }
+      ]
+    },
+    {
+      "id": "solution",
+      "name": "Типовое решение",
+      "viewNodes": [
+        {
+          "elementId": "role-dev",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "elementId": "role-reviewer",
+          "x": 280,
+          "y": 40
+        },
+        {
+          "elementId": "proc-dev",
+          "x": 40,
+          "y": 170
+        },
+        {
+          "elementId": "svc-scm",
+          "x": 280,
+          "y": 170
+        },
+        {
+          "elementId": "app-git",
+          "x": 40,
+          "y": 300
+        },
+        {
+          "elementId": "app-lint",
+          "x": 280,
+          "y": 300
+        },
+        {
+          "elementId": "do-code",
+          "x": 40,
+          "y": 430
+        },
+        {
+          "elementId": "do-debt",
+          "x": 280,
+          "y": 430
+        },
+        {
+          "elementId": "req-vc",
+          "x": 40,
+          "y": 560
+        },
+        {
+          "elementId": "req-review",
+          "x": 280,
+          "y": 560
+        },
+        {
+          "elementId": "req-tbd",
+          "x": 520,
+          "y": 560
+        },
+        {
+          "elementId": "req-maint",
+          "x": 760,
+          "y": 560
+        },
+        {
+          "elementId": "req-hooks",
+          "x": 1000,
+          "y": 560
+        }
+      ],
+      "viewEdges": [
+        {
+          "relationId": "rel-16"
+        },
+        {
+          "relationId": "rel-17"
+        },
+        {
+          "relationId": "rel-18"
+        },
+        {
+          "relationId": "rel-19"
+        },
+        {
+          "relationId": "rel-20"
+        },
+        {
+          "relationId": "rel-21"
+        },
+        {
+          "relationId": "rel-22"
+        },
+        {
+          "relationId": "rel-23"
+        },
+        {
+          "relationId": "rel-24"
+        },
+        {
+          "relationId": "rel-25"
+        },
+        {
+          "relationId": "rel-26"
+        },
+        {
+          "relationId": "rel-27"
+        }
+      ]
+    },
+    {
+      "id": "groupings",
+      "name": "Группировки и требования",
+      "viewNodes": [
+        {
+          "elementId": "grp-application-repos",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "elementId": "sys-app-repo",
+          "x": 40,
+          "y": 170
+        },
+        {
+          "elementId": "req-vc",
+          "x": 40,
+          "y": 300
+        },
+        {
+          "elementId": "req-review",
+          "x": 280,
+          "y": 300
+        },
+        {
+          "elementId": "req-maint",
+          "x": 520,
+          "y": 300
+        }
+      ],
+      "viewEdges": [
+        {
+          "relationId": "rel-28"
+        },
+        {
+          "relationId": "rel-29"
+        },
+        {
+          "relationId": "rel-30"
+        }
+      ]
+    },
+    {
+      "id": "roadmap",
+      "name": "Дорожная карта",
+      "viewNodes": [
+        {
+          "elementId": "pl-0",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "elementId": "pl-1",
+          "x": 280,
+          "y": 40
+        },
+        {
+          "elementId": "pl-2",
+          "x": 520,
+          "y": 40
+        },
+        {
+          "elementId": "pl-3",
+          "x": 760,
+          "y": 40
+        },
+        {
+          "elementId": "asm-gap-1",
+          "x": 40,
+          "y": 170
+        },
+        {
+          "elementId": "asm-gap-2",
+          "x": 280,
+          "y": 170
+        },
+        {
+          "elementId": "asm-gap-3",
+          "x": 520,
+          "y": 170
+        },
+        {
+          "elementId": "wp-1",
+          "x": 40,
+          "y": 300
+        },
+        {
+          "elementId": "wp-2",
+          "x": 280,
+          "y": 300
+        },
+        {
+          "elementId": "wp-3",
+          "x": 520,
+          "y": 300
+        },
+        {
+          "elementId": "dl-1",
+          "x": 40,
+          "y": 430
+        },
+        {
+          "elementId": "dl-2",
+          "x": 280,
+          "y": 430
+        },
+        {
+          "elementId": "dl-3",
+          "x": 520,
+          "y": 430
+        }
+      ],
+      "viewEdges": [
+        {
+          "relationId": "rel-31"
+        },
+        {
+          "relationId": "rel-32"
+        },
+        {
+          "relationId": "rel-33"
+        },
+        {
+          "relationId": "rel-34"
+        },
+        {
+          "relationId": "rel-35"
+        },
+        {
+          "relationId": "rel-36"
+        },
+        {
+          "relationId": "rel-37"
+        },
+        {
+          "relationId": "rel-38"
+        },
+        {
+          "relationId": "rel-39"
+        },
+        {
+          "relationId": "rel-40"
+        },
+        {
+          "relationId": "rel-41"
+        },
+        {
+          "relationId": "rel-42"
+        }
+      ]
+    }
+  ]
+}

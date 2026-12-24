@@ -1,0 +1,988 @@
+{
+  "$schema": "https://mess.systems/schemas/linked-workspace/archjson/1.json",
+  "name": "M-FIN-VENDOR Бюджет, затраты и поставщики: типовое решение",
+  "elements": [
+    {
+      "id": "stk-fin",
+      "type": "STAKEHOLDER",
+      "name": "Финансовая служба"
+    },
+    {
+      "id": "stk-proc",
+      "type": "STAKEHOLDER",
+      "name": "Закупки и юристы"
+    },
+    {
+      "id": "stk-owners",
+      "type": "STAKEHOLDER",
+      "name": "Владельцы услуг и продуктов"
+    },
+    {
+      "id": "drv-cost",
+      "type": "DRIVER",
+      "name": "Неконтролируемый рост расходов на облако, лицензии и подписки"
+    },
+    {
+      "id": "drv-lockin",
+      "type": "DRIVER",
+      "name": "Критичная зависимость от одного поставщика без плана выхода"
+    },
+    {
+      "id": "drv-shadow-saas",
+      "type": "DRIVER",
+      "name": "Покупка внешних сервисов мимо процесса закупок и оценки"
+    },
+    {
+      "id": "asm-fin",
+      "type": "ASSESSMENT",
+      "name": "Прозрачность затрат и реестр поставщиков"
+    },
+    {
+      "id": "goal-budget",
+      "type": "GOAL",
+      "name": "Бюджет ИТ планируется, отслеживается и сопоставляется с услугами"
+    },
+    {
+      "id": "goal-vendor",
+      "type": "GOAL",
+      "name": "Внешние поставщики проходят оценку и регулярный пересмотр"
+    },
+    {
+      "id": "out-alloc",
+      "type": "OUTCOME",
+      "name": "Прозрачное разнесение затрат"
+    },
+    {
+      "id": "out-sla",
+      "type": "OUTCOME",
+      "name": "Контроль договорных обязательств"
+    },
+    {
+      "id": "prn-cost-owner",
+      "type": "PRINCIPLE",
+      "name": "У каждого регулярного расхода и подписки есть владелец"
+    },
+    {
+      "id": "prn-exit",
+      "type": "PRINCIPLE",
+      "name": "Для критичных поставщиков заранее описан сценарий выхода"
+    },
+    {
+      "id": "req-budget",
+      "type": "REQUIREMENT",
+      "name": "Бюджет ИТ и контроль отклонений",
+      "properties": {
+        "requirementId": "T-BIZ-001"
+      }
+    },
+    {
+      "id": "req-alloc",
+      "type": "REQUIREMENT",
+      "name": "Разнесение стоимости по услугам",
+      "properties": {
+        "requirementId": "T-BIZ-002"
+      }
+    },
+    {
+      "id": "req-vendor",
+      "type": "REQUIREMENT",
+      "name": "Реестр поставщиков и контроль SLA",
+      "properties": {
+        "requirementId": "T-BIZ-003"
+      }
+    },
+    {
+      "id": "req-aibudget",
+      "type": "REQUIREMENT",
+      "name": "Бюджеты расходов на ИИ-модели",
+      "properties": {
+        "requirementId": "T-AI-004"
+      }
+    },
+    {
+      "id": "req-extacc",
+      "type": "REQUIREMENT",
+      "name": "Именные учётные записи подрядчиков",
+      "properties": {
+        "requirementId": "T-IAM-028"
+      }
+    },
+    {
+      "id": "role-fin",
+      "type": "ROLE",
+      "name": "Финансовый менеджер ИТ"
+    },
+    {
+      "id": "role-vdm",
+      "type": "ROLE",
+      "name": "Менеджер поставщиков"
+    },
+    {
+      "id": "proc-fin",
+      "type": "PROCESS",
+      "name": "Планирование и учёт затрат"
+    },
+    {
+      "id": "proc-vendor",
+      "type": "PROCESS",
+      "name": "Управление поставщиками"
+    },
+    {
+      "id": "app-finops",
+      "type": "APPLICATION_COMPONENT",
+      "name": "Платформа учёта затрат и FinOps"
+    },
+    {
+      "id": "app-clm",
+      "type": "APPLICATION_COMPONENT",
+      "name": "Реестр договоров и поставщиков"
+    },
+    {
+      "id": "do-budget",
+      "type": "DATA_OBJECT",
+      "name": "Бюджет и план-факт ИТ"
+    },
+    {
+      "id": "do-contracts",
+      "type": "DATA_OBJECT",
+      "name": "Карточки поставщиков и SLA"
+    },
+    {
+      "id": "svc-vendor",
+      "type": "SERVICE",
+      "name": "Сервис согласования закупок и поставщиков"
+    },
+    {
+      "id": "sys-cloud-provider",
+      "type": "APPLICATION_COMPONENT",
+      "name": "Внешний облачный провайдер"
+    },
+    {
+      "id": "grp-critical-vendors",
+      "type": "GROUPING",
+      "name": "Критичные поставщики",
+      "properties": {
+        "groupingId": "critical-vendors"
+      },
+      "memberIds": [
+        "sys-cloud-provider"
+      ]
+    },
+    {
+      "id": "sys-prod-unit",
+      "type": "APPLICATION_COMPONENT",
+      "name": "Продуктовая платформа"
+    },
+    {
+      "id": "grp-cost-centers",
+      "type": "GROUPING",
+      "name": "Бюджетные единицы и продукты",
+      "properties": {
+        "groupingId": "cost-centers"
+      },
+      "memberIds": [
+        "sys-prod-unit"
+      ]
+    },
+    {
+      "id": "pl-0",
+      "type": "PLATEAU",
+      "name": "PL-0 «Учёт по счетам»"
+    },
+    {
+      "id": "asm-gap-1",
+      "type": "ASSESSMENT",
+      "name": "ASM-1: нет бюджета по услугам и реестра договоров"
+    },
+    {
+      "id": "wp-1",
+      "type": "WORK_PACKAGE",
+      "name": "WP-1 Базовый бюджет и реестр договоров"
+    },
+    {
+      "id": "dl-1",
+      "type": "DELIVERABLE",
+      "name": "DL-1 Структура бюджета и реестр поставщиков"
+    },
+    {
+      "id": "pl-1",
+      "type": "PLATEAU",
+      "name": "PL-1 «Инвентаризация затрат»"
+    },
+    {
+      "id": "asm-gap-2",
+      "type": "ASSESSMENT",
+      "name": "ASM-2: расходы не размечены по продуктам"
+    },
+    {
+      "id": "wp-2",
+      "type": "WORK_PACKAGE",
+      "name": "WP-2 FinOps-разметка и квоты"
+    },
+    {
+      "id": "dl-2",
+      "type": "DELIVERABLE",
+      "name": "DL-2 Отчётность стоимости услуг и лимиты"
+    },
+    {
+      "id": "pl-2",
+      "type": "PLATEAU",
+      "name": "PL-2 «Управляемая стоимость»"
+    },
+    {
+      "id": "asm-gap-3",
+      "type": "ASSESSMENT",
+      "name": "ASM-3: нет прогнозирования и автоматической оптимизации"
+    },
+    {
+      "id": "wp-3",
+      "type": "WORK_PACKAGE",
+      "name": "WP-3 Планы выхода и прогноз затрат"
+    },
+    {
+      "id": "dl-3",
+      "type": "DELIVERABLE",
+      "name": "DL-3 Планы выхода для критичных вендоров и прогноз"
+    },
+    {
+      "id": "pl-3",
+      "type": "PLATEAU",
+      "name": "PL-3 «Зрелое управление ценностью»"
+    }
+  ],
+  "relations": [
+    {
+      "id": "rel-1",
+      "type": "ASSOCIATION",
+      "source": "stk-fin",
+      "target": "drv-cost"
+    },
+    {
+      "id": "rel-2",
+      "type": "ASSOCIATION",
+      "source": "stk-proc",
+      "target": "drv-lockin"
+    },
+    {
+      "id": "rel-3",
+      "type": "ASSOCIATION",
+      "source": "stk-owners",
+      "target": "drv-shadow-saas"
+    },
+    {
+      "id": "rel-4",
+      "type": "ASSOCIATION",
+      "source": "drv-cost",
+      "target": "asm-fin"
+    },
+    {
+      "id": "rel-5",
+      "type": "ASSOCIATION",
+      "source": "drv-lockin",
+      "target": "asm-fin"
+    },
+    {
+      "id": "rel-6",
+      "type": "ASSOCIATION",
+      "source": "drv-shadow-saas",
+      "target": "asm-fin"
+    },
+    {
+      "id": "rel-7",
+      "type": "INFLUENCE",
+      "source": "asm-fin",
+      "target": "goal-budget"
+    },
+    {
+      "id": "rel-8",
+      "type": "INFLUENCE",
+      "source": "asm-fin",
+      "target": "goal-vendor"
+    },
+    {
+      "id": "rel-9",
+      "type": "REALIZATION",
+      "source": "out-alloc",
+      "target": "goal-budget"
+    },
+    {
+      "id": "rel-10",
+      "type": "REALIZATION",
+      "source": "out-sla",
+      "target": "goal-vendor"
+    },
+    {
+      "id": "rel-11",
+      "type": "INFLUENCE",
+      "source": "prn-cost-owner",
+      "target": "goal-budget"
+    },
+    {
+      "id": "rel-12",
+      "type": "INFLUENCE",
+      "source": "prn-exit",
+      "target": "goal-vendor"
+    },
+    {
+      "id": "rel-13",
+      "type": "REALIZATION",
+      "source": "req-budget",
+      "target": "goal-budget"
+    },
+    {
+      "id": "rel-14",
+      "type": "REALIZATION",
+      "source": "req-alloc",
+      "target": "goal-vendor"
+    },
+    {
+      "id": "rel-15",
+      "type": "REALIZATION",
+      "source": "req-vendor",
+      "target": "goal-budget"
+    },
+    {
+      "id": "rel-16",
+      "type": "REALIZATION",
+      "source": "req-aibudget",
+      "target": "goal-vendor"
+    },
+    {
+      "id": "rel-17",
+      "type": "REALIZATION",
+      "source": "req-extacc",
+      "target": "goal-budget"
+    },
+    {
+      "id": "rel-18",
+      "type": "ASSIGNMENT",
+      "source": "role-fin",
+      "target": "proc-fin"
+    },
+    {
+      "id": "rel-19",
+      "type": "ASSIGNMENT",
+      "source": "role-vdm",
+      "target": "proc-vendor"
+    },
+    {
+      "id": "rel-20",
+      "type": "REALIZATION",
+      "source": "proc-vendor",
+      "target": "svc-vendor"
+    },
+    {
+      "id": "rel-21",
+      "type": "SERVING",
+      "source": "app-finops",
+      "target": "proc-fin"
+    },
+    {
+      "id": "rel-22",
+      "type": "SERVING",
+      "source": "app-clm",
+      "target": "proc-vendor"
+    },
+    {
+      "id": "rel-23",
+      "type": "ACCESS",
+      "source": "app-finops",
+      "target": "do-budget"
+    },
+    {
+      "id": "rel-24",
+      "type": "ACCESS",
+      "source": "app-clm",
+      "target": "do-contracts"
+    },
+    {
+      "id": "rel-25",
+      "type": "REALIZATION",
+      "source": "proc-fin",
+      "target": "req-budget"
+    },
+    {
+      "id": "rel-26",
+      "type": "REALIZATION",
+      "source": "app-finops",
+      "target": "req-alloc"
+    },
+    {
+      "id": "rel-27",
+      "type": "REALIZATION",
+      "source": "app-clm",
+      "target": "req-vendor"
+    },
+    {
+      "id": "rel-28",
+      "type": "REALIZATION",
+      "source": "app-finops",
+      "target": "req-aibudget"
+    },
+    {
+      "id": "rel-29",
+      "type": "REALIZATION",
+      "source": "proc-vendor",
+      "target": "req-extacc"
+    },
+    {
+      "id": "rel-30",
+      "type": "AGGREGATION",
+      "source": "grp-critical-vendors",
+      "target": "req-vendor",
+      "properties": {
+        "module": "M-FIN-VENDOR"
+      }
+    },
+    {
+      "id": "rel-31",
+      "type": "AGGREGATION",
+      "source": "grp-critical-vendors",
+      "target": "req-extacc",
+      "properties": {
+        "module": "M-FIN-VENDOR"
+      }
+    },
+    {
+      "id": "rel-32",
+      "type": "AGGREGATION",
+      "source": "grp-cost-centers",
+      "target": "req-budget",
+      "properties": {
+        "module": "M-FIN-VENDOR"
+      }
+    },
+    {
+      "id": "rel-33",
+      "type": "AGGREGATION",
+      "source": "grp-cost-centers",
+      "target": "req-alloc",
+      "properties": {
+        "module": "M-FIN-VENDOR"
+      }
+    },
+    {
+      "id": "rel-34",
+      "type": "AGGREGATION",
+      "source": "grp-cost-centers",
+      "target": "req-aibudget",
+      "properties": {
+        "module": "M-FIN-VENDOR"
+      }
+    },
+    {
+      "id": "rel-35",
+      "type": "ASSOCIATION",
+      "source": "asm-gap-1",
+      "target": "pl-0"
+    },
+    {
+      "id": "rel-36",
+      "type": "ASSOCIATION",
+      "source": "asm-gap-1",
+      "target": "pl-1"
+    },
+    {
+      "id": "rel-37",
+      "type": "REALIZATION",
+      "source": "wp-1",
+      "target": "dl-1"
+    },
+    {
+      "id": "rel-38",
+      "type": "REALIZATION",
+      "source": "wp-1",
+      "target": "pl-1"
+    },
+    {
+      "id": "rel-39",
+      "type": "ASSOCIATION",
+      "source": "asm-gap-2",
+      "target": "pl-1"
+    },
+    {
+      "id": "rel-40",
+      "type": "ASSOCIATION",
+      "source": "asm-gap-2",
+      "target": "pl-2"
+    },
+    {
+      "id": "rel-41",
+      "type": "REALIZATION",
+      "source": "wp-2",
+      "target": "dl-2"
+    },
+    {
+      "id": "rel-42",
+      "type": "REALIZATION",
+      "source": "wp-2",
+      "target": "pl-2"
+    },
+    {
+      "id": "rel-43",
+      "type": "ASSOCIATION",
+      "source": "asm-gap-3",
+      "target": "pl-2"
+    },
+    {
+      "id": "rel-44",
+      "type": "ASSOCIATION",
+      "source": "asm-gap-3",
+      "target": "pl-3"
+    },
+    {
+      "id": "rel-45",
+      "type": "REALIZATION",
+      "source": "wp-3",
+      "target": "dl-3"
+    },
+    {
+      "id": "rel-46",
+      "type": "REALIZATION",
+      "source": "wp-3",
+      "target": "pl-3"
+    }
+  ],
+  "views": [
+    {
+      "id": "motivation",
+      "name": "Мотивация",
+      "viewNodes": [
+        {
+          "elementId": "stk-fin",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "elementId": "stk-proc",
+          "x": 280,
+          "y": 40
+        },
+        {
+          "elementId": "stk-owners",
+          "x": 520,
+          "y": 40
+        },
+        {
+          "elementId": "drv-cost",
+          "x": 40,
+          "y": 170
+        },
+        {
+          "elementId": "drv-lockin",
+          "x": 280,
+          "y": 170
+        },
+        {
+          "elementId": "drv-shadow-saas",
+          "x": 520,
+          "y": 170
+        },
+        {
+          "elementId": "asm-fin",
+          "x": 40,
+          "y": 300
+        },
+        {
+          "elementId": "goal-budget",
+          "x": 40,
+          "y": 430
+        },
+        {
+          "elementId": "goal-vendor",
+          "x": 280,
+          "y": 430
+        },
+        {
+          "elementId": "out-alloc",
+          "x": 40,
+          "y": 560
+        },
+        {
+          "elementId": "out-sla",
+          "x": 280,
+          "y": 560
+        },
+        {
+          "elementId": "prn-cost-owner",
+          "x": 520,
+          "y": 560
+        },
+        {
+          "elementId": "prn-exit",
+          "x": 760,
+          "y": 560
+        },
+        {
+          "elementId": "req-budget",
+          "x": 40,
+          "y": 690
+        },
+        {
+          "elementId": "req-alloc",
+          "x": 280,
+          "y": 690
+        },
+        {
+          "elementId": "req-vendor",
+          "x": 520,
+          "y": 690
+        },
+        {
+          "elementId": "req-aibudget",
+          "x": 760,
+          "y": 690
+        },
+        {
+          "elementId": "req-extacc",
+          "x": 1000,
+          "y": 690
+        }
+      ],
+      "viewEdges": [
+        {
+          "relationId": "rel-1"
+        },
+        {
+          "relationId": "rel-2"
+        },
+        {
+          "relationId": "rel-3"
+        },
+        {
+          "relationId": "rel-4"
+        },
+        {
+          "relationId": "rel-5"
+        },
+        {
+          "relationId": "rel-6"
+        },
+        {
+          "relationId": "rel-7"
+        },
+        {
+          "relationId": "rel-8"
+        },
+        {
+          "relationId": "rel-9"
+        },
+        {
+          "relationId": "rel-10"
+        },
+        {
+          "relationId": "rel-11"
+        },
+        {
+          "relationId": "rel-12"
+        },
+        {
+          "relationId": "rel-13"
+        },
+        {
+          "relationId": "rel-14"
+        },
+        {
+          "relationId": "rel-15"
+        },
+        {
+          "relationId": "rel-16"
+        },
+        {
+          "relationId": "rel-17"
+        }
+      ]
+    },
+    {
+      "id": "solution",
+      "name": "Типовое решение",
+      "viewNodes": [
+        {
+          "elementId": "role-fin",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "elementId": "role-vdm",
+          "x": 280,
+          "y": 40
+        },
+        {
+          "elementId": "proc-fin",
+          "x": 40,
+          "y": 170
+        },
+        {
+          "elementId": "proc-vendor",
+          "x": 280,
+          "y": 170
+        },
+        {
+          "elementId": "svc-vendor",
+          "x": 520,
+          "y": 170
+        },
+        {
+          "elementId": "app-finops",
+          "x": 40,
+          "y": 300
+        },
+        {
+          "elementId": "app-clm",
+          "x": 280,
+          "y": 300
+        },
+        {
+          "elementId": "do-budget",
+          "x": 40,
+          "y": 430
+        },
+        {
+          "elementId": "do-contracts",
+          "x": 280,
+          "y": 430
+        },
+        {
+          "elementId": "req-budget",
+          "x": 40,
+          "y": 560
+        },
+        {
+          "elementId": "req-alloc",
+          "x": 280,
+          "y": 560
+        },
+        {
+          "elementId": "req-vendor",
+          "x": 520,
+          "y": 560
+        },
+        {
+          "elementId": "req-aibudget",
+          "x": 760,
+          "y": 560
+        },
+        {
+          "elementId": "req-extacc",
+          "x": 1000,
+          "y": 560
+        }
+      ],
+      "viewEdges": [
+        {
+          "relationId": "rel-18"
+        },
+        {
+          "relationId": "rel-19"
+        },
+        {
+          "relationId": "rel-20"
+        },
+        {
+          "relationId": "rel-21"
+        },
+        {
+          "relationId": "rel-22"
+        },
+        {
+          "relationId": "rel-23"
+        },
+        {
+          "relationId": "rel-24"
+        },
+        {
+          "relationId": "rel-25"
+        },
+        {
+          "relationId": "rel-26"
+        },
+        {
+          "relationId": "rel-27"
+        },
+        {
+          "relationId": "rel-28"
+        },
+        {
+          "relationId": "rel-29"
+        }
+      ]
+    },
+    {
+      "id": "groupings",
+      "name": "Группировки и требования",
+      "viewNodes": [
+        {
+          "elementId": "grp-critical-vendors",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "elementId": "grp-cost-centers",
+          "x": 280,
+          "y": 40
+        },
+        {
+          "elementId": "sys-cloud-provider",
+          "x": 40,
+          "y": 170
+        },
+        {
+          "elementId": "sys-prod-unit",
+          "x": 280,
+          "y": 170
+        },
+        {
+          "elementId": "req-vendor",
+          "x": 40,
+          "y": 300
+        },
+        {
+          "elementId": "req-extacc",
+          "x": 280,
+          "y": 300
+        },
+        {
+          "elementId": "req-budget",
+          "x": 520,
+          "y": 300
+        },
+        {
+          "elementId": "req-alloc",
+          "x": 760,
+          "y": 300
+        },
+        {
+          "elementId": "req-aibudget",
+          "x": 1000,
+          "y": 300
+        }
+      ],
+      "viewEdges": [
+        {
+          "relationId": "rel-30"
+        },
+        {
+          "relationId": "rel-31"
+        },
+        {
+          "relationId": "rel-32"
+        },
+        {
+          "relationId": "rel-33"
+        },
+        {
+          "relationId": "rel-34"
+        }
+      ]
+    },
+    {
+      "id": "roadmap",
+      "name": "Дорожная карта",
+      "viewNodes": [
+        {
+          "elementId": "pl-0",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "elementId": "pl-1",
+          "x": 280,
+          "y": 40
+        },
+        {
+          "elementId": "pl-2",
+          "x": 520,
+          "y": 40
+        },
+        {
+          "elementId": "pl-3",
+          "x": 760,
+          "y": 40
+        },
+        {
+          "elementId": "asm-gap-1",
+          "x": 40,
+          "y": 170
+        },
+        {
+          "elementId": "asm-gap-2",
+          "x": 280,
+          "y": 170
+        },
+        {
+          "elementId": "asm-gap-3",
+          "x": 520,
+          "y": 170
+        },
+        {
+          "elementId": "wp-1",
+          "x": 40,
+          "y": 300
+        },
+        {
+          "elementId": "wp-2",
+          "x": 280,
+          "y": 300
+        },
+        {
+          "elementId": "wp-3",
+          "x": 520,
+          "y": 300
+        },
+        {
+          "elementId": "dl-1",
+          "x": 40,
+          "y": 430
+        },
+        {
+          "elementId": "dl-2",
+          "x": 280,
+          "y": 430
+        },
+        {
+          "elementId": "dl-3",
+          "x": 520,
+          "y": 430
+        }
+      ],
+      "viewEdges": [
+        {
+          "relationId": "rel-35"
+        },
+        {
+          "relationId": "rel-36"
+        },
+        {
+          "relationId": "rel-37"
+        },
+        {
+          "relationId": "rel-38"
+        },
+        {
+          "relationId": "rel-39"
+        },
+        {
+          "relationId": "rel-40"
+        },
+        {
+          "relationId": "rel-41"
+        },
+        {
+          "relationId": "rel-42"
+        },
+        {
+          "relationId": "rel-43"
+        },
+        {
+          "relationId": "rel-44"
+        },
+        {
+          "relationId": "rel-45"
+        },
+        {
+          "relationId": "rel-46"
+        }
+      ]
+    }
+  ]
+}

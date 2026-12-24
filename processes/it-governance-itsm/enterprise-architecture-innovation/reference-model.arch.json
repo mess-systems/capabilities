@@ -1,0 +1,965 @@
+{
+  "$schema": "https://mess.systems/schemas/linked-workspace/archjson/1.json",
+  "name": "M-EA-INNOV Корпоративная архитектура и инновации: типовое решение",
+  "elements": [
+    {
+      "id": "stk-ea",
+      "type": "STAKEHOLDER",
+      "name": "Архитекторы"
+    },
+    {
+      "id": "stk-eng",
+      "type": "STAKEHOLDER",
+      "name": "Команды разработки"
+    },
+    {
+      "id": "stk-prod",
+      "type": "STAKEHOLDER",
+      "name": "Продуктовые команды"
+    },
+    {
+      "id": "drv-spaghetti",
+      "type": "DRIVER",
+      "name": "Сильная связанность систем тормозит выпуск изменений"
+    },
+    {
+      "id": "drv-shadow",
+      "type": "DRIVER",
+      "name": "Технологический зоопарк увеличивает стоимость сопровождения"
+    },
+    {
+      "id": "drv-innov",
+      "type": "DRIVER",
+      "name": "Новые технологии внедряются без критериев зрелости и выхода"
+    },
+    {
+      "id": "asm-ea",
+      "type": "ASSESSMENT",
+      "name": "Состояние архитектурного репозитория и связанности"
+    },
+    {
+      "id": "goal-target",
+      "type": "GOAL",
+      "name": "Поддерживается актуальная целевая архитектура и эталонные решения"
+    },
+    {
+      "id": "goal-decouple",
+      "type": "GOAL",
+      "name": "Команды могут менять и выпускать сервисы независимо"
+    },
+    {
+      "id": "goal-exp",
+      "type": "GOAL",
+      "name": "Инновации проверяются через управляемые пилоты с критериями успеха"
+    },
+    {
+      "id": "out-adr",
+      "type": "OUTCOME",
+      "name": "Ключевые решения зафиксированы в ADR"
+    },
+    {
+      "id": "out-indep",
+      "type": "OUTCOME",
+      "name": "Независимость релизов"
+    },
+    {
+      "id": "out-pilot",
+      "type": "OUTCOME",
+      "name": "Управляемые эксперименты"
+    },
+    {
+      "id": "prn-contracts",
+      "type": "PRINCIPLE",
+      "name": "Взаимодействие между системами строится через явные контракты"
+    },
+    {
+      "id": "prn-reuse",
+      "type": "PRINCIPLE",
+      "name": "Переиспользование эталонных решений приоритетнее создания уникальных"
+    },
+    {
+      "id": "prn-reversible",
+      "type": "PRINCIPLE",
+      "name": "Архитектурные решения документируют компромиссы и условия пересмотра"
+    },
+    {
+      "id": "req-archrepo",
+      "type": "REQUIREMENT",
+      "name": "Репозиторий архитектуры и моделей",
+      "properties": {
+        "requirementId": "T-GOV-007"
+      }
+    },
+    {
+      "id": "req-adr",
+      "type": "REQUIREMENT",
+      "name": "Фиксация решений в ADR",
+      "properties": {
+        "requirementId": "T-GOV-008"
+      }
+    },
+    {
+      "id": "req-innov",
+      "type": "REQUIREMENT",
+      "name": "Регламент пилотов и радара технологий",
+      "properties": {
+        "requirementId": "T-GOV-009"
+      }
+    },
+    {
+      "id": "req-audit",
+      "type": "REQUIREMENT",
+      "name": "Журнал изменений архитектурных решений",
+      "properties": {
+        "requirementId": "T-GOV-001"
+      }
+    },
+    {
+      "id": "role-ea",
+      "type": "ROLE",
+      "name": "Корпоративный архитектор"
+    },
+    {
+      "id": "role-team-arch",
+      "type": "ROLE",
+      "name": "Архитектор решения"
+    },
+    {
+      "id": "proc-ea",
+      "type": "PROCESS",
+      "name": "Архитектурный надзор и проектирование"
+    },
+    {
+      "id": "proc-innov",
+      "type": "PROCESS",
+      "name": "Оценка инноваций и пилотирование"
+    },
+    {
+      "id": "app-archrepo",
+      "type": "APPLICATION_COMPONENT",
+      "name": "Репозиторий архитектурных моделей"
+    },
+    {
+      "id": "do-adr",
+      "type": "DATA_OBJECT",
+      "name": "Реестр ADR"
+    },
+    {
+      "id": "do-radar",
+      "type": "DATA_OBJECT",
+      "name": "Технологический радар"
+    },
+    {
+      "id": "svc-ea",
+      "type": "SERVICE",
+      "name": "Архитектурная экспертиза и ревью"
+    },
+    {
+      "id": "sys-core-bus",
+      "type": "APPLICATION_COMPONENT",
+      "name": "Интеграционная платформа"
+    },
+    {
+      "id": "grp-core-architecture-systems",
+      "type": "GROUPING",
+      "name": "Ключевые архитектурные системы",
+      "properties": {
+        "groupingId": "core-architecture-systems"
+      },
+      "memberIds": [
+        "sys-core-bus"
+      ]
+    },
+    {
+      "id": "sys-pilot-lab",
+      "type": "APPLICATION_COMPONENT",
+      "name": "Пилотный стенд инноваций"
+    },
+    {
+      "id": "grp-pilot-solutions",
+      "type": "GROUPING",
+      "name": "Экспериментальные решения",
+      "properties": {
+        "groupingId": "pilot-solutions"
+      },
+      "memberIds": [
+        "sys-pilot-lab"
+      ]
+    },
+    {
+      "id": "pl-0",
+      "type": "PLATEAU",
+      "name": "PL-0 «Неявная архитектура»"
+    },
+    {
+      "id": "asm-gap-1",
+      "type": "ASSESSMENT",
+      "name": "ASM-1: нет единого репозитория и ADR"
+    },
+    {
+      "id": "wp-1",
+      "type": "WORK_PACKAGE",
+      "name": "WP-1 Репозиторий и шаблоны ADR"
+    },
+    {
+      "id": "dl-1",
+      "type": "DELIVERABLE",
+      "name": "DL-1 Базовые модели критичных систем и реестр ADR"
+    },
+    {
+      "id": "pl-1",
+      "type": "PLATEAU",
+      "name": "PL-1 «Описанная архитектура»"
+    },
+    {
+      "id": "asm-gap-2",
+      "type": "ASSESSMENT",
+      "name": "ASM-2: нет регулярной оценки инноваций и слабой связанности"
+    },
+    {
+      "id": "wp-2",
+      "type": "WORK_PACKAGE",
+      "name": "WP-2 Технологический радар и стандарты"
+    },
+    {
+      "id": "dl-2",
+      "type": "DELIVERABLE",
+      "name": "DL-2 Утверждённый радар и процесс пилотирования"
+    },
+    {
+      "id": "pl-2",
+      "type": "PLATEAU",
+      "name": "PL-2 «Управляемая эволюция»"
+    },
+    {
+      "id": "asm-gap-3",
+      "type": "ASSESSMENT",
+      "name": "ASM-3: нет автоматизированной проверки архитектурных правил"
+    },
+    {
+      "id": "wp-3",
+      "type": "WORK_PACKAGE",
+      "name": "WP-3 Проверки соответствия в CI"
+    },
+    {
+      "id": "dl-3",
+      "type": "DELIVERABLE",
+      "name": "DL-3 Автоматические проверки моделей и контрактов"
+    },
+    {
+      "id": "pl-3",
+      "type": "PLATEAU",
+      "name": "PL-3 «Слабосвязанная платформа»"
+    }
+  ],
+  "relations": [
+    {
+      "id": "rel-1",
+      "type": "ASSOCIATION",
+      "source": "stk-ea",
+      "target": "drv-spaghetti"
+    },
+    {
+      "id": "rel-2",
+      "type": "ASSOCIATION",
+      "source": "stk-eng",
+      "target": "drv-shadow"
+    },
+    {
+      "id": "rel-3",
+      "type": "ASSOCIATION",
+      "source": "stk-prod",
+      "target": "drv-innov"
+    },
+    {
+      "id": "rel-4",
+      "type": "ASSOCIATION",
+      "source": "drv-spaghetti",
+      "target": "asm-ea"
+    },
+    {
+      "id": "rel-5",
+      "type": "ASSOCIATION",
+      "source": "drv-shadow",
+      "target": "asm-ea"
+    },
+    {
+      "id": "rel-6",
+      "type": "ASSOCIATION",
+      "source": "drv-innov",
+      "target": "asm-ea"
+    },
+    {
+      "id": "rel-7",
+      "type": "INFLUENCE",
+      "source": "asm-ea",
+      "target": "goal-target"
+    },
+    {
+      "id": "rel-8",
+      "type": "INFLUENCE",
+      "source": "asm-ea",
+      "target": "goal-decouple"
+    },
+    {
+      "id": "rel-9",
+      "type": "INFLUENCE",
+      "source": "asm-ea",
+      "target": "goal-exp"
+    },
+    {
+      "id": "rel-10",
+      "type": "REALIZATION",
+      "source": "out-adr",
+      "target": "goal-target"
+    },
+    {
+      "id": "rel-11",
+      "type": "REALIZATION",
+      "source": "out-indep",
+      "target": "goal-decouple"
+    },
+    {
+      "id": "rel-12",
+      "type": "REALIZATION",
+      "source": "out-pilot",
+      "target": "goal-exp"
+    },
+    {
+      "id": "rel-13",
+      "type": "INFLUENCE",
+      "source": "prn-contracts",
+      "target": "goal-target"
+    },
+    {
+      "id": "rel-14",
+      "type": "INFLUENCE",
+      "source": "prn-reuse",
+      "target": "goal-decouple"
+    },
+    {
+      "id": "rel-15",
+      "type": "INFLUENCE",
+      "source": "prn-reversible",
+      "target": "goal-exp"
+    },
+    {
+      "id": "rel-16",
+      "type": "REALIZATION",
+      "source": "req-archrepo",
+      "target": "goal-target"
+    },
+    {
+      "id": "rel-17",
+      "type": "REALIZATION",
+      "source": "req-adr",
+      "target": "goal-decouple"
+    },
+    {
+      "id": "rel-18",
+      "type": "REALIZATION",
+      "source": "req-innov",
+      "target": "goal-exp"
+    },
+    {
+      "id": "rel-19",
+      "type": "REALIZATION",
+      "source": "req-audit",
+      "target": "goal-target"
+    },
+    {
+      "id": "rel-20",
+      "type": "ASSIGNMENT",
+      "source": "role-ea",
+      "target": "proc-ea"
+    },
+    {
+      "id": "rel-21",
+      "type": "ASSIGNMENT",
+      "source": "role-team-arch",
+      "target": "proc-innov"
+    },
+    {
+      "id": "rel-22",
+      "type": "REALIZATION",
+      "source": "proc-ea",
+      "target": "svc-ea"
+    },
+    {
+      "id": "rel-23",
+      "type": "SERVING",
+      "source": "app-archrepo",
+      "target": "proc-ea"
+    },
+    {
+      "id": "rel-24",
+      "type": "ACCESS",
+      "source": "proc-ea",
+      "target": "do-adr"
+    },
+    {
+      "id": "rel-25",
+      "type": "ACCESS",
+      "source": "proc-innov",
+      "target": "do-radar"
+    },
+    {
+      "id": "rel-26",
+      "type": "TRIGGERING",
+      "source": "proc-innov",
+      "target": "proc-ea"
+    },
+    {
+      "id": "rel-27",
+      "type": "REALIZATION",
+      "source": "app-archrepo",
+      "target": "req-archrepo"
+    },
+    {
+      "id": "rel-28",
+      "type": "REALIZATION",
+      "source": "do-adr",
+      "target": "req-adr"
+    },
+    {
+      "id": "rel-29",
+      "type": "REALIZATION",
+      "source": "proc-innov",
+      "target": "req-innov"
+    },
+    {
+      "id": "rel-30",
+      "type": "REALIZATION",
+      "source": "app-archrepo",
+      "target": "req-audit"
+    },
+    {
+      "id": "rel-31",
+      "type": "AGGREGATION",
+      "source": "grp-core-architecture-systems",
+      "target": "req-archrepo",
+      "properties": {
+        "module": "M-EA-INNOV"
+      }
+    },
+    {
+      "id": "rel-32",
+      "type": "AGGREGATION",
+      "source": "grp-core-architecture-systems",
+      "target": "req-adr",
+      "properties": {
+        "module": "M-EA-INNOV"
+      }
+    },
+    {
+      "id": "rel-33",
+      "type": "AGGREGATION",
+      "source": "grp-pilot-solutions",
+      "target": "req-innov",
+      "properties": {
+        "module": "M-EA-INNOV"
+      }
+    },
+    {
+      "id": "rel-34",
+      "type": "ASSOCIATION",
+      "source": "asm-gap-1",
+      "target": "pl-0"
+    },
+    {
+      "id": "rel-35",
+      "type": "ASSOCIATION",
+      "source": "asm-gap-1",
+      "target": "pl-1"
+    },
+    {
+      "id": "rel-36",
+      "type": "REALIZATION",
+      "source": "wp-1",
+      "target": "dl-1"
+    },
+    {
+      "id": "rel-37",
+      "type": "REALIZATION",
+      "source": "wp-1",
+      "target": "pl-1"
+    },
+    {
+      "id": "rel-38",
+      "type": "ASSOCIATION",
+      "source": "asm-gap-2",
+      "target": "pl-1"
+    },
+    {
+      "id": "rel-39",
+      "type": "ASSOCIATION",
+      "source": "asm-gap-2",
+      "target": "pl-2"
+    },
+    {
+      "id": "rel-40",
+      "type": "REALIZATION",
+      "source": "wp-2",
+      "target": "dl-2"
+    },
+    {
+      "id": "rel-41",
+      "type": "REALIZATION",
+      "source": "wp-2",
+      "target": "pl-2"
+    },
+    {
+      "id": "rel-42",
+      "type": "ASSOCIATION",
+      "source": "asm-gap-3",
+      "target": "pl-2"
+    },
+    {
+      "id": "rel-43",
+      "type": "ASSOCIATION",
+      "source": "asm-gap-3",
+      "target": "pl-3"
+    },
+    {
+      "id": "rel-44",
+      "type": "REALIZATION",
+      "source": "wp-3",
+      "target": "dl-3"
+    },
+    {
+      "id": "rel-45",
+      "type": "REALIZATION",
+      "source": "wp-3",
+      "target": "pl-3"
+    }
+  ],
+  "views": [
+    {
+      "id": "motivation",
+      "name": "Мотивация",
+      "viewNodes": [
+        {
+          "elementId": "stk-ea",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "elementId": "stk-eng",
+          "x": 280,
+          "y": 40
+        },
+        {
+          "elementId": "stk-prod",
+          "x": 520,
+          "y": 40
+        },
+        {
+          "elementId": "drv-spaghetti",
+          "x": 40,
+          "y": 170
+        },
+        {
+          "elementId": "drv-shadow",
+          "x": 280,
+          "y": 170
+        },
+        {
+          "elementId": "drv-innov",
+          "x": 520,
+          "y": 170
+        },
+        {
+          "elementId": "asm-ea",
+          "x": 40,
+          "y": 300
+        },
+        {
+          "elementId": "goal-target",
+          "x": 40,
+          "y": 430
+        },
+        {
+          "elementId": "goal-decouple",
+          "x": 280,
+          "y": 430
+        },
+        {
+          "elementId": "goal-exp",
+          "x": 520,
+          "y": 430
+        },
+        {
+          "elementId": "out-adr",
+          "x": 40,
+          "y": 560
+        },
+        {
+          "elementId": "out-indep",
+          "x": 280,
+          "y": 560
+        },
+        {
+          "elementId": "out-pilot",
+          "x": 520,
+          "y": 560
+        },
+        {
+          "elementId": "prn-contracts",
+          "x": 760,
+          "y": 560
+        },
+        {
+          "elementId": "prn-reuse",
+          "x": 1000,
+          "y": 560
+        },
+        {
+          "elementId": "prn-reversible",
+          "x": 1240,
+          "y": 560
+        },
+        {
+          "elementId": "req-archrepo",
+          "x": 40,
+          "y": 690
+        },
+        {
+          "elementId": "req-adr",
+          "x": 280,
+          "y": 690
+        },
+        {
+          "elementId": "req-innov",
+          "x": 520,
+          "y": 690
+        },
+        {
+          "elementId": "req-audit",
+          "x": 760,
+          "y": 690
+        }
+      ],
+      "viewEdges": [
+        {
+          "relationId": "rel-1"
+        },
+        {
+          "relationId": "rel-2"
+        },
+        {
+          "relationId": "rel-3"
+        },
+        {
+          "relationId": "rel-4"
+        },
+        {
+          "relationId": "rel-5"
+        },
+        {
+          "relationId": "rel-6"
+        },
+        {
+          "relationId": "rel-7"
+        },
+        {
+          "relationId": "rel-8"
+        },
+        {
+          "relationId": "rel-9"
+        },
+        {
+          "relationId": "rel-10"
+        },
+        {
+          "relationId": "rel-11"
+        },
+        {
+          "relationId": "rel-12"
+        },
+        {
+          "relationId": "rel-13"
+        },
+        {
+          "relationId": "rel-14"
+        },
+        {
+          "relationId": "rel-15"
+        },
+        {
+          "relationId": "rel-16"
+        },
+        {
+          "relationId": "rel-17"
+        },
+        {
+          "relationId": "rel-18"
+        },
+        {
+          "relationId": "rel-19"
+        }
+      ]
+    },
+    {
+      "id": "solution",
+      "name": "Типовое решение",
+      "viewNodes": [
+        {
+          "elementId": "role-ea",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "elementId": "role-team-arch",
+          "x": 280,
+          "y": 40
+        },
+        {
+          "elementId": "proc-ea",
+          "x": 40,
+          "y": 170
+        },
+        {
+          "elementId": "proc-innov",
+          "x": 280,
+          "y": 170
+        },
+        {
+          "elementId": "svc-ea",
+          "x": 520,
+          "y": 170
+        },
+        {
+          "elementId": "app-archrepo",
+          "x": 40,
+          "y": 300
+        },
+        {
+          "elementId": "do-adr",
+          "x": 40,
+          "y": 430
+        },
+        {
+          "elementId": "do-radar",
+          "x": 280,
+          "y": 430
+        },
+        {
+          "elementId": "req-archrepo",
+          "x": 40,
+          "y": 560
+        },
+        {
+          "elementId": "req-adr",
+          "x": 280,
+          "y": 560
+        },
+        {
+          "elementId": "req-innov",
+          "x": 520,
+          "y": 560
+        },
+        {
+          "elementId": "req-audit",
+          "x": 760,
+          "y": 560
+        }
+      ],
+      "viewEdges": [
+        {
+          "relationId": "rel-20"
+        },
+        {
+          "relationId": "rel-21"
+        },
+        {
+          "relationId": "rel-22"
+        },
+        {
+          "relationId": "rel-23"
+        },
+        {
+          "relationId": "rel-24"
+        },
+        {
+          "relationId": "rel-25"
+        },
+        {
+          "relationId": "rel-26"
+        },
+        {
+          "relationId": "rel-27"
+        },
+        {
+          "relationId": "rel-28"
+        },
+        {
+          "relationId": "rel-29"
+        },
+        {
+          "relationId": "rel-30"
+        }
+      ]
+    },
+    {
+      "id": "groupings",
+      "name": "Группировки и требования",
+      "viewNodes": [
+        {
+          "elementId": "grp-core-architecture-systems",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "elementId": "grp-pilot-solutions",
+          "x": 280,
+          "y": 40
+        },
+        {
+          "elementId": "sys-core-bus",
+          "x": 40,
+          "y": 170
+        },
+        {
+          "elementId": "sys-pilot-lab",
+          "x": 280,
+          "y": 170
+        },
+        {
+          "elementId": "req-archrepo",
+          "x": 40,
+          "y": 300
+        },
+        {
+          "elementId": "req-adr",
+          "x": 280,
+          "y": 300
+        },
+        {
+          "elementId": "req-innov",
+          "x": 520,
+          "y": 300
+        }
+      ],
+      "viewEdges": [
+        {
+          "relationId": "rel-31"
+        },
+        {
+          "relationId": "rel-32"
+        },
+        {
+          "relationId": "rel-33"
+        }
+      ]
+    },
+    {
+      "id": "roadmap",
+      "name": "Дорожная карта",
+      "viewNodes": [
+        {
+          "elementId": "pl-0",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "elementId": "pl-1",
+          "x": 280,
+          "y": 40
+        },
+        {
+          "elementId": "pl-2",
+          "x": 520,
+          "y": 40
+        },
+        {
+          "elementId": "pl-3",
+          "x": 760,
+          "y": 40
+        },
+        {
+          "elementId": "asm-gap-1",
+          "x": 40,
+          "y": 170
+        },
+        {
+          "elementId": "asm-gap-2",
+          "x": 280,
+          "y": 170
+        },
+        {
+          "elementId": "asm-gap-3",
+          "x": 520,
+          "y": 170
+        },
+        {
+          "elementId": "wp-1",
+          "x": 40,
+          "y": 300
+        },
+        {
+          "elementId": "wp-2",
+          "x": 280,
+          "y": 300
+        },
+        {
+          "elementId": "wp-3",
+          "x": 520,
+          "y": 300
+        },
+        {
+          "elementId": "dl-1",
+          "x": 40,
+          "y": 430
+        },
+        {
+          "elementId": "dl-2",
+          "x": 280,
+          "y": 430
+        },
+        {
+          "elementId": "dl-3",
+          "x": 520,
+          "y": 430
+        }
+      ],
+      "viewEdges": [
+        {
+          "relationId": "rel-34"
+        },
+        {
+          "relationId": "rel-35"
+        },
+        {
+          "relationId": "rel-36"
+        },
+        {
+          "relationId": "rel-37"
+        },
+        {
+          "relationId": "rel-38"
+        },
+        {
+          "relationId": "rel-39"
+        },
+        {
+          "relationId": "rel-40"
+        },
+        {
+          "relationId": "rel-41"
+        },
+        {
+          "relationId": "rel-42"
+        },
+        {
+          "relationId": "rel-43"
+        },
+        {
+          "relationId": "rel-44"
+        },
+        {
+          "relationId": "rel-45"
+        }
+      ]
+    }
+  ]
+}

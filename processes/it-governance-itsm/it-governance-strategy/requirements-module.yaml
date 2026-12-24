@@ -1,0 +1,80 @@
+# Манифест модуля M-IT-GOV «Управление ИТ, стратегия и портфель».
+# Требования описаны в requirements/T-<DOM>-NNN.md в формате каталога mess-systems/requirements.
+# Режимы принятия те же, что в adoption.yaml репозитория requirements: inherit, refine, waive.
+
+id: M-IT-GOV
+title: 'Управление ИТ, стратегия и портфель'
+domain: it-governance-itsm
+metamodel: archimate-4
+status: draft
+owner: role-it-governance
+
+requirements:
+  catalog: https://github.com/mess-systems/requirements
+  release: 0.1.0
+  reused:
+    - {id: T-GOV-001, title: Журнал аудита действий пользователей и агентов, stage: 2}
+  new:
+    - {id: T-GOV-003, file: requirements/T-GOV-003.md, stage: 1}
+    - {id: T-GOV-004, file: requirements/T-GOV-004.md, stage: 1}
+    - {id: T-GOV-005, file: requirements/T-GOV-005.md, stage: 2}
+    - {id: T-GOV-006, file: requirements/T-GOV-006.md, stage: 2}
+
+proposed_set:
+  id: it-governance-baseline
+  kind: set
+  title: 'Управление ИТ, стратегия и портфель'
+  includes: [ent-baseline@0.1]
+  items: [T-GOV-001, T-GOV-003, T-GOV-004, T-GOV-005, T-GOV-006]
+
+motivation:
+  stakeholders: [stk-board, stk-cio, stk-biz, stk-pmo]
+  drivers: [drv-align, drv-scatter, drv-value]
+  goals: [goal-align, goal-value, goal-res]
+  requirement_links:
+    req-model: T-GOV-003
+    req-strategy: T-GOV-004
+    req-portfolio: T-GOV-005
+    req-comms: T-GOV-006
+    req-audit: T-GOV-001
+
+groupings:
+  - id: strategic-initiatives
+    title: Стратегические инициативы
+    membership: крупные программы и проекты изменения технологий и продуктов
+    attach:
+      - {id: T-GOV-004, mode: inherit}
+      - {id: T-GOV-005, mode: inherit}
+  - id: governance-bodies
+    title: Органы управления ИТ
+    membership: 'комитеты, советы и владельцы портфельных решений'
+    attach:
+      - {id: T-GOV-003, mode: inherit}
+      - {id: T-GOV-006, mode: inherit}
+      - {id: T-GOV-001, mode: inherit}
+
+inheritance_rules:
+  - Требование привязывается к группировке связью Aggregation от группировки к Requirement.
+  - Вложенная группировка наследует требования родительской; циклы запрещены.
+  - Элемент в нескольких группировках получает объединение требований без дублей.
+  - Действующие требования вычисляются, в элемент не копируются; для каждого видно источник (группировка и модуль).
+  - Исключение или уточнение задаётся только через adoption.yaml проекта (waive с причиной, владельцем и сроком пересмотра; refine со ссылкой by).
+  - Изменение членства или привязки, предложенное агентом, применяется только после принятия proposal человеком.
+
+standards:
+  - {standard: COBIT 7, ids: [EDM01, EDM02, EDM04, EDM05, APO01, APO02, APO05]}
+  - {standard: ITIL (Version 5) / ITIL 4, ids: [Strategy management, Portfolio management]}
+  - {standard: NIST CSF 2.0, ids: [GV.OC]}
+
+mappings:
+  - framework: COBIT 7
+    url: https://www.isaca.org/resources/cobit
+    ids: [EDM01, EDM02, EDM04, EDM05, APO01, APO02, APO05]
+  - framework: ITIL (Version 5) / ITIL 4
+    url: https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154
+    ids: [Strategy management, Portfolio management]
+  - framework: NIST CSF 2.0
+    url: https://www.nist.gov/cyberframework
+    ids: [GV.OC]
+
+reference_model: reference-model.arch.json

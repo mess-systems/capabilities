@@ -1,0 +1,936 @@
+{
+  "$schema": "https://mess.systems/schemas/linked-workspace/archjson/1.json",
+  "name": "M-APPSEC Безопасная разработка (AppSec): типовое решение",
+  "elements": [
+    {
+      "id": "stk-appsec",
+      "type": "STAKEHOLDER",
+      "name": "Команда AppSec"
+    },
+    {
+      "id": "stk-dev",
+      "type": "STAKEHOLDER",
+      "name": "Разработчики"
+    },
+    {
+      "id": "stk-qa",
+      "type": "STAKEHOLDER",
+      "name": "Инженеры тестирования"
+    },
+    {
+      "id": "drv-late",
+      "type": "DRIVER",
+      "name": "Уязвимости архитектуры и логики дорого исправлять после релиза"
+    },
+    {
+      "id": "drv-gaps",
+      "type": "DRIVER",
+      "name": "Типовые ошибки кодирования и IaC попадают в продуктив"
+    },
+    {
+      "id": "asm-appsec",
+      "type": "ASSESSMENT",
+      "name": "Охват практик AppSec по SDLC"
+    },
+    {
+      "id": "goal-design",
+      "type": "GOAL",
+      "name": "Риски и требования ИБ определяются на этапе проектирования"
+    },
+    {
+      "id": "goal-auto",
+      "type": "GOAL",
+      "name": "SAST, SCA и проверки IaC встроены в каждый запрос на слияние"
+    },
+    {
+      "id": "goal-verify",
+      "type": "GOAL",
+      "name": "Перед выпуском критичных сервисов выполняются DAST и тесты ИБ"
+    },
+    {
+      "id": "out-tm",
+      "type": "OUTCOME",
+      "name": "Покрытие моделированием угроз"
+    },
+    {
+      "id": "out-gate",
+      "type": "OUTCOME",
+      "name": "Автоматические проверки в CI"
+    },
+    {
+      "id": "prn-shift",
+      "type": "PRINCIPLE",
+      "name": "Дефекты безопасности ищутся максимально близко к месту их появления"
+    },
+    {
+      "id": "prn-std",
+      "type": "PRINCIPLE",
+      "name": "Стандартные защищённые компоненты предпочтительнее самописной криптографии и авторизации"
+    },
+    {
+      "id": "req-tm",
+      "type": "REQUIREMENT",
+      "name": "Моделирование угроз и стандарты ИБ",
+      "properties": {
+        "requirementId": "T-SEC-009"
+      }
+    },
+    {
+      "id": "req-sast",
+      "type": "REQUIREMENT",
+      "name": "SAST, SCA и проверки IaC в CI",
+      "properties": {
+        "requirementId": "T-SEC-010"
+      }
+    },
+    {
+      "id": "req-dast",
+      "type": "REQUIREMENT",
+      "name": "DAST и автотесты ИБ в preprod",
+      "properties": {
+        "requirementId": "T-SEC-011"
+      }
+    },
+    {
+      "id": "req-manual",
+      "type": "REQUIREMENT",
+      "name": "Ручные проверки и пентест в preprod",
+      "properties": {
+        "requirementId": "T-SEC-012"
+      }
+    },
+    {
+      "id": "req-nosec",
+      "type": "REQUIREMENT",
+      "name": "Запрет секретов в коде",
+      "properties": {
+        "requirementId": "T-IAM-027",
+        "requirementKind": "constraint"
+      }
+    },
+    {
+      "id": "role-appsec",
+      "type": "ROLE",
+      "name": "Инженер AppSec"
+    },
+    {
+      "id": "role-dev",
+      "type": "ROLE",
+      "name": "Разработчик"
+    },
+    {
+      "id": "proc-design",
+      "type": "PROCESS",
+      "name": "Проектирование с учётом угроз"
+    },
+    {
+      "id": "proc-test",
+      "type": "PROCESS",
+      "name": "Автоматическое и ручное тестирование ИБ"
+    },
+    {
+      "id": "app-sast",
+      "type": "APPLICATION_COMPONENT",
+      "name": "Платформа SAST / SCA / IaC"
+    },
+    {
+      "id": "app-dast",
+      "type": "APPLICATION_COMPONENT",
+      "name": "Платформа DAST и стенды preprod"
+    },
+    {
+      "id": "do-std",
+      "type": "DATA_OBJECT",
+      "name": "Стандарты ИБ и модели угроз"
+    },
+    {
+      "id": "svc-appsec",
+      "type": "SERVICE",
+      "name": "Сервис сопровождения AppSec"
+    },
+    {
+      "id": "sys-pub-api",
+      "type": "APPLICATION_COMPONENT",
+      "name": "Публичный API-сервис"
+    },
+    {
+      "id": "grp-externally-exposed-apps",
+      "type": "GROUPING",
+      "name": "Внешне доступные приложения и API",
+      "properties": {
+        "groupingId": "externally-exposed-apps"
+      },
+      "memberIds": [
+        "sys-pub-api"
+      ]
+    },
+    {
+      "id": "pl-0",
+      "type": "PLATEAU",
+      "name": "PL-0 «Проверки от случая к случаю»"
+    },
+    {
+      "id": "asm-gap-1",
+      "type": "ASSESSMENT",
+      "name": "ASM-1: нет стандартов и сканеров в CI"
+    },
+    {
+      "id": "wp-1",
+      "type": "WORK_PACKAGE",
+      "name": "WP-1 Стандарты ИБ и SAST/SCA в CI"
+    },
+    {
+      "id": "dl-1",
+      "type": "DELIVERABLE",
+      "name": "DL-1 Базовые стандарты и проверки в PR"
+    },
+    {
+      "id": "pl-1",
+      "type": "PLATEAU",
+      "name": "PL-1 «Базовый shift-left»"
+    },
+    {
+      "id": "asm-gap-2",
+      "type": "ASSESSMENT",
+      "name": "ASM-2: нет моделирования угроз и DAST"
+    },
+    {
+      "id": "wp-2",
+      "type": "WORK_PACKAGE",
+      "name": "WP-2 Threat modeling и DAST в preprod"
+    },
+    {
+      "id": "dl-2",
+      "type": "DELIVERABLE",
+      "name": "DL-2 Шаблоны моделей угроз и сканирование preprod"
+    },
+    {
+      "id": "pl-2",
+      "type": "PLATEAU",
+      "name": "PL-2 «Встроенный AppSec»"
+    },
+    {
+      "id": "asm-gap-3",
+      "type": "ASSESSMENT",
+      "name": "ASM-3: нет регулярных ручных проверок критичных изменений"
+    },
+    {
+      "id": "wp-3",
+      "type": "WORK_PACKAGE",
+      "name": "WP-3 Целевой пентест и автотесты ИБ"
+    },
+    {
+      "id": "dl-3",
+      "type": "DELIVERABLE",
+      "name": "DL-3 Регламент ручных проверок и регрессия ИБ"
+    },
+    {
+      "id": "pl-3",
+      "type": "PLATEAU",
+      "name": "PL-3 «Зрелая безопасная разработка»"
+    }
+  ],
+  "relations": [
+    {
+      "id": "rel-1",
+      "type": "ASSOCIATION",
+      "source": "stk-appsec",
+      "target": "drv-late"
+    },
+    {
+      "id": "rel-2",
+      "type": "ASSOCIATION",
+      "source": "stk-dev",
+      "target": "drv-gaps"
+    },
+    {
+      "id": "rel-3",
+      "type": "ASSOCIATION",
+      "source": "stk-qa",
+      "target": "drv-late"
+    },
+    {
+      "id": "rel-4",
+      "type": "ASSOCIATION",
+      "source": "drv-late",
+      "target": "asm-appsec"
+    },
+    {
+      "id": "rel-5",
+      "type": "ASSOCIATION",
+      "source": "drv-gaps",
+      "target": "asm-appsec"
+    },
+    {
+      "id": "rel-6",
+      "type": "INFLUENCE",
+      "source": "asm-appsec",
+      "target": "goal-design"
+    },
+    {
+      "id": "rel-7",
+      "type": "INFLUENCE",
+      "source": "asm-appsec",
+      "target": "goal-auto"
+    },
+    {
+      "id": "rel-8",
+      "type": "INFLUENCE",
+      "source": "asm-appsec",
+      "target": "goal-verify"
+    },
+    {
+      "id": "rel-9",
+      "type": "REALIZATION",
+      "source": "out-tm",
+      "target": "goal-design"
+    },
+    {
+      "id": "rel-10",
+      "type": "REALIZATION",
+      "source": "out-gate",
+      "target": "goal-auto"
+    },
+    {
+      "id": "rel-11",
+      "type": "INFLUENCE",
+      "source": "prn-shift",
+      "target": "goal-design"
+    },
+    {
+      "id": "rel-12",
+      "type": "INFLUENCE",
+      "source": "prn-std",
+      "target": "goal-auto"
+    },
+    {
+      "id": "rel-13",
+      "type": "REALIZATION",
+      "source": "req-tm",
+      "target": "goal-design"
+    },
+    {
+      "id": "rel-14",
+      "type": "REALIZATION",
+      "source": "req-sast",
+      "target": "goal-auto"
+    },
+    {
+      "id": "rel-15",
+      "type": "REALIZATION",
+      "source": "req-dast",
+      "target": "goal-verify"
+    },
+    {
+      "id": "rel-16",
+      "type": "REALIZATION",
+      "source": "req-manual",
+      "target": "goal-design"
+    },
+    {
+      "id": "rel-17",
+      "type": "REALIZATION",
+      "source": "req-nosec",
+      "target": "goal-auto"
+    },
+    {
+      "id": "rel-18",
+      "type": "ASSIGNMENT",
+      "source": "role-appsec",
+      "target": "proc-design"
+    },
+    {
+      "id": "rel-19",
+      "type": "ASSIGNMENT",
+      "source": "role-dev",
+      "target": "proc-test"
+    },
+    {
+      "id": "rel-20",
+      "type": "REALIZATION",
+      "source": "proc-design",
+      "target": "svc-appsec"
+    },
+    {
+      "id": "rel-21",
+      "type": "SERVING",
+      "source": "app-sast",
+      "target": "proc-test"
+    },
+    {
+      "id": "rel-22",
+      "type": "SERVING",
+      "source": "app-dast",
+      "target": "proc-test"
+    },
+    {
+      "id": "rel-23",
+      "type": "ACCESS",
+      "source": "proc-design",
+      "target": "do-std"
+    },
+    {
+      "id": "rel-24",
+      "type": "TRIGGERING",
+      "source": "proc-design",
+      "target": "proc-test"
+    },
+    {
+      "id": "rel-25",
+      "type": "REALIZATION",
+      "source": "proc-design",
+      "target": "req-tm"
+    },
+    {
+      "id": "rel-26",
+      "type": "REALIZATION",
+      "source": "app-sast",
+      "target": "req-sast"
+    },
+    {
+      "id": "rel-27",
+      "type": "REALIZATION",
+      "source": "app-dast",
+      "target": "req-dast"
+    },
+    {
+      "id": "rel-28",
+      "type": "REALIZATION",
+      "source": "proc-test",
+      "target": "req-manual"
+    },
+    {
+      "id": "rel-29",
+      "type": "REALIZATION",
+      "source": "app-sast",
+      "target": "req-nosec"
+    },
+    {
+      "id": "rel-30",
+      "type": "AGGREGATION",
+      "source": "grp-externally-exposed-apps",
+      "target": "req-tm",
+      "properties": {
+        "module": "M-APPSEC"
+      }
+    },
+    {
+      "id": "rel-31",
+      "type": "AGGREGATION",
+      "source": "grp-externally-exposed-apps",
+      "target": "req-sast",
+      "properties": {
+        "module": "M-APPSEC"
+      }
+    },
+    {
+      "id": "rel-32",
+      "type": "AGGREGATION",
+      "source": "grp-externally-exposed-apps",
+      "target": "req-dast",
+      "properties": {
+        "module": "M-APPSEC"
+      }
+    },
+    {
+      "id": "rel-33",
+      "type": "AGGREGATION",
+      "source": "grp-externally-exposed-apps",
+      "target": "req-manual",
+      "properties": {
+        "module": "M-APPSEC"
+      }
+    },
+    {
+      "id": "rel-34",
+      "type": "ASSOCIATION",
+      "source": "asm-gap-1",
+      "target": "pl-0"
+    },
+    {
+      "id": "rel-35",
+      "type": "ASSOCIATION",
+      "source": "asm-gap-1",
+      "target": "pl-1"
+    },
+    {
+      "id": "rel-36",
+      "type": "REALIZATION",
+      "source": "wp-1",
+      "target": "dl-1"
+    },
+    {
+      "id": "rel-37",
+      "type": "REALIZATION",
+      "source": "wp-1",
+      "target": "pl-1"
+    },
+    {
+      "id": "rel-38",
+      "type": "ASSOCIATION",
+      "source": "asm-gap-2",
+      "target": "pl-1"
+    },
+    {
+      "id": "rel-39",
+      "type": "ASSOCIATION",
+      "source": "asm-gap-2",
+      "target": "pl-2"
+    },
+    {
+      "id": "rel-40",
+      "type": "REALIZATION",
+      "source": "wp-2",
+      "target": "dl-2"
+    },
+    {
+      "id": "rel-41",
+      "type": "REALIZATION",
+      "source": "wp-2",
+      "target": "pl-2"
+    },
+    {
+      "id": "rel-42",
+      "type": "ASSOCIATION",
+      "source": "asm-gap-3",
+      "target": "pl-2"
+    },
+    {
+      "id": "rel-43",
+      "type": "ASSOCIATION",
+      "source": "asm-gap-3",
+      "target": "pl-3"
+    },
+    {
+      "id": "rel-44",
+      "type": "REALIZATION",
+      "source": "wp-3",
+      "target": "dl-3"
+    },
+    {
+      "id": "rel-45",
+      "type": "REALIZATION",
+      "source": "wp-3",
+      "target": "pl-3"
+    }
+  ],
+  "views": [
+    {
+      "id": "motivation",
+      "name": "Мотивация",
+      "viewNodes": [
+        {
+          "elementId": "stk-appsec",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "elementId": "stk-dev",
+          "x": 280,
+          "y": 40
+        },
+        {
+          "elementId": "stk-qa",
+          "x": 520,
+          "y": 40
+        },
+        {
+          "elementId": "drv-late",
+          "x": 40,
+          "y": 170
+        },
+        {
+          "elementId": "drv-gaps",
+          "x": 280,
+          "y": 170
+        },
+        {
+          "elementId": "asm-appsec",
+          "x": 40,
+          "y": 300
+        },
+        {
+          "elementId": "goal-design",
+          "x": 40,
+          "y": 430
+        },
+        {
+          "elementId": "goal-auto",
+          "x": 280,
+          "y": 430
+        },
+        {
+          "elementId": "goal-verify",
+          "x": 520,
+          "y": 430
+        },
+        {
+          "elementId": "out-tm",
+          "x": 40,
+          "y": 560
+        },
+        {
+          "elementId": "out-gate",
+          "x": 280,
+          "y": 560
+        },
+        {
+          "elementId": "prn-shift",
+          "x": 520,
+          "y": 560
+        },
+        {
+          "elementId": "prn-std",
+          "x": 760,
+          "y": 560
+        },
+        {
+          "elementId": "req-tm",
+          "x": 40,
+          "y": 690
+        },
+        {
+          "elementId": "req-sast",
+          "x": 280,
+          "y": 690
+        },
+        {
+          "elementId": "req-dast",
+          "x": 520,
+          "y": 690
+        },
+        {
+          "elementId": "req-manual",
+          "x": 760,
+          "y": 690
+        },
+        {
+          "elementId": "req-nosec",
+          "x": 1000,
+          "y": 690
+        }
+      ],
+      "viewEdges": [
+        {
+          "relationId": "rel-1"
+        },
+        {
+          "relationId": "rel-2"
+        },
+        {
+          "relationId": "rel-3"
+        },
+        {
+          "relationId": "rel-4"
+        },
+        {
+          "relationId": "rel-5"
+        },
+        {
+          "relationId": "rel-6"
+        },
+        {
+          "relationId": "rel-7"
+        },
+        {
+          "relationId": "rel-8"
+        },
+        {
+          "relationId": "rel-9"
+        },
+        {
+          "relationId": "rel-10"
+        },
+        {
+          "relationId": "rel-11"
+        },
+        {
+          "relationId": "rel-12"
+        },
+        {
+          "relationId": "rel-13"
+        },
+        {
+          "relationId": "rel-14"
+        },
+        {
+          "relationId": "rel-15"
+        },
+        {
+          "relationId": "rel-16"
+        },
+        {
+          "relationId": "rel-17"
+        }
+      ]
+    },
+    {
+      "id": "solution",
+      "name": "Типовое решение",
+      "viewNodes": [
+        {
+          "elementId": "role-appsec",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "elementId": "role-dev",
+          "x": 280,
+          "y": 40
+        },
+        {
+          "elementId": "proc-design",
+          "x": 40,
+          "y": 170
+        },
+        {
+          "elementId": "proc-test",
+          "x": 280,
+          "y": 170
+        },
+        {
+          "elementId": "svc-appsec",
+          "x": 520,
+          "y": 170
+        },
+        {
+          "elementId": "app-sast",
+          "x": 40,
+          "y": 300
+        },
+        {
+          "elementId": "app-dast",
+          "x": 280,
+          "y": 300
+        },
+        {
+          "elementId": "do-std",
+          "x": 40,
+          "y": 430
+        },
+        {
+          "elementId": "req-tm",
+          "x": 40,
+          "y": 560
+        },
+        {
+          "elementId": "req-sast",
+          "x": 280,
+          "y": 560
+        },
+        {
+          "elementId": "req-dast",
+          "x": 520,
+          "y": 560
+        },
+        {
+          "elementId": "req-manual",
+          "x": 760,
+          "y": 560
+        },
+        {
+          "elementId": "req-nosec",
+          "x": 1000,
+          "y": 560
+        }
+      ],
+      "viewEdges": [
+        {
+          "relationId": "rel-18"
+        },
+        {
+          "relationId": "rel-19"
+        },
+        {
+          "relationId": "rel-20"
+        },
+        {
+          "relationId": "rel-21"
+        },
+        {
+          "relationId": "rel-22"
+        },
+        {
+          "relationId": "rel-23"
+        },
+        {
+          "relationId": "rel-24"
+        },
+        {
+          "relationId": "rel-25"
+        },
+        {
+          "relationId": "rel-26"
+        },
+        {
+          "relationId": "rel-27"
+        },
+        {
+          "relationId": "rel-28"
+        },
+        {
+          "relationId": "rel-29"
+        }
+      ]
+    },
+    {
+      "id": "groupings",
+      "name": "Группировки и требования",
+      "viewNodes": [
+        {
+          "elementId": "grp-externally-exposed-apps",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "elementId": "sys-pub-api",
+          "x": 40,
+          "y": 170
+        },
+        {
+          "elementId": "req-tm",
+          "x": 40,
+          "y": 300
+        },
+        {
+          "elementId": "req-sast",
+          "x": 280,
+          "y": 300
+        },
+        {
+          "elementId": "req-dast",
+          "x": 520,
+          "y": 300
+        },
+        {
+          "elementId": "req-manual",
+          "x": 760,
+          "y": 300
+        }
+      ],
+      "viewEdges": [
+        {
+          "relationId": "rel-30"
+        },
+        {
+          "relationId": "rel-31"
+        },
+        {
+          "relationId": "rel-32"
+        },
+        {
+          "relationId": "rel-33"
+        }
+      ]
+    },
+    {
+      "id": "roadmap",
+      "name": "Дорожная карта",
+      "viewNodes": [
+        {
+          "elementId": "pl-0",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "elementId": "pl-1",
+          "x": 280,
+          "y": 40
+        },
+        {
+          "elementId": "pl-2",
+          "x": 520,
+          "y": 40
+        },
+        {
+          "elementId": "pl-3",
+          "x": 760,
+          "y": 40
+        },
+        {
+          "elementId": "asm-gap-1",
+          "x": 40,
+          "y": 170
+        },
+        {
+          "elementId": "asm-gap-2",
+          "x": 280,
+          "y": 170
+        },
+        {
+          "elementId": "asm-gap-3",
+          "x": 520,
+          "y": 170
+        },
+        {
+          "elementId": "wp-1",
+          "x": 40,
+          "y": 300
+        },
+        {
+          "elementId": "wp-2",
+          "x": 280,
+          "y": 300
+        },
+        {
+          "elementId": "wp-3",
+          "x": 520,
+          "y": 300
+        },
+        {
+          "elementId": "dl-1",
+          "x": 40,
+          "y": 430
+        },
+        {
+          "elementId": "dl-2",
+          "x": 280,
+          "y": 430
+        },
+        {
+          "elementId": "dl-3",
+          "x": 520,
+          "y": 430
+        }
+      ],
+      "viewEdges": [
+        {
+          "relationId": "rel-34"
+        },
+        {
+          "relationId": "rel-35"
+        },
+        {
+          "relationId": "rel-36"
+        },
+        {
+          "relationId": "rel-37"
+        },
+        {
+          "relationId": "rel-38"
+        },
+        {
+          "relationId": "rel-39"
+        },
+        {
+          "relationId": "rel-40"
+        },
+        {
+          "relationId": "rel-41"
+        },
+        {
+          "relationId": "rel-42"
+        },
+        {
+          "relationId": "rel-43"
+        },
+        {
+          "relationId": "rel-44"
+        },
+        {
+          "relationId": "rel-45"
+        }
+      ]
+    }
+  ]
+}

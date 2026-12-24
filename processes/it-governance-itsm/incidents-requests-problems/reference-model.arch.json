@@ -1,0 +1,973 @@
+{
+  "$schema": "https://mess.systems/schemas/linked-workspace/archjson/1.json",
+  "name": "M-ITSM-IRP Инциденты, запросы и управление проблемами: типовое решение",
+  "elements": [
+    {
+      "id": "stk-users",
+      "type": "STAKEHOLDER",
+      "name": "Пользователи"
+    },
+    {
+      "id": "stk-sd",
+      "type": "STAKEHOLDER",
+      "name": "Служба поддержки"
+    },
+    {
+      "id": "stk-sre",
+      "type": "STAKEHOLDER",
+      "name": "Эксплуатация и разработка"
+    },
+    {
+      "id": "drv-repeat",
+      "type": "DRIVER",
+      "name": "Одни и те же сбои повторяются из-за отсутствия разбора причин"
+    },
+    {
+      "id": "drv-mttr",
+      "type": "DRIVER",
+      "name": "Длительное восстановление при неясной эскалации"
+    },
+    {
+      "id": "asm-irp",
+      "type": "ASSESSMENT",
+      "name": "Зрелость Service Desk и разбора проблем"
+    },
+    {
+      "id": "goal-restore",
+      "type": "GOAL",
+      "name": "Услуги восстанавливаются в целевые сроки при минимизации влияния"
+    },
+    {
+      "id": "goal-req",
+      "type": "GOAL",
+      "name": "Типовые запросы исполняются по стандартизованным сценариям"
+    },
+    {
+      "id": "goal-rca",
+      "type": "GOAL",
+      "name": "Повторяющиеся и критичные инциденты приводят к устранению корневых причин"
+    },
+    {
+      "id": "out-mttr",
+      "type": "OUTCOME",
+      "name": "Снижение времени восстановления"
+    },
+    {
+      "id": "out-rca",
+      "type": "OUTCOME",
+      "name": "Закрытые корректирующие действия"
+    },
+    {
+      "id": "prn-blameless",
+      "type": "PRINCIPLE",
+      "name": "Разбор инцидента направлен на улучшение системы, а не поиск виновных"
+    },
+    {
+      "id": "prn-single-desk",
+      "type": "PRINCIPLE",
+      "name": "Все обращения проходят через единую систему регистрации"
+    },
+    {
+      "id": "req-desk",
+      "type": "REQUIREMENT",
+      "name": "Единая точка приёма обращений",
+      "properties": {
+        "requirementId": "T-ITSM-007"
+      }
+    },
+    {
+      "id": "req-inc",
+      "type": "REQUIREMENT",
+      "name": "Реагирование и эскалация инцидентов",
+      "properties": {
+        "requirementId": "T-ITSM-008"
+      }
+    },
+    {
+      "id": "req-sreq",
+      "type": "REQUIREMENT",
+      "name": "Шаблоны типовых запросов",
+      "properties": {
+        "requirementId": "T-ITSM-009"
+      }
+    },
+    {
+      "id": "req-prob",
+      "type": "REQUIREMENT",
+      "name": "Анализ первопричин и известные ошибки",
+      "properties": {
+        "requirementId": "T-ITSM-010"
+      }
+    },
+    {
+      "id": "req-alerts",
+      "type": "REQUIREMENT",
+      "name": "Оповещения для типовых отказов",
+      "properties": {
+        "requirementId": "T-OBS-002"
+      }
+    },
+    {
+      "id": "req-access",
+      "type": "REQUIREMENT",
+      "name": "Заявки на доступ с основанием",
+      "properties": {
+        "requirementId": "T-IAM-030"
+      }
+    },
+    {
+      "id": "role-sd",
+      "type": "ROLE",
+      "name": "Инженер поддержки (L1/L2)"
+    },
+    {
+      "id": "role-ic",
+      "type": "ROLE",
+      "name": "Координатор инцидентов / менеджер проблем"
+    },
+    {
+      "id": "proc-inc",
+      "type": "PROCESS",
+      "name": "Обработка инцидентов и запросов"
+    },
+    {
+      "id": "proc-prob",
+      "type": "PROCESS",
+      "name": "Управление проблемами"
+    },
+    {
+      "id": "app-itsm",
+      "type": "APPLICATION_COMPONENT",
+      "name": "Система Service Desk"
+    },
+    {
+      "id": "app-oncall",
+      "type": "APPLICATION_COMPONENT",
+      "name": "Платформа оповещений и дежурств"
+    },
+    {
+      "id": "do-tickets",
+      "type": "DATA_OBJECT",
+      "name": "Реестр инцидентов и запросов"
+    },
+    {
+      "id": "do-kedb",
+      "type": "DATA_OBJECT",
+      "name": "База известных ошибок (KEDB)"
+    },
+    {
+      "id": "svc-sd",
+      "type": "SERVICE",
+      "name": "Служба поддержки пользователей"
+    },
+    {
+      "id": "sys-core-svc",
+      "type": "APPLICATION_COMPONENT",
+      "name": "Основная пользовательская услуга"
+    },
+    {
+      "id": "grp-tier1-services",
+      "type": "GROUPING",
+      "name": "Критичные услуги поддержки",
+      "properties": {
+        "groupingId": "tier1-services"
+      },
+      "memberIds": [
+        "sys-core-svc"
+      ]
+    },
+    {
+      "id": "pl-0",
+      "type": "PLATEAU",
+      "name": "PL-0 «Обращения в чатах»"
+    },
+    {
+      "id": "asm-gap-1",
+      "type": "ASSESSMENT",
+      "name": "ASM-1: нет единого Service Desk"
+    },
+    {
+      "id": "wp-1",
+      "type": "WORK_PACKAGE",
+      "name": "WP-1 Внедрение Service Desk"
+    },
+    {
+      "id": "dl-1",
+      "type": "DELIVERABLE",
+      "name": "DL-1 Очереди, приоритеты и каналы приёма"
+    },
+    {
+      "id": "pl-1",
+      "type": "PLATEAU",
+      "name": "PL-1 «Учтённая поддержка»"
+    },
+    {
+      "id": "asm-gap-2",
+      "type": "ASSESSMENT",
+      "name": "ASM-2: типовые запросы исполняются вручную"
+    },
+    {
+      "id": "wp-2",
+      "type": "WORK_PACKAGE",
+      "name": "WP-2 Каталог запросов и автомаршруты"
+    },
+    {
+      "id": "dl-2",
+      "type": "DELIVERABLE",
+      "name": "DL-2 Шаблоны запросов и интеграция с алертами"
+    },
+    {
+      "id": "pl-2",
+      "type": "PLATEAU",
+      "name": "PL-2 «Управляемое восстановление»"
+    },
+    {
+      "id": "asm-gap-3",
+      "type": "ASSESSMENT",
+      "name": "ASM-3: нет системного RCA"
+    },
+    {
+      "id": "wp-3",
+      "type": "WORK_PACKAGE",
+      "name": "WP-3 Управление проблемами и KEDB"
+    },
+    {
+      "id": "dl-3",
+      "type": "DELIVERABLE",
+      "name": "DL-3 Регламент постмортемов и база известных ошибок"
+    },
+    {
+      "id": "pl-3",
+      "type": "PLATEAU",
+      "name": "PL-3 «Проактивное снижение сбоев»"
+    }
+  ],
+  "relations": [
+    {
+      "id": "rel-1",
+      "type": "ASSOCIATION",
+      "source": "stk-users",
+      "target": "drv-repeat"
+    },
+    {
+      "id": "rel-2",
+      "type": "ASSOCIATION",
+      "source": "stk-sd",
+      "target": "drv-mttr"
+    },
+    {
+      "id": "rel-3",
+      "type": "ASSOCIATION",
+      "source": "stk-sre",
+      "target": "drv-repeat"
+    },
+    {
+      "id": "rel-4",
+      "type": "ASSOCIATION",
+      "source": "drv-repeat",
+      "target": "asm-irp"
+    },
+    {
+      "id": "rel-5",
+      "type": "ASSOCIATION",
+      "source": "drv-mttr",
+      "target": "asm-irp"
+    },
+    {
+      "id": "rel-6",
+      "type": "INFLUENCE",
+      "source": "asm-irp",
+      "target": "goal-restore"
+    },
+    {
+      "id": "rel-7",
+      "type": "INFLUENCE",
+      "source": "asm-irp",
+      "target": "goal-req"
+    },
+    {
+      "id": "rel-8",
+      "type": "INFLUENCE",
+      "source": "asm-irp",
+      "target": "goal-rca"
+    },
+    {
+      "id": "rel-9",
+      "type": "REALIZATION",
+      "source": "out-mttr",
+      "target": "goal-restore"
+    },
+    {
+      "id": "rel-10",
+      "type": "REALIZATION",
+      "source": "out-rca",
+      "target": "goal-req"
+    },
+    {
+      "id": "rel-11",
+      "type": "INFLUENCE",
+      "source": "prn-blameless",
+      "target": "goal-restore"
+    },
+    {
+      "id": "rel-12",
+      "type": "INFLUENCE",
+      "source": "prn-single-desk",
+      "target": "goal-req"
+    },
+    {
+      "id": "rel-13",
+      "type": "REALIZATION",
+      "source": "req-desk",
+      "target": "goal-restore"
+    },
+    {
+      "id": "rel-14",
+      "type": "REALIZATION",
+      "source": "req-inc",
+      "target": "goal-req"
+    },
+    {
+      "id": "rel-15",
+      "type": "REALIZATION",
+      "source": "req-sreq",
+      "target": "goal-rca"
+    },
+    {
+      "id": "rel-16",
+      "type": "REALIZATION",
+      "source": "req-prob",
+      "target": "goal-restore"
+    },
+    {
+      "id": "rel-17",
+      "type": "REALIZATION",
+      "source": "req-alerts",
+      "target": "goal-req"
+    },
+    {
+      "id": "rel-18",
+      "type": "REALIZATION",
+      "source": "req-access",
+      "target": "goal-rca"
+    },
+    {
+      "id": "rel-19",
+      "type": "ASSIGNMENT",
+      "source": "role-sd",
+      "target": "proc-inc"
+    },
+    {
+      "id": "rel-20",
+      "type": "ASSIGNMENT",
+      "source": "role-ic",
+      "target": "proc-prob"
+    },
+    {
+      "id": "rel-21",
+      "type": "REALIZATION",
+      "source": "proc-inc",
+      "target": "svc-sd"
+    },
+    {
+      "id": "rel-22",
+      "type": "SERVING",
+      "source": "app-itsm",
+      "target": "proc-inc"
+    },
+    {
+      "id": "rel-23",
+      "type": "SERVING",
+      "source": "app-oncall",
+      "target": "proc-inc"
+    },
+    {
+      "id": "rel-24",
+      "type": "ACCESS",
+      "source": "app-itsm",
+      "target": "do-tickets"
+    },
+    {
+      "id": "rel-25",
+      "type": "ACCESS",
+      "source": "proc-prob",
+      "target": "do-kedb"
+    },
+    {
+      "id": "rel-26",
+      "type": "TRIGGERING",
+      "source": "proc-inc",
+      "target": "proc-prob"
+    },
+    {
+      "id": "rel-27",
+      "type": "REALIZATION",
+      "source": "app-itsm",
+      "target": "req-desk"
+    },
+    {
+      "id": "rel-28",
+      "type": "REALIZATION",
+      "source": "proc-inc",
+      "target": "req-inc"
+    },
+    {
+      "id": "rel-29",
+      "type": "REALIZATION",
+      "source": "app-itsm",
+      "target": "req-sreq"
+    },
+    {
+      "id": "rel-30",
+      "type": "REALIZATION",
+      "source": "proc-prob",
+      "target": "req-prob"
+    },
+    {
+      "id": "rel-31",
+      "type": "REALIZATION",
+      "source": "app-oncall",
+      "target": "req-alerts"
+    },
+    {
+      "id": "rel-32",
+      "type": "REALIZATION",
+      "source": "app-itsm",
+      "target": "req-access"
+    },
+    {
+      "id": "rel-33",
+      "type": "AGGREGATION",
+      "source": "grp-tier1-services",
+      "target": "req-desk",
+      "properties": {
+        "module": "M-ITSM-IRP"
+      }
+    },
+    {
+      "id": "rel-34",
+      "type": "AGGREGATION",
+      "source": "grp-tier1-services",
+      "target": "req-inc",
+      "properties": {
+        "module": "M-ITSM-IRP"
+      }
+    },
+    {
+      "id": "rel-35",
+      "type": "AGGREGATION",
+      "source": "grp-tier1-services",
+      "target": "req-prob",
+      "properties": {
+        "module": "M-ITSM-IRP"
+      }
+    },
+    {
+      "id": "rel-36",
+      "type": "ASSOCIATION",
+      "source": "asm-gap-1",
+      "target": "pl-0"
+    },
+    {
+      "id": "rel-37",
+      "type": "ASSOCIATION",
+      "source": "asm-gap-1",
+      "target": "pl-1"
+    },
+    {
+      "id": "rel-38",
+      "type": "REALIZATION",
+      "source": "wp-1",
+      "target": "dl-1"
+    },
+    {
+      "id": "rel-39",
+      "type": "REALIZATION",
+      "source": "wp-1",
+      "target": "pl-1"
+    },
+    {
+      "id": "rel-40",
+      "type": "ASSOCIATION",
+      "source": "asm-gap-2",
+      "target": "pl-1"
+    },
+    {
+      "id": "rel-41",
+      "type": "ASSOCIATION",
+      "source": "asm-gap-2",
+      "target": "pl-2"
+    },
+    {
+      "id": "rel-42",
+      "type": "REALIZATION",
+      "source": "wp-2",
+      "target": "dl-2"
+    },
+    {
+      "id": "rel-43",
+      "type": "REALIZATION",
+      "source": "wp-2",
+      "target": "pl-2"
+    },
+    {
+      "id": "rel-44",
+      "type": "ASSOCIATION",
+      "source": "asm-gap-3",
+      "target": "pl-2"
+    },
+    {
+      "id": "rel-45",
+      "type": "ASSOCIATION",
+      "source": "asm-gap-3",
+      "target": "pl-3"
+    },
+    {
+      "id": "rel-46",
+      "type": "REALIZATION",
+      "source": "wp-3",
+      "target": "dl-3"
+    },
+    {
+      "id": "rel-47",
+      "type": "REALIZATION",
+      "source": "wp-3",
+      "target": "pl-3"
+    }
+  ],
+  "views": [
+    {
+      "id": "motivation",
+      "name": "Мотивация",
+      "viewNodes": [
+        {
+          "elementId": "stk-users",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "elementId": "stk-sd",
+          "x": 280,
+          "y": 40
+        },
+        {
+          "elementId": "stk-sre",
+          "x": 520,
+          "y": 40
+        },
+        {
+          "elementId": "drv-repeat",
+          "x": 40,
+          "y": 170
+        },
+        {
+          "elementId": "drv-mttr",
+          "x": 280,
+          "y": 170
+        },
+        {
+          "elementId": "asm-irp",
+          "x": 40,
+          "y": 300
+        },
+        {
+          "elementId": "goal-restore",
+          "x": 40,
+          "y": 430
+        },
+        {
+          "elementId": "goal-req",
+          "x": 280,
+          "y": 430
+        },
+        {
+          "elementId": "goal-rca",
+          "x": 520,
+          "y": 430
+        },
+        {
+          "elementId": "out-mttr",
+          "x": 40,
+          "y": 560
+        },
+        {
+          "elementId": "out-rca",
+          "x": 280,
+          "y": 560
+        },
+        {
+          "elementId": "prn-blameless",
+          "x": 520,
+          "y": 560
+        },
+        {
+          "elementId": "prn-single-desk",
+          "x": 760,
+          "y": 560
+        },
+        {
+          "elementId": "req-desk",
+          "x": 40,
+          "y": 690
+        },
+        {
+          "elementId": "req-inc",
+          "x": 280,
+          "y": 690
+        },
+        {
+          "elementId": "req-sreq",
+          "x": 520,
+          "y": 690
+        },
+        {
+          "elementId": "req-prob",
+          "x": 760,
+          "y": 690
+        },
+        {
+          "elementId": "req-alerts",
+          "x": 1000,
+          "y": 690
+        },
+        {
+          "elementId": "req-access",
+          "x": 1240,
+          "y": 690
+        }
+      ],
+      "viewEdges": [
+        {
+          "relationId": "rel-1"
+        },
+        {
+          "relationId": "rel-2"
+        },
+        {
+          "relationId": "rel-3"
+        },
+        {
+          "relationId": "rel-4"
+        },
+        {
+          "relationId": "rel-5"
+        },
+        {
+          "relationId": "rel-6"
+        },
+        {
+          "relationId": "rel-7"
+        },
+        {
+          "relationId": "rel-8"
+        },
+        {
+          "relationId": "rel-9"
+        },
+        {
+          "relationId": "rel-10"
+        },
+        {
+          "relationId": "rel-11"
+        },
+        {
+          "relationId": "rel-12"
+        },
+        {
+          "relationId": "rel-13"
+        },
+        {
+          "relationId": "rel-14"
+        },
+        {
+          "relationId": "rel-15"
+        },
+        {
+          "relationId": "rel-16"
+        },
+        {
+          "relationId": "rel-17"
+        },
+        {
+          "relationId": "rel-18"
+        }
+      ]
+    },
+    {
+      "id": "solution",
+      "name": "Типовое решение",
+      "viewNodes": [
+        {
+          "elementId": "role-sd",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "elementId": "role-ic",
+          "x": 280,
+          "y": 40
+        },
+        {
+          "elementId": "proc-inc",
+          "x": 40,
+          "y": 170
+        },
+        {
+          "elementId": "proc-prob",
+          "x": 280,
+          "y": 170
+        },
+        {
+          "elementId": "svc-sd",
+          "x": 520,
+          "y": 170
+        },
+        {
+          "elementId": "app-itsm",
+          "x": 40,
+          "y": 300
+        },
+        {
+          "elementId": "app-oncall",
+          "x": 280,
+          "y": 300
+        },
+        {
+          "elementId": "do-tickets",
+          "x": 40,
+          "y": 430
+        },
+        {
+          "elementId": "do-kedb",
+          "x": 280,
+          "y": 430
+        },
+        {
+          "elementId": "req-desk",
+          "x": 40,
+          "y": 560
+        },
+        {
+          "elementId": "req-inc",
+          "x": 280,
+          "y": 560
+        },
+        {
+          "elementId": "req-sreq",
+          "x": 520,
+          "y": 560
+        },
+        {
+          "elementId": "req-prob",
+          "x": 760,
+          "y": 560
+        },
+        {
+          "elementId": "req-alerts",
+          "x": 1000,
+          "y": 560
+        },
+        {
+          "elementId": "req-access",
+          "x": 1240,
+          "y": 560
+        }
+      ],
+      "viewEdges": [
+        {
+          "relationId": "rel-19"
+        },
+        {
+          "relationId": "rel-20"
+        },
+        {
+          "relationId": "rel-21"
+        },
+        {
+          "relationId": "rel-22"
+        },
+        {
+          "relationId": "rel-23"
+        },
+        {
+          "relationId": "rel-24"
+        },
+        {
+          "relationId": "rel-25"
+        },
+        {
+          "relationId": "rel-26"
+        },
+        {
+          "relationId": "rel-27"
+        },
+        {
+          "relationId": "rel-28"
+        },
+        {
+          "relationId": "rel-29"
+        },
+        {
+          "relationId": "rel-30"
+        },
+        {
+          "relationId": "rel-31"
+        },
+        {
+          "relationId": "rel-32"
+        }
+      ]
+    },
+    {
+      "id": "groupings",
+      "name": "Группировки и требования",
+      "viewNodes": [
+        {
+          "elementId": "grp-tier1-services",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "elementId": "sys-core-svc",
+          "x": 40,
+          "y": 170
+        },
+        {
+          "elementId": "req-desk",
+          "x": 40,
+          "y": 300
+        },
+        {
+          "elementId": "req-inc",
+          "x": 280,
+          "y": 300
+        },
+        {
+          "elementId": "req-prob",
+          "x": 520,
+          "y": 300
+        }
+      ],
+      "viewEdges": [
+        {
+          "relationId": "rel-33"
+        },
+        {
+          "relationId": "rel-34"
+        },
+        {
+          "relationId": "rel-35"
+        }
+      ]
+    },
+    {
+      "id": "roadmap",
+      "name": "Дорожная карта",
+      "viewNodes": [
+        {
+          "elementId": "pl-0",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "elementId": "pl-1",
+          "x": 280,
+          "y": 40
+        },
+        {
+          "elementId": "pl-2",
+          "x": 520,
+          "y": 40
+        },
+        {
+          "elementId": "pl-3",
+          "x": 760,
+          "y": 40
+        },
+        {
+          "elementId": "asm-gap-1",
+          "x": 40,
+          "y": 170
+        },
+        {
+          "elementId": "asm-gap-2",
+          "x": 280,
+          "y": 170
+        },
+        {
+          "elementId": "asm-gap-3",
+          "x": 520,
+          "y": 170
+        },
+        {
+          "elementId": "wp-1",
+          "x": 40,
+          "y": 300
+        },
+        {
+          "elementId": "wp-2",
+          "x": 280,
+          "y": 300
+        },
+        {
+          "elementId": "wp-3",
+          "x": 520,
+          "y": 300
+        },
+        {
+          "elementId": "dl-1",
+          "x": 40,
+          "y": 430
+        },
+        {
+          "elementId": "dl-2",
+          "x": 280,
+          "y": 430
+        },
+        {
+          "elementId": "dl-3",
+          "x": 520,
+          "y": 430
+        }
+      ],
+      "viewEdges": [
+        {
+          "relationId": "rel-36"
+        },
+        {
+          "relationId": "rel-37"
+        },
+        {
+          "relationId": "rel-38"
+        },
+        {
+          "relationId": "rel-39"
+        },
+        {
+          "relationId": "rel-40"
+        },
+        {
+          "relationId": "rel-41"
+        },
+        {
+          "relationId": "rel-42"
+        },
+        {
+          "relationId": "rel-43"
+        },
+        {
+          "relationId": "rel-44"
+        },
+        {
+          "relationId": "rel-45"
+        },
+        {
+          "relationId": "rel-46"
+        },
+        {
+          "relationId": "rel-47"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+# Манифест модуля M-AI-DATA «Данные и базы знаний для систем ИИ».
+# Требования описаны в requirements/T-<DOM>-NNN.md в формате каталога mess-systems/requirements.
+# Режимы принятия те же, что в adoption.yaml репозитория requirements: inherit, refine, waive.
+
+id: M-AI-DATA
+title: Данные и базы знаний для систем ИИ
+domain: ai-governance-mlsecops
+metamodel: archimate-4
+status: draft
+owner: role-data-governance
+
+requirements:
+  catalog: https://github.com/mess-systems/requirements
+  release: 0.1.0
+  reused:
+    - {id: T-AI-006, title: Фильтры защиты данных для запросов и ответов моделей, stage: 1}
+    - {id: T-GOV-002, title: Сроки хранения всех видов данных, stage: 2}
+  new:
+    - {id: T-DATA-007, file: requirements/T-DATA-007.md, stage: 1}
+    - {id: T-DATA-008, file: requirements/T-DATA-008.md, stage: 1}
+    - {id: T-DATA-009, file: requirements/T-DATA-009.md, stage: 2}
+
+proposed_set:
+  id: ai-data-knowledge-baseline
+  kind: set
+  title: Данные и базы знаний для ИИ
+  items: [T-AI-006, T-GOV-002, T-DATA-007, T-DATA-008, T-DATA-009]
+
+motivation:
+  stakeholders: [stk-ds, stk-sec]
+  drivers: [drv-poison, drv-leak]
+  goals: [goal-prov, goal-rag]
+  requirement_links:
+    req-prov: T-DATA-007
+    req-rag: T-DATA-008
+    req-poison: T-DATA-009
+    req-guard: T-AI-006
+    req-ret: T-GOV-002
+
+groupings:
+  - id: ai-knowledge-bases
+    title: Датасеты и базы знаний ИИ
+    membership: 'обучающие выборки, eval-наборы и корпоративные индексы RAG'
+    attach:
+      - {id: T-DATA-007, mode: inherit}
+      - {id: T-DATA-008, mode: inherit}
+      - {id: T-DATA-009, mode: inherit}
+
+inheritance_rules:
+  - Требование привязывается к группировке связью Aggregation от группировки к Requirement.
+  - Вложенная группировка наследует требования родительской; циклы запрещены.
+  - Элемент в нескольких группировках получает объединение требований без дублей.
+  - Действующие требования вычисляются, в элемент не копируются; для каждого видно источник (группировка и модуль).
+  - Исключение или уточнение задаётся только через adoption.yaml проекта (waive с причиной, владельцем и сроком пересмотра; refine со ссылкой by).
+  - Изменение членства или привязки, предложенное агентом, применяется только после принятия proposal человеком.
+
+standards:
+  - {standard: 'ISO/IEC 42001:2023', ids: [A.7]}
+  - {standard: DevSecOps Assessment Framework, ids: [T-MLDATA-DT]}
+
+mappings:
+  - framework: 'ISO/IEC 42001:2023'
+    url: https://www.iso.org/standard/81230.html
+    ids: [A.7]
+  - framework: DevSecOps Assessment Framework
+    url: https://github.com/Jet-Security-Team/DevSecOps-Assessment-Framework
+    license: Beer-Ware Revision 42
+    ids: [T-MLDATA-DT]
+
+reference_model: reference-model.arch.json

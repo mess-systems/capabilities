@@ -1,0 +1,71 @@
+# Манифест модуля M-ITSM-IRP «Инциденты, запросы и управление проблемами».
+# Требования описаны в requirements/T-<DOM>-NNN.md в формате каталога mess-systems/requirements.
+# Режимы принятия те же, что в adoption.yaml репозитория requirements: inherit, refine, waive.
+
+id: M-ITSM-IRP
+title: 'Инциденты, запросы и управление проблемами'
+domain: it-governance-itsm
+metamodel: archimate-4
+status: draft
+owner: role-service-desk
+
+requirements:
+  catalog: https://github.com/mess-systems/requirements
+  release: 0.1.0
+  reused:
+    - {id: T-OBS-002, title: Правила оповещения для типовых отказов, stage: 2}
+    - {id: T-IAM-030, title: 'Заявка на доступ с основанием, владельцем и сроком', stage: 1}
+  new:
+    - {id: T-ITSM-007, file: requirements/T-ITSM-007.md, stage: 1}
+    - {id: T-ITSM-008, file: requirements/T-ITSM-008.md, stage: 1}
+    - {id: T-ITSM-009, file: requirements/T-ITSM-009.md, stage: 2}
+    - {id: T-ITSM-010, file: requirements/T-ITSM-010.md, stage: 2}
+
+proposed_set:
+  id: itsm-irp-baseline
+  kind: set
+  title: 'Инциденты, запросы и проблемы'
+  items: [T-OBS-002, T-IAM-030, T-ITSM-007, T-ITSM-008, T-ITSM-009, T-ITSM-010]
+
+motivation:
+  stakeholders: [stk-users, stk-sd, stk-sre]
+  drivers: [drv-repeat, drv-mttr]
+  goals: [goal-restore, goal-req, goal-rca]
+  requirement_links:
+    req-desk: T-ITSM-007
+    req-inc: T-ITSM-008
+    req-sreq: T-ITSM-009
+    req-prob: T-ITSM-010
+    req-alerts: T-OBS-002
+    req-access: T-IAM-030
+
+groupings:
+  - id: tier1-services
+    title: Критичные услуги поддержки
+    membership: услуги с режимом реагирования 24/7 или строгим SLA восстановления
+    attach:
+      - {id: T-ITSM-007, mode: inherit}
+      - {id: T-ITSM-008, mode: inherit}
+      - {id: T-ITSM-010, mode: inherit}
+
+inheritance_rules:
+  - Требование привязывается к группировке связью Aggregation от группировки к Requirement.
+  - Вложенная группировка наследует требования родительской; циклы запрещены.
+  - Элемент в нескольких группировках получает объединение требований без дублей.
+  - Действующие требования вычисляются, в элемент не копируются; для каждого видно источник (группировка и модуль).
+  - Исключение или уточнение задаётся только через adoption.yaml проекта (waive с причиной, владельцем и сроком пересмотра; refine со ссылкой by).
+  - Изменение членства или привязки, предложенное агентом, применяется только после принятия proposal человеком.
+
+standards:
+  - {standard: COBIT 7, ids: [DSS02, DSS03]}
+  - {standard: ITIL (Version 5) / ITIL 4, ids: [Incident management, Service request management, Service desk, Problem management]}
+
+mappings:
+  - framework: COBIT 7
+    url: https://www.isaca.org/resources/cobit
+    ids: [DSS02, DSS03]
+  - framework: ITIL (Version 5) / ITIL 4
+    url: https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154
+    ids: [Incident management, Service request management, Service desk, Problem management]
+
+reference_model: reference-model.arch.json

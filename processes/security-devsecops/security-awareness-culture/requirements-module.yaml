@@ -1,0 +1,73 @@
+# Манифест модуля M-SEC-EDU «Обучение, осведомлённость и культура ИБ».
+# Требования описаны в requirements/T-<DOM>-NNN.md в формате каталога mess-systems/requirements.
+# Режимы принятия те же, что в adoption.yaml репозитория requirements: inherit, refine, waive.
+
+id: M-SEC-EDU
+title: 'Обучение, осведомлённость и культура ИБ'
+domain: security-devsecops
+metamodel: archimate-4
+status: draft
+owner: role-security-engineers
+
+requirements:
+  catalog: https://github.com/mess-systems/requirements
+  release: 0.1.0
+  reused:
+    - {id: T-COLLAB-001, title: Реестр статей базы знаний с владельцем и сроком пересмотра, stage: 1}
+  new:
+    - {id: T-IAM-045, file: requirements/T-IAM-045.md, stage: 1}
+    - {id: T-SEC-024, file: requirements/T-SEC-024.md, stage: 2}
+    - {id: T-SEC-025, file: requirements/T-SEC-025.md, stage: 1}
+    - {id: T-SEC-026, file: requirements/T-SEC-026.md, stage: 2}
+
+proposed_set:
+  id: security-awareness-baseline
+  kind: set
+  title: Обучение и культура ИБ
+  items: [T-COLLAB-001, T-IAM-045, T-SEC-024, T-SEC-025, T-SEC-026]
+
+motivation:
+  stakeholders: [stk-staff, stk-dev, stk-hr]
+  drivers: [drv-human, drv-repeat]
+  goals: [goal-awr, goal-dev]
+  requirement_links:
+    req-onb: T-IAM-045
+    req-dev: T-SEC-024
+    req-kb: T-SEC-025
+    req-drill: T-SEC-026
+    req-wiki: T-COLLAB-001
+
+groupings:
+  - id: all-employees
+    title: Все сотрудники и подрядчики
+    membership: персонал с доступом к корпоративным системам и данным
+    attach:
+      - {id: T-IAM-045, mode: inherit}
+      - {id: T-SEC-026, mode: inherit}
+
+inheritance_rules:
+  - Требование привязывается к группировке связью Aggregation от группировки к Requirement.
+  - Вложенная группировка наследует требования родительской; циклы запрещены.
+  - Элемент в нескольких группировках получает объединение требований без дублей.
+  - Действующие требования вычисляются, в элемент не копируются; для каждого видно источник (группировка и модуль).
+  - Исключение или уточнение задаётся только через adoption.yaml проекта (waive с причиной, владельцем и сроком пересмотра; refine со ссылкой by).
+  - Изменение членства или привязки, предложенное агентом, применяется только после принятия proposal человеком.
+
+standards:
+  - {standard: NIST CSF 2.0, ids: [PR.AT]}
+  - {standard: OWASP SAMM v2.2.0, ids: ['Education & Guidance']}
+  - {standard: DevSecOps Assessment Framework, ids: [P-EDU-AWR, P-EDU-KB]}
+
+mappings:
+  - framework: NIST CSF 2.0
+    url: https://www.nist.gov/cyberframework
+    ids: [PR.AT]
+  - framework: OWASP SAMM v2.2.0
+    url: https://owaspsamm.org/model/
+    ids: ['Education & Guidance']
+  - framework: DevSecOps Assessment Framework
+    url: https://github.com/Jet-Security-Team/DevSecOps-Assessment-Framework
+    license: Beer-Ware Revision 42
+    ids: [P-EDU-AWR, P-EDU-KB]
+
+reference_model: reference-model.arch.json

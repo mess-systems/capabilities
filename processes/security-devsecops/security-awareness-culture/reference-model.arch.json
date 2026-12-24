@@ -1,0 +1,844 @@
+{
+  "$schema": "https://mess.systems/schemas/linked-workspace/archjson/1.json",
+  "name": "M-SEC-EDU Обучение, осведомлённость и культура ИБ: типовое решение",
+  "elements": [
+    {
+      "id": "stk-staff",
+      "type": "STAKEHOLDER",
+      "name": "Все сотрудники"
+    },
+    {
+      "id": "stk-dev",
+      "type": "STAKEHOLDER",
+      "name": "Разработчики и DevOps"
+    },
+    {
+      "id": "stk-hr",
+      "type": "STAKEHOLDER",
+      "name": "HR и обучение"
+    },
+    {
+      "id": "drv-human",
+      "type": "DRIVER",
+      "name": "Социальная инженерия и ошибки людей остаются главным вектором атак"
+    },
+    {
+      "id": "drv-repeat",
+      "type": "DRIVER",
+      "name": "Разработчики повторяют одни и те же дефекты из-за нехватки практик"
+    },
+    {
+      "id": "asm-edu",
+      "type": "ASSESSMENT",
+      "name": "Охват обучением и актуальность базы знаний ИБ"
+    },
+    {
+      "id": "goal-awr",
+      "type": "GOAL",
+      "name": "Все сотрудники проходят регулярный инструктаж по ИБ и фишингу"
+    },
+    {
+      "id": "goal-dev",
+      "type": "GOAL",
+      "name": "Разработчики владеют практиками безопасного кода и имеют доступную базу знаний"
+    },
+    {
+      "id": "out-comp",
+      "type": "OUTCOME",
+      "name": "Завершённость обучения"
+    },
+    {
+      "id": "out-phish",
+      "type": "OUTCOME",
+      "name": "Устойчивость к фишингу"
+    },
+    {
+      "id": "prn-pract",
+      "type": "PRINCIPLE",
+      "name": "Обучение опирается на реальные сценарии работы, а не на формальные презентации"
+    },
+    {
+      "id": "prn-support",
+      "type": "PRINCIPLE",
+      "name": "Ошибка сотрудника разбирается без наказания, чтобы о проблемах сообщали сразу"
+    },
+    {
+      "id": "req-onb",
+      "type": "REQUIREMENT",
+      "name": "Инструктаж ИБ при онбординге",
+      "properties": {
+        "requirementId": "T-IAM-045"
+      }
+    },
+    {
+      "id": "req-dev",
+      "type": "REQUIREMENT",
+      "name": "Ролевое обучение безопасной разработке",
+      "properties": {
+        "requirementId": "T-SEC-024"
+      }
+    },
+    {
+      "id": "req-kb",
+      "type": "REQUIREMENT",
+      "name": "База знаний и руководства ИБ",
+      "properties": {
+        "requirementId": "T-SEC-025"
+      }
+    },
+    {
+      "id": "req-drill",
+      "type": "REQUIREMENT",
+      "name": "Проверки осведомлённости и учения",
+      "properties": {
+        "requirementId": "T-SEC-026"
+      }
+    },
+    {
+      "id": "req-wiki",
+      "type": "REQUIREMENT",
+      "name": "Правила ведения базы знаний",
+      "properties": {
+        "requirementId": "T-COLLAB-001"
+      }
+    },
+    {
+      "id": "role-edu",
+      "type": "ROLE",
+      "name": "Куратор обучения ИБ"
+    },
+    {
+      "id": "proc-awr",
+      "type": "PROCESS",
+      "name": "Программа обучения и учений ИБ"
+    },
+    {
+      "id": "app-lms",
+      "type": "APPLICATION_COMPONENT",
+      "name": "Платформа обучения (LMS)"
+    },
+    {
+      "id": "app-kb",
+      "type": "APPLICATION_COMPONENT",
+      "name": "База знаний ИБ и DevSecOps"
+    },
+    {
+      "id": "do-courses",
+      "type": "DATA_OBJECT",
+      "name": "Учебные программы и памятки"
+    },
+    {
+      "id": "svc-edu",
+      "type": "SERVICE",
+      "name": "Сервис обучения и консультаций ИБ"
+    },
+    {
+      "id": "sys-eng-dept",
+      "type": "APPLICATION_COMPONENT",
+      "name": "Инженерный департамент"
+    },
+    {
+      "id": "grp-all-employees",
+      "type": "GROUPING",
+      "name": "Все сотрудники и подрядчики",
+      "properties": {
+        "groupingId": "all-employees"
+      },
+      "memberIds": [
+        "sys-eng-dept"
+      ]
+    },
+    {
+      "id": "pl-0",
+      "type": "PLATEAU",
+      "name": "PL-0 «Формальная памятка»"
+    },
+    {
+      "id": "asm-gap-1",
+      "type": "ASSESSMENT",
+      "name": "ASM-1: нет онбординга и базы знаний"
+    },
+    {
+      "id": "wp-1",
+      "type": "WORK_PACKAGE",
+      "name": "WP-1 Вводный курс и база знаний ИБ"
+    },
+    {
+      "id": "dl-1",
+      "type": "DELIVERABLE",
+      "name": "DL-1 Инструктаж для новичков и раздел гайдов"
+    },
+    {
+      "id": "pl-1",
+      "type": "PLATEAU",
+      "name": "PL-1 «Базовая осведомлённость»"
+    },
+    {
+      "id": "asm-gap-2",
+      "type": "ASSESSMENT",
+      "name": "ASM-2: нет обучения для инженеров и учений"
+    },
+    {
+      "id": "wp-2",
+      "type": "WORK_PACKAGE",
+      "name": "WP-2 Ролевые курсы и учения"
+    },
+    {
+      "id": "dl-2",
+      "type": "DELIVERABLE",
+      "name": "DL-2 Программа для разработчиков и регулярные проверки"
+    },
+    {
+      "id": "pl-2",
+      "type": "PLATEAU",
+      "name": "PL-2 «Измеримая культура»"
+    },
+    {
+      "id": "asm-gap-3",
+      "type": "ASSESSMENT",
+      "name": "ASM-3: нет непрерывной адаптации под новые угрозы"
+    },
+    {
+      "id": "wp-3",
+      "type": "WORK_PACKAGE",
+      "name": "WP-3 Разбор инцидентов и сообщество SC"
+    },
+    {
+      "id": "dl-3",
+      "type": "DELIVERABLE",
+      "name": "DL-3 Регулярные воркшопы и актуальные примеры"
+    },
+    {
+      "id": "pl-3",
+      "type": "PLATEAU",
+      "name": "PL-3 «Зрелая культура безопасности»"
+    }
+  ],
+  "relations": [
+    {
+      "id": "rel-1",
+      "type": "ASSOCIATION",
+      "source": "stk-staff",
+      "target": "drv-human"
+    },
+    {
+      "id": "rel-2",
+      "type": "ASSOCIATION",
+      "source": "stk-dev",
+      "target": "drv-repeat"
+    },
+    {
+      "id": "rel-3",
+      "type": "ASSOCIATION",
+      "source": "stk-hr",
+      "target": "drv-human"
+    },
+    {
+      "id": "rel-4",
+      "type": "ASSOCIATION",
+      "source": "drv-human",
+      "target": "asm-edu"
+    },
+    {
+      "id": "rel-5",
+      "type": "ASSOCIATION",
+      "source": "drv-repeat",
+      "target": "asm-edu"
+    },
+    {
+      "id": "rel-6",
+      "type": "INFLUENCE",
+      "source": "asm-edu",
+      "target": "goal-awr"
+    },
+    {
+      "id": "rel-7",
+      "type": "INFLUENCE",
+      "source": "asm-edu",
+      "target": "goal-dev"
+    },
+    {
+      "id": "rel-8",
+      "type": "REALIZATION",
+      "source": "out-comp",
+      "target": "goal-awr"
+    },
+    {
+      "id": "rel-9",
+      "type": "REALIZATION",
+      "source": "out-phish",
+      "target": "goal-dev"
+    },
+    {
+      "id": "rel-10",
+      "type": "INFLUENCE",
+      "source": "prn-pract",
+      "target": "goal-awr"
+    },
+    {
+      "id": "rel-11",
+      "type": "INFLUENCE",
+      "source": "prn-support",
+      "target": "goal-dev"
+    },
+    {
+      "id": "rel-12",
+      "type": "REALIZATION",
+      "source": "req-onb",
+      "target": "goal-awr"
+    },
+    {
+      "id": "rel-13",
+      "type": "REALIZATION",
+      "source": "req-dev",
+      "target": "goal-dev"
+    },
+    {
+      "id": "rel-14",
+      "type": "REALIZATION",
+      "source": "req-kb",
+      "target": "goal-awr"
+    },
+    {
+      "id": "rel-15",
+      "type": "REALIZATION",
+      "source": "req-drill",
+      "target": "goal-dev"
+    },
+    {
+      "id": "rel-16",
+      "type": "REALIZATION",
+      "source": "req-wiki",
+      "target": "goal-awr"
+    },
+    {
+      "id": "rel-17",
+      "type": "ASSIGNMENT",
+      "source": "role-edu",
+      "target": "proc-awr"
+    },
+    {
+      "id": "rel-18",
+      "type": "REALIZATION",
+      "source": "proc-awr",
+      "target": "svc-edu"
+    },
+    {
+      "id": "rel-19",
+      "type": "SERVING",
+      "source": "app-lms",
+      "target": "proc-awr"
+    },
+    {
+      "id": "rel-20",
+      "type": "SERVING",
+      "source": "app-kb",
+      "target": "proc-awr"
+    },
+    {
+      "id": "rel-21",
+      "type": "ACCESS",
+      "source": "app-kb",
+      "target": "do-courses"
+    },
+    {
+      "id": "rel-22",
+      "type": "REALIZATION",
+      "source": "app-lms",
+      "target": "req-onb"
+    },
+    {
+      "id": "rel-23",
+      "type": "REALIZATION",
+      "source": "app-lms",
+      "target": "req-dev"
+    },
+    {
+      "id": "rel-24",
+      "type": "REALIZATION",
+      "source": "app-kb",
+      "target": "req-kb"
+    },
+    {
+      "id": "rel-25",
+      "type": "REALIZATION",
+      "source": "proc-awr",
+      "target": "req-drill"
+    },
+    {
+      "id": "rel-26",
+      "type": "REALIZATION",
+      "source": "app-kb",
+      "target": "req-wiki"
+    },
+    {
+      "id": "rel-27",
+      "type": "AGGREGATION",
+      "source": "grp-all-employees",
+      "target": "req-onb",
+      "properties": {
+        "module": "M-SEC-EDU"
+      }
+    },
+    {
+      "id": "rel-28",
+      "type": "AGGREGATION",
+      "source": "grp-all-employees",
+      "target": "req-drill",
+      "properties": {
+        "module": "M-SEC-EDU"
+      }
+    },
+    {
+      "id": "rel-29",
+      "type": "ASSOCIATION",
+      "source": "asm-gap-1",
+      "target": "pl-0"
+    },
+    {
+      "id": "rel-30",
+      "type": "ASSOCIATION",
+      "source": "asm-gap-1",
+      "target": "pl-1"
+    },
+    {
+      "id": "rel-31",
+      "type": "REALIZATION",
+      "source": "wp-1",
+      "target": "dl-1"
+    },
+    {
+      "id": "rel-32",
+      "type": "REALIZATION",
+      "source": "wp-1",
+      "target": "pl-1"
+    },
+    {
+      "id": "rel-33",
+      "type": "ASSOCIATION",
+      "source": "asm-gap-2",
+      "target": "pl-1"
+    },
+    {
+      "id": "rel-34",
+      "type": "ASSOCIATION",
+      "source": "asm-gap-2",
+      "target": "pl-2"
+    },
+    {
+      "id": "rel-35",
+      "type": "REALIZATION",
+      "source": "wp-2",
+      "target": "dl-2"
+    },
+    {
+      "id": "rel-36",
+      "type": "REALIZATION",
+      "source": "wp-2",
+      "target": "pl-2"
+    },
+    {
+      "id": "rel-37",
+      "type": "ASSOCIATION",
+      "source": "asm-gap-3",
+      "target": "pl-2"
+    },
+    {
+      "id": "rel-38",
+      "type": "ASSOCIATION",
+      "source": "asm-gap-3",
+      "target": "pl-3"
+    },
+    {
+      "id": "rel-39",
+      "type": "REALIZATION",
+      "source": "wp-3",
+      "target": "dl-3"
+    },
+    {
+      "id": "rel-40",
+      "type": "REALIZATION",
+      "source": "wp-3",
+      "target": "pl-3"
+    }
+  ],
+  "views": [
+    {
+      "id": "motivation",
+      "name": "Мотивация",
+      "viewNodes": [
+        {
+          "elementId": "stk-staff",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "elementId": "stk-dev",
+          "x": 280,
+          "y": 40
+        },
+        {
+          "elementId": "stk-hr",
+          "x": 520,
+          "y": 40
+        },
+        {
+          "elementId": "drv-human",
+          "x": 40,
+          "y": 170
+        },
+        {
+          "elementId": "drv-repeat",
+          "x": 280,
+          "y": 170
+        },
+        {
+          "elementId": "asm-edu",
+          "x": 40,
+          "y": 300
+        },
+        {
+          "elementId": "goal-awr",
+          "x": 40,
+          "y": 430
+        },
+        {
+          "elementId": "goal-dev",
+          "x": 280,
+          "y": 430
+        },
+        {
+          "elementId": "out-comp",
+          "x": 40,
+          "y": 560
+        },
+        {
+          "elementId": "out-phish",
+          "x": 280,
+          "y": 560
+        },
+        {
+          "elementId": "prn-pract",
+          "x": 520,
+          "y": 560
+        },
+        {
+          "elementId": "prn-support",
+          "x": 760,
+          "y": 560
+        },
+        {
+          "elementId": "req-onb",
+          "x": 40,
+          "y": 690
+        },
+        {
+          "elementId": "req-dev",
+          "x": 280,
+          "y": 690
+        },
+        {
+          "elementId": "req-kb",
+          "x": 520,
+          "y": 690
+        },
+        {
+          "elementId": "req-drill",
+          "x": 760,
+          "y": 690
+        },
+        {
+          "elementId": "req-wiki",
+          "x": 1000,
+          "y": 690
+        }
+      ],
+      "viewEdges": [
+        {
+          "relationId": "rel-1"
+        },
+        {
+          "relationId": "rel-2"
+        },
+        {
+          "relationId": "rel-3"
+        },
+        {
+          "relationId": "rel-4"
+        },
+        {
+          "relationId": "rel-5"
+        },
+        {
+          "relationId": "rel-6"
+        },
+        {
+          "relationId": "rel-7"
+        },
+        {
+          "relationId": "rel-8"
+        },
+        {
+          "relationId": "rel-9"
+        },
+        {
+          "relationId": "rel-10"
+        },
+        {
+          "relationId": "rel-11"
+        },
+        {
+          "relationId": "rel-12"
+        },
+        {
+          "relationId": "rel-13"
+        },
+        {
+          "relationId": "rel-14"
+        },
+        {
+          "relationId": "rel-15"
+        },
+        {
+          "relationId": "rel-16"
+        }
+      ]
+    },
+    {
+      "id": "solution",
+      "name": "Типовое решение",
+      "viewNodes": [
+        {
+          "elementId": "role-edu",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "elementId": "proc-awr",
+          "x": 40,
+          "y": 170
+        },
+        {
+          "elementId": "svc-edu",
+          "x": 280,
+          "y": 170
+        },
+        {
+          "elementId": "app-lms",
+          "x": 40,
+          "y": 300
+        },
+        {
+          "elementId": "app-kb",
+          "x": 280,
+          "y": 300
+        },
+        {
+          "elementId": "do-courses",
+          "x": 40,
+          "y": 430
+        },
+        {
+          "elementId": "req-onb",
+          "x": 40,
+          "y": 560
+        },
+        {
+          "elementId": "req-dev",
+          "x": 280,
+          "y": 560
+        },
+        {
+          "elementId": "req-kb",
+          "x": 520,
+          "y": 560
+        },
+        {
+          "elementId": "req-drill",
+          "x": 760,
+          "y": 560
+        },
+        {
+          "elementId": "req-wiki",
+          "x": 1000,
+          "y": 560
+        }
+      ],
+      "viewEdges": [
+        {
+          "relationId": "rel-17"
+        },
+        {
+          "relationId": "rel-18"
+        },
+        {
+          "relationId": "rel-19"
+        },
+        {
+          "relationId": "rel-20"
+        },
+        {
+          "relationId": "rel-21"
+        },
+        {
+          "relationId": "rel-22"
+        },
+        {
+          "relationId": "rel-23"
+        },
+        {
+          "relationId": "rel-24"
+        },
+        {
+          "relationId": "rel-25"
+        },
+        {
+          "relationId": "rel-26"
+        }
+      ]
+    },
+    {
+      "id": "groupings",
+      "name": "Группировки и требования",
+      "viewNodes": [
+        {
+          "elementId": "grp-all-employees",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "elementId": "sys-eng-dept",
+          "x": 40,
+          "y": 170
+        },
+        {
+          "elementId": "req-onb",
+          "x": 40,
+          "y": 300
+        },
+        {
+          "elementId": "req-drill",
+          "x": 280,
+          "y": 300
+        }
+      ],
+      "viewEdges": [
+        {
+          "relationId": "rel-27"
+        },
+        {
+          "relationId": "rel-28"
+        }
+      ]
+    },
+    {
+      "id": "roadmap",
+      "name": "Дорожная карта",
+      "viewNodes": [
+        {
+          "elementId": "pl-0",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "elementId": "pl-1",
+          "x": 280,
+          "y": 40
+        },
+        {
+          "elementId": "pl-2",
+          "x": 520,
+          "y": 40
+        },
+        {
+          "elementId": "pl-3",
+          "x": 760,
+          "y": 40
+        },
+        {
+          "elementId": "asm-gap-1",
+          "x": 40,
+          "y": 170
+        },
+        {
+          "elementId": "asm-gap-2",
+          "x": 280,
+          "y": 170
+        },
+        {
+          "elementId": "asm-gap-3",
+          "x": 520,
+          "y": 170
+        },
+        {
+          "elementId": "wp-1",
+          "x": 40,
+          "y": 300
+        },
+        {
+          "elementId": "wp-2",
+          "x": 280,
+          "y": 300
+        },
+        {
+          "elementId": "wp-3",
+          "x": 520,
+          "y": 300
+        },
+        {
+          "elementId": "dl-1",
+          "x": 40,
+          "y": 430
+        },
+        {
+          "elementId": "dl-2",
+          "x": 280,
+          "y": 430
+        },
+        {
+          "elementId": "dl-3",
+          "x": 520,
+          "y": 430
+        }
+      ],
+      "viewEdges": [
+        {
+          "relationId": "rel-29"
+        },
+        {
+          "relationId": "rel-30"
+        },
+        {
+          "relationId": "rel-31"
+        },
+        {
+          "relationId": "rel-32"
+        },
+        {
+          "relationId": "rel-33"
+        },
+        {
+          "relationId": "rel-34"
+        },
+        {
+          "relationId": "rel-35"
+        },
+        {
+          "relationId": "rel-36"
+        },
+        {
+          "relationId": "rel-37"
+        },
+        {
+          "relationId": "rel-38"
+        },
+        {
+          "relationId": "rel-39"
+        },
+        {
+          "relationId": "rel-40"
+        }
+      ]
+    }
+  ]
+}

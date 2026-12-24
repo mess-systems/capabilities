@@ -1,0 +1,954 @@
+{
+  "$schema": "https://mess.systems/schemas/linked-workspace/archjson/1.json",
+  "name": "M-SEC-GOV Управление ИБ, политики, роли и риски ИБ: типовое решение",
+  "elements": [
+    {
+      "id": "stk-ciso",
+      "type": "STAKEHOLDER",
+      "name": "Руководитель ИБ (CISO)"
+    },
+    {
+      "id": "stk-exec",
+      "type": "STAKEHOLDER",
+      "name": "Руководство организации"
+    },
+    {
+      "id": "stk-sc",
+      "type": "STAKEHOLDER",
+      "name": "Security Champions и команды"
+    },
+    {
+      "id": "drv-threat",
+      "type": "DRIVER",
+      "name": "Рост числа атак и требований к защищённости продуктов"
+    },
+    {
+      "id": "drv-unclear",
+      "type": "DRIVER",
+      "name": "Размытая ответственность между ИБ, разработкой и эксплуатацией"
+    },
+    {
+      "id": "asm-secgov",
+      "type": "ASSESSMENT",
+      "name": "Полнота политик, ролей и метрик ИБ"
+    },
+    {
+      "id": "goal-policy",
+      "type": "GOAL",
+      "name": "Политики и роли ИБ утверждены и понятны всем командам"
+    },
+    {
+      "id": "goal-risk",
+      "type": "GOAL",
+      "name": "Решения по защите принимаются на основе оценки рисков ИБ"
+    },
+    {
+      "id": "goal-metrics",
+      "type": "GOAL",
+      "name": "Эффективность процессов ИБ и DevSecOps измеряется регулярно"
+    },
+    {
+      "id": "out-roles",
+      "type": "OUTCOME",
+      "name": "Закреплённые роли ИБ"
+    },
+    {
+      "id": "out-risk",
+      "type": "OUTCOME",
+      "name": "Управление рисками ИБ"
+    },
+    {
+      "id": "prn-shared",
+      "type": "PRINCIPLE",
+      "name": "Безопасность — общая ответственность разработки, эксплуатации и ИБ"
+    },
+    {
+      "id": "prn-riskbased",
+      "type": "PRINCIPLE",
+      "name": "Меры защиты выбираются соразмерно оцениваемому риску"
+    },
+    {
+      "id": "req-policy",
+      "type": "REQUIREMENT",
+      "name": "Политики ИБ и порядок исключений",
+      "properties": {
+        "requirementId": "T-GOV-016"
+      }
+    },
+    {
+      "id": "req-roles",
+      "type": "REQUIREMENT",
+      "name": "Роли ИБ и Security Champions",
+      "properties": {
+        "requirementId": "T-GOV-017"
+      }
+    },
+    {
+      "id": "req-metrics",
+      "type": "REQUIREMENT",
+      "name": "Метрики и надзор за ИБ",
+      "properties": {
+        "requirementId": "T-GOV-018"
+      }
+    },
+    {
+      "id": "req-risk",
+      "type": "REQUIREMENT",
+      "name": "Реестр рисков ИБ",
+      "properties": {
+        "requirementId": "T-SEC-027"
+      }
+    },
+    {
+      "id": "req-audit",
+      "type": "REQUIREMENT",
+      "name": "Журнал аудита ключевых событий",
+      "properties": {
+        "requirementId": "T-GOV-001"
+      }
+    },
+    {
+      "id": "req-ret",
+      "type": "REQUIREMENT",
+      "name": "Сроки хранения свидетельств ИБ",
+      "properties": {
+        "requirementId": "T-GOV-002"
+      }
+    },
+    {
+      "id": "role-ciso",
+      "type": "ROLE",
+      "name": "CISO / руководитель ИБ"
+    },
+    {
+      "id": "role-sc",
+      "type": "ROLE",
+      "name": "Security Champion"
+    },
+    {
+      "id": "proc-secgov",
+      "type": "PROCESS",
+      "name": "Управление политиками и рисками ИБ"
+    },
+    {
+      "id": "proc-secmet",
+      "type": "PROCESS",
+      "name": "Надзор и измерение эффективности ИБ"
+    },
+    {
+      "id": "app-secgrc",
+      "type": "APPLICATION_COMPONENT",
+      "name": "Реестр рисков и политик ИБ"
+    },
+    {
+      "id": "app-secdash",
+      "type": "APPLICATION_COMPONENT",
+      "name": "Панель метрик ИБ и DevSecOps"
+    },
+    {
+      "id": "do-secpol",
+      "type": "DATA_OBJECT",
+      "name": "Политики и матрица ролей ИБ"
+    },
+    {
+      "id": "svc-secgov",
+      "type": "SERVICE",
+      "name": "Экспертный надзор и консультирование по ИБ"
+    },
+    {
+      "id": "sys-prod-team",
+      "type": "APPLICATION_COMPONENT",
+      "name": "Типовой продуктовый сервис"
+    },
+    {
+      "id": "grp-all-product-teams",
+      "type": "GROUPING",
+      "name": "Продуктовые и платформенные команды",
+      "properties": {
+        "groupingId": "all-product-teams"
+      },
+      "memberIds": [
+        "sys-prod-team"
+      ]
+    },
+    {
+      "id": "pl-0",
+      "type": "PLATEAU",
+      "name": "PL-0 «Неформальная безопасность»"
+    },
+    {
+      "id": "asm-gap-1",
+      "type": "ASSESSMENT",
+      "name": "ASM-1: нет политик, ролей и реестра рисков"
+    },
+    {
+      "id": "wp-1",
+      "type": "WORK_PACKAGE",
+      "name": "WP-1 Базовые политики и матрица ролей"
+    },
+    {
+      "id": "dl-1",
+      "type": "DELIVERABLE",
+      "name": "DL-1 Политики ИБ, реестр рисков и программа Security Champions"
+    },
+    {
+      "id": "pl-1",
+      "type": "PLATEAU",
+      "name": "PL-1 «Утверждённый каркас ИБ»"
+    },
+    {
+      "id": "asm-gap-2",
+      "type": "ASSESSMENT",
+      "name": "ASM-2: нет регулярных метрик и контроля исключений"
+    },
+    {
+      "id": "wp-2",
+      "type": "WORK_PACKAGE",
+      "name": "WP-2 Метрики и процесс исключений"
+    },
+    {
+      "id": "dl-2",
+      "type": "DELIVERABLE",
+      "name": "DL-2 Дашборд метрик и реестр исключений с датой окончания"
+    },
+    {
+      "id": "pl-2",
+      "type": "PLATEAU",
+      "name": "PL-2 «Измеримая программа ИБ»"
+    },
+    {
+      "id": "asm-gap-3",
+      "type": "ASSESSMENT",
+      "name": "ASM-3: нет автоматического сбора всех показателей"
+    },
+    {
+      "id": "wp-3",
+      "type": "WORK_PACKAGE",
+      "name": "WP-3 Автосбор метрик и непрерывные улучшения"
+    },
+    {
+      "id": "dl-3",
+      "type": "DELIVERABLE",
+      "name": "DL-3 Автоматическая отчётность и цикл пересмотра"
+    },
+    {
+      "id": "pl-3",
+      "type": "PLATEAU",
+      "name": "PL-3 «Зрелое управление ИБ»"
+    }
+  ],
+  "relations": [
+    {
+      "id": "rel-1",
+      "type": "ASSOCIATION",
+      "source": "stk-ciso",
+      "target": "drv-threat"
+    },
+    {
+      "id": "rel-2",
+      "type": "ASSOCIATION",
+      "source": "stk-exec",
+      "target": "drv-unclear"
+    },
+    {
+      "id": "rel-3",
+      "type": "ASSOCIATION",
+      "source": "stk-sc",
+      "target": "drv-threat"
+    },
+    {
+      "id": "rel-4",
+      "type": "ASSOCIATION",
+      "source": "drv-threat",
+      "target": "asm-secgov"
+    },
+    {
+      "id": "rel-5",
+      "type": "ASSOCIATION",
+      "source": "drv-unclear",
+      "target": "asm-secgov"
+    },
+    {
+      "id": "rel-6",
+      "type": "INFLUENCE",
+      "source": "asm-secgov",
+      "target": "goal-policy"
+    },
+    {
+      "id": "rel-7",
+      "type": "INFLUENCE",
+      "source": "asm-secgov",
+      "target": "goal-risk"
+    },
+    {
+      "id": "rel-8",
+      "type": "INFLUENCE",
+      "source": "asm-secgov",
+      "target": "goal-metrics"
+    },
+    {
+      "id": "rel-9",
+      "type": "REALIZATION",
+      "source": "out-roles",
+      "target": "goal-policy"
+    },
+    {
+      "id": "rel-10",
+      "type": "REALIZATION",
+      "source": "out-risk",
+      "target": "goal-risk"
+    },
+    {
+      "id": "rel-11",
+      "type": "INFLUENCE",
+      "source": "prn-shared",
+      "target": "goal-policy"
+    },
+    {
+      "id": "rel-12",
+      "type": "INFLUENCE",
+      "source": "prn-riskbased",
+      "target": "goal-risk"
+    },
+    {
+      "id": "rel-13",
+      "type": "REALIZATION",
+      "source": "req-policy",
+      "target": "goal-policy"
+    },
+    {
+      "id": "rel-14",
+      "type": "REALIZATION",
+      "source": "req-roles",
+      "target": "goal-risk"
+    },
+    {
+      "id": "rel-15",
+      "type": "REALIZATION",
+      "source": "req-metrics",
+      "target": "goal-metrics"
+    },
+    {
+      "id": "rel-16",
+      "type": "REALIZATION",
+      "source": "req-risk",
+      "target": "goal-policy"
+    },
+    {
+      "id": "rel-17",
+      "type": "REALIZATION",
+      "source": "req-audit",
+      "target": "goal-risk"
+    },
+    {
+      "id": "rel-18",
+      "type": "REALIZATION",
+      "source": "req-ret",
+      "target": "goal-metrics"
+    },
+    {
+      "id": "rel-19",
+      "type": "ASSIGNMENT",
+      "source": "role-ciso",
+      "target": "proc-secgov"
+    },
+    {
+      "id": "rel-20",
+      "type": "ASSIGNMENT",
+      "source": "role-sc",
+      "target": "proc-secmet"
+    },
+    {
+      "id": "rel-21",
+      "type": "REALIZATION",
+      "source": "proc-secgov",
+      "target": "svc-secgov"
+    },
+    {
+      "id": "rel-22",
+      "type": "SERVING",
+      "source": "app-secgrc",
+      "target": "proc-secgov"
+    },
+    {
+      "id": "rel-23",
+      "type": "SERVING",
+      "source": "app-secdash",
+      "target": "proc-secmet"
+    },
+    {
+      "id": "rel-24",
+      "type": "ACCESS",
+      "source": "proc-secgov",
+      "target": "do-secpol"
+    },
+    {
+      "id": "rel-25",
+      "type": "TRIGGERING",
+      "source": "proc-secmet",
+      "target": "proc-secgov"
+    },
+    {
+      "id": "rel-26",
+      "type": "REALIZATION",
+      "source": "do-secpol",
+      "target": "req-policy"
+    },
+    {
+      "id": "rel-27",
+      "type": "REALIZATION",
+      "source": "role-sc",
+      "target": "req-roles"
+    },
+    {
+      "id": "rel-28",
+      "type": "REALIZATION",
+      "source": "app-secdash",
+      "target": "req-metrics"
+    },
+    {
+      "id": "rel-29",
+      "type": "REALIZATION",
+      "source": "app-secgrc",
+      "target": "req-risk"
+    },
+    {
+      "id": "rel-30",
+      "type": "REALIZATION",
+      "source": "app-secgrc",
+      "target": "req-audit"
+    },
+    {
+      "id": "rel-31",
+      "type": "REALIZATION",
+      "source": "app-secgrc",
+      "target": "req-ret"
+    },
+    {
+      "id": "rel-32",
+      "type": "AGGREGATION",
+      "source": "grp-all-product-teams",
+      "target": "req-policy",
+      "properties": {
+        "module": "M-SEC-GOV"
+      }
+    },
+    {
+      "id": "rel-33",
+      "type": "AGGREGATION",
+      "source": "grp-all-product-teams",
+      "target": "req-roles",
+      "properties": {
+        "module": "M-SEC-GOV"
+      }
+    },
+    {
+      "id": "rel-34",
+      "type": "AGGREGATION",
+      "source": "grp-all-product-teams",
+      "target": "req-risk",
+      "properties": {
+        "module": "M-SEC-GOV"
+      }
+    },
+    {
+      "id": "rel-35",
+      "type": "ASSOCIATION",
+      "source": "asm-gap-1",
+      "target": "pl-0"
+    },
+    {
+      "id": "rel-36",
+      "type": "ASSOCIATION",
+      "source": "asm-gap-1",
+      "target": "pl-1"
+    },
+    {
+      "id": "rel-37",
+      "type": "REALIZATION",
+      "source": "wp-1",
+      "target": "dl-1"
+    },
+    {
+      "id": "rel-38",
+      "type": "REALIZATION",
+      "source": "wp-1",
+      "target": "pl-1"
+    },
+    {
+      "id": "rel-39",
+      "type": "ASSOCIATION",
+      "source": "asm-gap-2",
+      "target": "pl-1"
+    },
+    {
+      "id": "rel-40",
+      "type": "ASSOCIATION",
+      "source": "asm-gap-2",
+      "target": "pl-2"
+    },
+    {
+      "id": "rel-41",
+      "type": "REALIZATION",
+      "source": "wp-2",
+      "target": "dl-2"
+    },
+    {
+      "id": "rel-42",
+      "type": "REALIZATION",
+      "source": "wp-2",
+      "target": "pl-2"
+    },
+    {
+      "id": "rel-43",
+      "type": "ASSOCIATION",
+      "source": "asm-gap-3",
+      "target": "pl-2"
+    },
+    {
+      "id": "rel-44",
+      "type": "ASSOCIATION",
+      "source": "asm-gap-3",
+      "target": "pl-3"
+    },
+    {
+      "id": "rel-45",
+      "type": "REALIZATION",
+      "source": "wp-3",
+      "target": "dl-3"
+    },
+    {
+      "id": "rel-46",
+      "type": "REALIZATION",
+      "source": "wp-3",
+      "target": "pl-3"
+    }
+  ],
+  "views": [
+    {
+      "id": "motivation",
+      "name": "Мотивация",
+      "viewNodes": [
+        {
+          "elementId": "stk-ciso",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "elementId": "stk-exec",
+          "x": 280,
+          "y": 40
+        },
+        {
+          "elementId": "stk-sc",
+          "x": 520,
+          "y": 40
+        },
+        {
+          "elementId": "drv-threat",
+          "x": 40,
+          "y": 170
+        },
+        {
+          "elementId": "drv-unclear",
+          "x": 280,
+          "y": 170
+        },
+        {
+          "elementId": "asm-secgov",
+          "x": 40,
+          "y": 300
+        },
+        {
+          "elementId": "goal-policy",
+          "x": 40,
+          "y": 430
+        },
+        {
+          "elementId": "goal-risk",
+          "x": 280,
+          "y": 430
+        },
+        {
+          "elementId": "goal-metrics",
+          "x": 520,
+          "y": 430
+        },
+        {
+          "elementId": "out-roles",
+          "x": 40,
+          "y": 560
+        },
+        {
+          "elementId": "out-risk",
+          "x": 280,
+          "y": 560
+        },
+        {
+          "elementId": "prn-shared",
+          "x": 520,
+          "y": 560
+        },
+        {
+          "elementId": "prn-riskbased",
+          "x": 760,
+          "y": 560
+        },
+        {
+          "elementId": "req-policy",
+          "x": 40,
+          "y": 690
+        },
+        {
+          "elementId": "req-roles",
+          "x": 280,
+          "y": 690
+        },
+        {
+          "elementId": "req-metrics",
+          "x": 520,
+          "y": 690
+        },
+        {
+          "elementId": "req-risk",
+          "x": 760,
+          "y": 690
+        },
+        {
+          "elementId": "req-audit",
+          "x": 1000,
+          "y": 690
+        },
+        {
+          "elementId": "req-ret",
+          "x": 1240,
+          "y": 690
+        }
+      ],
+      "viewEdges": [
+        {
+          "relationId": "rel-1"
+        },
+        {
+          "relationId": "rel-2"
+        },
+        {
+          "relationId": "rel-3"
+        },
+        {
+          "relationId": "rel-4"
+        },
+        {
+          "relationId": "rel-5"
+        },
+        {
+          "relationId": "rel-6"
+        },
+        {
+          "relationId": "rel-7"
+        },
+        {
+          "relationId": "rel-8"
+        },
+        {
+          "relationId": "rel-9"
+        },
+        {
+          "relationId": "rel-10"
+        },
+        {
+          "relationId": "rel-11"
+        },
+        {
+          "relationId": "rel-12"
+        },
+        {
+          "relationId": "rel-13"
+        },
+        {
+          "relationId": "rel-14"
+        },
+        {
+          "relationId": "rel-15"
+        },
+        {
+          "relationId": "rel-16"
+        },
+        {
+          "relationId": "rel-17"
+        },
+        {
+          "relationId": "rel-18"
+        }
+      ]
+    },
+    {
+      "id": "solution",
+      "name": "Типовое решение",
+      "viewNodes": [
+        {
+          "elementId": "role-ciso",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "elementId": "role-sc",
+          "x": 280,
+          "y": 40
+        },
+        {
+          "elementId": "proc-secgov",
+          "x": 40,
+          "y": 170
+        },
+        {
+          "elementId": "proc-secmet",
+          "x": 280,
+          "y": 170
+        },
+        {
+          "elementId": "svc-secgov",
+          "x": 520,
+          "y": 170
+        },
+        {
+          "elementId": "app-secgrc",
+          "x": 40,
+          "y": 300
+        },
+        {
+          "elementId": "app-secdash",
+          "x": 280,
+          "y": 300
+        },
+        {
+          "elementId": "do-secpol",
+          "x": 40,
+          "y": 430
+        },
+        {
+          "elementId": "req-policy",
+          "x": 40,
+          "y": 560
+        },
+        {
+          "elementId": "req-roles",
+          "x": 280,
+          "y": 560
+        },
+        {
+          "elementId": "req-metrics",
+          "x": 520,
+          "y": 560
+        },
+        {
+          "elementId": "req-risk",
+          "x": 760,
+          "y": 560
+        },
+        {
+          "elementId": "req-audit",
+          "x": 1000,
+          "y": 560
+        },
+        {
+          "elementId": "req-ret",
+          "x": 1240,
+          "y": 560
+        }
+      ],
+      "viewEdges": [
+        {
+          "relationId": "rel-19"
+        },
+        {
+          "relationId": "rel-20"
+        },
+        {
+          "relationId": "rel-21"
+        },
+        {
+          "relationId": "rel-22"
+        },
+        {
+          "relationId": "rel-23"
+        },
+        {
+          "relationId": "rel-24"
+        },
+        {
+          "relationId": "rel-25"
+        },
+        {
+          "relationId": "rel-26"
+        },
+        {
+          "relationId": "rel-27"
+        },
+        {
+          "relationId": "rel-28"
+        },
+        {
+          "relationId": "rel-29"
+        },
+        {
+          "relationId": "rel-30"
+        },
+        {
+          "relationId": "rel-31"
+        }
+      ]
+    },
+    {
+      "id": "groupings",
+      "name": "Группировки и требования",
+      "viewNodes": [
+        {
+          "elementId": "grp-all-product-teams",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "elementId": "sys-prod-team",
+          "x": 40,
+          "y": 170
+        },
+        {
+          "elementId": "req-policy",
+          "x": 40,
+          "y": 300
+        },
+        {
+          "elementId": "req-roles",
+          "x": 280,
+          "y": 300
+        },
+        {
+          "elementId": "req-risk",
+          "x": 520,
+          "y": 300
+        }
+      ],
+      "viewEdges": [
+        {
+          "relationId": "rel-32"
+        },
+        {
+          "relationId": "rel-33"
+        },
+        {
+          "relationId": "rel-34"
+        }
+      ]
+    },
+    {
+      "id": "roadmap",
+      "name": "Дорожная карта",
+      "viewNodes": [
+        {
+          "elementId": "pl-0",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "elementId": "pl-1",
+          "x": 280,
+          "y": 40
+        },
+        {
+          "elementId": "pl-2",
+          "x": 520,
+          "y": 40
+        },
+        {
+          "elementId": "pl-3",
+          "x": 760,
+          "y": 40
+        },
+        {
+          "elementId": "asm-gap-1",
+          "x": 40,
+          "y": 170
+        },
+        {
+          "elementId": "asm-gap-2",
+          "x": 280,
+          "y": 170
+        },
+        {
+          "elementId": "asm-gap-3",
+          "x": 520,
+          "y": 170
+        },
+        {
+          "elementId": "wp-1",
+          "x": 40,
+          "y": 300
+        },
+        {
+          "elementId": "wp-2",
+          "x": 280,
+          "y": 300
+        },
+        {
+          "elementId": "wp-3",
+          "x": 520,
+          "y": 300
+        },
+        {
+          "elementId": "dl-1",
+          "x": 40,
+          "y": 430
+        },
+        {
+          "elementId": "dl-2",
+          "x": 280,
+          "y": 430
+        },
+        {
+          "elementId": "dl-3",
+          "x": 520,
+          "y": 430
+        }
+      ],
+      "viewEdges": [
+        {
+          "relationId": "rel-35"
+        },
+        {
+          "relationId": "rel-36"
+        },
+        {
+          "relationId": "rel-37"
+        },
+        {
+          "relationId": "rel-38"
+        },
+        {
+          "relationId": "rel-39"
+        },
+        {
+          "relationId": "rel-40"
+        },
+        {
+          "relationId": "rel-41"
+        },
+        {
+          "relationId": "rel-42"
+        },
+        {
+          "relationId": "rel-43"
+        },
+        {
+          "relationId": "rel-44"
+        },
+        {
+          "relationId": "rel-45"
+        },
+        {
+          "relationId": "rel-46"
+        }
+      ]
+    }
+  ]
+}

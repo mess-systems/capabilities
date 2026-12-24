@@ -1,0 +1,953 @@
+{
+  "$schema": "https://mess.systems/schemas/linked-workspace/archjson/1.json",
+  "name": "M-SUPPLY-CHAIN Безопасность цепочки поставок, зависимостей и артефактов: типовое решение",
+  "elements": [
+    {
+      "id": "stk-sec",
+      "type": "STAKEHOLDER",
+      "name": "Безопасность"
+    },
+    {
+      "id": "stk-plat",
+      "type": "STAKEHOLDER",
+      "name": "Платформенная команда"
+    },
+    {
+      "id": "stk-dev",
+      "type": "STAKEHOLDER",
+      "name": "Разработчики"
+    },
+    {
+      "id": "drv-poison",
+      "type": "DRIVER",
+      "name": "Компрометация открытых пакетов и базовых образов"
+    },
+    {
+      "id": "drv-tamper",
+      "type": "DRIVER",
+      "name": "Риск подмены артефакта между сборкой и запуском"
+    },
+    {
+      "id": "asm-sc",
+      "type": "ASSESSMENT",
+      "name": "Зрелость защиты цепочки поставок"
+    },
+    {
+      "id": "goal-trust",
+      "type": "GOAL",
+      "name": "Используются только проверенные зависимости и доверенные реестры"
+    },
+    {
+      "id": "goal-prov",
+      "type": "GOAL",
+      "name": "Каждый продуктивный артефакт имеет SBOM и проверяемую подпись"
+    },
+    {
+      "id": "goal-build",
+      "type": "GOAL",
+      "name": "Сборочная среда и SCM защищены от подмены и утечки прав"
+    },
+    {
+      "id": "out-sbom",
+      "type": "OUTCOME",
+      "name": "Покрытие SBOM"
+    },
+    {
+      "id": "out-sign",
+      "type": "OUTCOME",
+      "name": "Верификация подписей"
+    },
+    {
+      "id": "prn-pin",
+      "type": "PRINCIPLE",
+      "name": "Зависимости и базовые образы фиксируются по версии и дайджесту"
+    },
+    {
+      "id": "prn-verify",
+      "type": "PRINCIPLE",
+      "name": "Неподписанные артефакты не допускаются в продуктив"
+    },
+    {
+      "id": "req-sbom",
+      "type": "REQUIREMENT",
+      "name": "Генерация и хранение SBOM",
+      "properties": {
+        "requirementId": "T-SDLC-009"
+      }
+    },
+    {
+      "id": "req-sign",
+      "type": "REQUIREMENT",
+      "name": "Подпись артефактов и проверка допуска",
+      "properties": {
+        "requirementId": "T-SDLC-010"
+      }
+    },
+    {
+      "id": "req-deps",
+      "type": "REQUIREMENT",
+      "name": "Доверенные реестры, lock-файлы и Dockerfile",
+      "properties": {
+        "requirementId": "T-SDLC-011"
+      }
+    },
+    {
+      "id": "req-build",
+      "type": "REQUIREMENT",
+      "name": "Изоляция сборочных сред и защита SCM/CI",
+      "properties": {
+        "requirementId": "T-SDLC-012"
+      }
+    },
+    {
+      "id": "req-tok",
+      "type": "REQUIREMENT",
+      "name": "Краткоживущие токены сборки",
+      "properties": {
+        "requirementId": "T-IAM-025"
+      }
+    },
+    {
+      "id": "req-nosec",
+      "type": "REQUIREMENT",
+      "name": "Запрет секретов в образах и коде",
+      "properties": {
+        "requirementId": "T-IAM-027",
+        "requirementKind": "constraint"
+      }
+    },
+    {
+      "id": "role-sec",
+      "type": "ROLE",
+      "name": "Инженер DevSecOps"
+    },
+    {
+      "id": "proc-sc",
+      "type": "PROCESS",
+      "name": "Проверка и допуск артефактов"
+    },
+    {
+      "id": "app-reg",
+      "type": "APPLICATION_COMPONENT",
+      "name": "Доверенный реестр артефактов и прокси"
+    },
+    {
+      "id": "app-scan",
+      "type": "APPLICATION_COMPONENT",
+      "name": "Сканер образов и Dockerfile"
+    },
+    {
+      "id": "app-adm",
+      "type": "APPLICATION_COMPONENT",
+      "name": "Контроллер допуска кластера"
+    },
+    {
+      "id": "do-sbom",
+      "type": "DATA_OBJECT",
+      "name": "SBOM и аттестации сборки"
+    },
+    {
+      "id": "svc-sc",
+      "type": "SERVICE",
+      "name": "Сервис доверенной поставки артефактов"
+    },
+    {
+      "id": "sys-oci-reg",
+      "type": "APPLICATION_COMPONENT",
+      "name": "Корпоративный OCI-реестр"
+    },
+    {
+      "id": "grp-artifact-pipelines",
+      "type": "GROUPING",
+      "name": "Конвейеры и реестры артефактов",
+      "properties": {
+        "groupingId": "artifact-pipelines"
+      },
+      "memberIds": [
+        "sys-oci-reg"
+      ]
+    },
+    {
+      "id": "pl-0",
+      "type": "PLATEAU",
+      "name": "PL-0 «Неконтролируемые зависимости»"
+    },
+    {
+      "id": "asm-gap-1",
+      "type": "ASSESSMENT",
+      "name": "ASM-1: нет доверенных реестров и проверок образов"
+    },
+    {
+      "id": "wp-1",
+      "type": "WORK_PACKAGE",
+      "name": "WP-1 Прокси-реестры и сканирование образов"
+    },
+    {
+      "id": "dl-1",
+      "type": "DELIVERABLE",
+      "name": "DL-1 Доверенные зеркала, lock-файлы и проверки Dockerfile"
+    },
+    {
+      "id": "pl-1",
+      "type": "PLATEAU",
+      "name": "PL-1 «Проверенные зависимости»"
+    },
+    {
+      "id": "asm-gap-2",
+      "type": "ASSESSMENT",
+      "name": "ASM-2: нет SBOM и изоляции раннеров"
+    },
+    {
+      "id": "wp-2",
+      "type": "WORK_PACKAGE",
+      "name": "WP-2 SBOM и укрепление CI/SCM"
+    },
+    {
+      "id": "dl-2",
+      "type": "DELIVERABLE",
+      "name": "DL-2 Автогенерация SBOM и одноразовые раннеры"
+    },
+    {
+      "id": "pl-2",
+      "type": "PLATEAU",
+      "name": "PL-2 «Аттестованные сборки»"
+    },
+    {
+      "id": "asm-gap-3",
+      "type": "ASSESSMENT",
+      "name": "ASM-3: нет проверки подписи при запуске"
+    },
+    {
+      "id": "wp-3",
+      "type": "WORK_PACKAGE",
+      "name": "WP-3 Подпись образов и admission-контроль"
+    },
+    {
+      "id": "dl-3",
+      "type": "DELIVERABLE",
+      "name": "DL-3 Блокировка неподписанных образов в продуктиве"
+    },
+    {
+      "id": "pl-3",
+      "type": "PLATEAU",
+      "name": "PL-3 «Верифицируемая цепочка поставки»"
+    }
+  ],
+  "relations": [
+    {
+      "id": "rel-1",
+      "type": "ASSOCIATION",
+      "source": "stk-sec",
+      "target": "drv-poison"
+    },
+    {
+      "id": "rel-2",
+      "type": "ASSOCIATION",
+      "source": "stk-plat",
+      "target": "drv-tamper"
+    },
+    {
+      "id": "rel-3",
+      "type": "ASSOCIATION",
+      "source": "stk-dev",
+      "target": "drv-poison"
+    },
+    {
+      "id": "rel-4",
+      "type": "ASSOCIATION",
+      "source": "drv-poison",
+      "target": "asm-sc"
+    },
+    {
+      "id": "rel-5",
+      "type": "ASSOCIATION",
+      "source": "drv-tamper",
+      "target": "asm-sc"
+    },
+    {
+      "id": "rel-6",
+      "type": "INFLUENCE",
+      "source": "asm-sc",
+      "target": "goal-trust"
+    },
+    {
+      "id": "rel-7",
+      "type": "INFLUENCE",
+      "source": "asm-sc",
+      "target": "goal-prov"
+    },
+    {
+      "id": "rel-8",
+      "type": "INFLUENCE",
+      "source": "asm-sc",
+      "target": "goal-build"
+    },
+    {
+      "id": "rel-9",
+      "type": "REALIZATION",
+      "source": "out-sbom",
+      "target": "goal-trust"
+    },
+    {
+      "id": "rel-10",
+      "type": "REALIZATION",
+      "source": "out-sign",
+      "target": "goal-prov"
+    },
+    {
+      "id": "rel-11",
+      "type": "INFLUENCE",
+      "source": "prn-pin",
+      "target": "goal-trust"
+    },
+    {
+      "id": "rel-12",
+      "type": "INFLUENCE",
+      "source": "prn-verify",
+      "target": "goal-prov"
+    },
+    {
+      "id": "rel-13",
+      "type": "REALIZATION",
+      "source": "req-sbom",
+      "target": "goal-trust"
+    },
+    {
+      "id": "rel-14",
+      "type": "REALIZATION",
+      "source": "req-sign",
+      "target": "goal-prov"
+    },
+    {
+      "id": "rel-15",
+      "type": "REALIZATION",
+      "source": "req-deps",
+      "target": "goal-build"
+    },
+    {
+      "id": "rel-16",
+      "type": "REALIZATION",
+      "source": "req-build",
+      "target": "goal-trust"
+    },
+    {
+      "id": "rel-17",
+      "type": "REALIZATION",
+      "source": "req-tok",
+      "target": "goal-prov"
+    },
+    {
+      "id": "rel-18",
+      "type": "REALIZATION",
+      "source": "req-nosec",
+      "target": "goal-build"
+    },
+    {
+      "id": "rel-19",
+      "type": "ASSIGNMENT",
+      "source": "role-sec",
+      "target": "proc-sc"
+    },
+    {
+      "id": "rel-20",
+      "type": "REALIZATION",
+      "source": "proc-sc",
+      "target": "svc-sc"
+    },
+    {
+      "id": "rel-21",
+      "type": "SERVING",
+      "source": "app-reg",
+      "target": "proc-sc"
+    },
+    {
+      "id": "rel-22",
+      "type": "SERVING",
+      "source": "app-scan",
+      "target": "app-reg"
+    },
+    {
+      "id": "rel-23",
+      "type": "FLOW",
+      "source": "app-adm",
+      "target": "app-reg"
+    },
+    {
+      "id": "rel-24",
+      "type": "ACCESS",
+      "source": "app-reg",
+      "target": "do-sbom"
+    },
+    {
+      "id": "rel-25",
+      "type": "REALIZATION",
+      "source": "do-sbom",
+      "target": "req-sbom"
+    },
+    {
+      "id": "rel-26",
+      "type": "REALIZATION",
+      "source": "app-adm",
+      "target": "req-sign"
+    },
+    {
+      "id": "rel-27",
+      "type": "REALIZATION",
+      "source": "app-reg",
+      "target": "req-deps"
+    },
+    {
+      "id": "rel-28",
+      "type": "REALIZATION",
+      "source": "proc-sc",
+      "target": "req-build"
+    },
+    {
+      "id": "rel-29",
+      "type": "REALIZATION",
+      "source": "proc-sc",
+      "target": "req-tok"
+    },
+    {
+      "id": "rel-30",
+      "type": "REALIZATION",
+      "source": "app-scan",
+      "target": "req-nosec"
+    },
+    {
+      "id": "rel-31",
+      "type": "AGGREGATION",
+      "source": "grp-artifact-pipelines",
+      "target": "req-sbom",
+      "properties": {
+        "module": "M-SUPPLY-CHAIN"
+      }
+    },
+    {
+      "id": "rel-32",
+      "type": "AGGREGATION",
+      "source": "grp-artifact-pipelines",
+      "target": "req-sign",
+      "properties": {
+        "module": "M-SUPPLY-CHAIN"
+      }
+    },
+    {
+      "id": "rel-33",
+      "type": "AGGREGATION",
+      "source": "grp-artifact-pipelines",
+      "target": "req-deps",
+      "properties": {
+        "module": "M-SUPPLY-CHAIN"
+      }
+    },
+    {
+      "id": "rel-34",
+      "type": "AGGREGATION",
+      "source": "grp-artifact-pipelines",
+      "target": "req-build",
+      "properties": {
+        "module": "M-SUPPLY-CHAIN"
+      }
+    },
+    {
+      "id": "rel-35",
+      "type": "ASSOCIATION",
+      "source": "asm-gap-1",
+      "target": "pl-0"
+    },
+    {
+      "id": "rel-36",
+      "type": "ASSOCIATION",
+      "source": "asm-gap-1",
+      "target": "pl-1"
+    },
+    {
+      "id": "rel-37",
+      "type": "REALIZATION",
+      "source": "wp-1",
+      "target": "dl-1"
+    },
+    {
+      "id": "rel-38",
+      "type": "REALIZATION",
+      "source": "wp-1",
+      "target": "pl-1"
+    },
+    {
+      "id": "rel-39",
+      "type": "ASSOCIATION",
+      "source": "asm-gap-2",
+      "target": "pl-1"
+    },
+    {
+      "id": "rel-40",
+      "type": "ASSOCIATION",
+      "source": "asm-gap-2",
+      "target": "pl-2"
+    },
+    {
+      "id": "rel-41",
+      "type": "REALIZATION",
+      "source": "wp-2",
+      "target": "dl-2"
+    },
+    {
+      "id": "rel-42",
+      "type": "REALIZATION",
+      "source": "wp-2",
+      "target": "pl-2"
+    },
+    {
+      "id": "rel-43",
+      "type": "ASSOCIATION",
+      "source": "asm-gap-3",
+      "target": "pl-2"
+    },
+    {
+      "id": "rel-44",
+      "type": "ASSOCIATION",
+      "source": "asm-gap-3",
+      "target": "pl-3"
+    },
+    {
+      "id": "rel-45",
+      "type": "REALIZATION",
+      "source": "wp-3",
+      "target": "dl-3"
+    },
+    {
+      "id": "rel-46",
+      "type": "REALIZATION",
+      "source": "wp-3",
+      "target": "pl-3"
+    }
+  ],
+  "views": [
+    {
+      "id": "motivation",
+      "name": "Мотивация",
+      "viewNodes": [
+        {
+          "elementId": "stk-sec",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "elementId": "stk-plat",
+          "x": 280,
+          "y": 40
+        },
+        {
+          "elementId": "stk-dev",
+          "x": 520,
+          "y": 40
+        },
+        {
+          "elementId": "drv-poison",
+          "x": 40,
+          "y": 170
+        },
+        {
+          "elementId": "drv-tamper",
+          "x": 280,
+          "y": 170
+        },
+        {
+          "elementId": "asm-sc",
+          "x": 40,
+          "y": 300
+        },
+        {
+          "elementId": "goal-trust",
+          "x": 40,
+          "y": 430
+        },
+        {
+          "elementId": "goal-prov",
+          "x": 280,
+          "y": 430
+        },
+        {
+          "elementId": "goal-build",
+          "x": 520,
+          "y": 430
+        },
+        {
+          "elementId": "out-sbom",
+          "x": 40,
+          "y": 560
+        },
+        {
+          "elementId": "out-sign",
+          "x": 280,
+          "y": 560
+        },
+        {
+          "elementId": "prn-pin",
+          "x": 520,
+          "y": 560
+        },
+        {
+          "elementId": "prn-verify",
+          "x": 760,
+          "y": 560
+        },
+        {
+          "elementId": "req-sbom",
+          "x": 40,
+          "y": 690
+        },
+        {
+          "elementId": "req-sign",
+          "x": 280,
+          "y": 690
+        },
+        {
+          "elementId": "req-deps",
+          "x": 520,
+          "y": 690
+        },
+        {
+          "elementId": "req-build",
+          "x": 760,
+          "y": 690
+        },
+        {
+          "elementId": "req-tok",
+          "x": 1000,
+          "y": 690
+        },
+        {
+          "elementId": "req-nosec",
+          "x": 1240,
+          "y": 690
+        }
+      ],
+      "viewEdges": [
+        {
+          "relationId": "rel-1"
+        },
+        {
+          "relationId": "rel-2"
+        },
+        {
+          "relationId": "rel-3"
+        },
+        {
+          "relationId": "rel-4"
+        },
+        {
+          "relationId": "rel-5"
+        },
+        {
+          "relationId": "rel-6"
+        },
+        {
+          "relationId": "rel-7"
+        },
+        {
+          "relationId": "rel-8"
+        },
+        {
+          "relationId": "rel-9"
+        },
+        {
+          "relationId": "rel-10"
+        },
+        {
+          "relationId": "rel-11"
+        },
+        {
+          "relationId": "rel-12"
+        },
+        {
+          "relationId": "rel-13"
+        },
+        {
+          "relationId": "rel-14"
+        },
+        {
+          "relationId": "rel-15"
+        },
+        {
+          "relationId": "rel-16"
+        },
+        {
+          "relationId": "rel-17"
+        },
+        {
+          "relationId": "rel-18"
+        }
+      ]
+    },
+    {
+      "id": "solution",
+      "name": "Типовое решение",
+      "viewNodes": [
+        {
+          "elementId": "role-sec",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "elementId": "proc-sc",
+          "x": 40,
+          "y": 170
+        },
+        {
+          "elementId": "svc-sc",
+          "x": 280,
+          "y": 170
+        },
+        {
+          "elementId": "app-reg",
+          "x": 40,
+          "y": 300
+        },
+        {
+          "elementId": "app-scan",
+          "x": 280,
+          "y": 300
+        },
+        {
+          "elementId": "app-adm",
+          "x": 520,
+          "y": 300
+        },
+        {
+          "elementId": "do-sbom",
+          "x": 40,
+          "y": 430
+        },
+        {
+          "elementId": "req-sbom",
+          "x": 40,
+          "y": 560
+        },
+        {
+          "elementId": "req-sign",
+          "x": 280,
+          "y": 560
+        },
+        {
+          "elementId": "req-deps",
+          "x": 520,
+          "y": 560
+        },
+        {
+          "elementId": "req-build",
+          "x": 760,
+          "y": 560
+        },
+        {
+          "elementId": "req-tok",
+          "x": 1000,
+          "y": 560
+        },
+        {
+          "elementId": "req-nosec",
+          "x": 1240,
+          "y": 560
+        }
+      ],
+      "viewEdges": [
+        {
+          "relationId": "rel-19"
+        },
+        {
+          "relationId": "rel-20"
+        },
+        {
+          "relationId": "rel-21"
+        },
+        {
+          "relationId": "rel-22"
+        },
+        {
+          "relationId": "rel-23"
+        },
+        {
+          "relationId": "rel-24"
+        },
+        {
+          "relationId": "rel-25"
+        },
+        {
+          "relationId": "rel-26"
+        },
+        {
+          "relationId": "rel-27"
+        },
+        {
+          "relationId": "rel-28"
+        },
+        {
+          "relationId": "rel-29"
+        },
+        {
+          "relationId": "rel-30"
+        }
+      ]
+    },
+    {
+      "id": "groupings",
+      "name": "Группировки и требования",
+      "viewNodes": [
+        {
+          "elementId": "grp-artifact-pipelines",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "elementId": "sys-oci-reg",
+          "x": 40,
+          "y": 170
+        },
+        {
+          "elementId": "req-sbom",
+          "x": 40,
+          "y": 300
+        },
+        {
+          "elementId": "req-sign",
+          "x": 280,
+          "y": 300
+        },
+        {
+          "elementId": "req-deps",
+          "x": 520,
+          "y": 300
+        },
+        {
+          "elementId": "req-build",
+          "x": 760,
+          "y": 300
+        }
+      ],
+      "viewEdges": [
+        {
+          "relationId": "rel-31"
+        },
+        {
+          "relationId": "rel-32"
+        },
+        {
+          "relationId": "rel-33"
+        },
+        {
+          "relationId": "rel-34"
+        }
+      ]
+    },
+    {
+      "id": "roadmap",
+      "name": "Дорожная карта",
+      "viewNodes": [
+        {
+          "elementId": "pl-0",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "elementId": "pl-1",
+          "x": 280,
+          "y": 40
+        },
+        {
+          "elementId": "pl-2",
+          "x": 520,
+          "y": 40
+        },
+        {
+          "elementId": "pl-3",
+          "x": 760,
+          "y": 40
+        },
+        {
+          "elementId": "asm-gap-1",
+          "x": 40,
+          "y": 170
+        },
+        {
+          "elementId": "asm-gap-2",
+          "x": 280,
+          "y": 170
+        },
+        {
+          "elementId": "asm-gap-3",
+          "x": 520,
+          "y": 170
+        },
+        {
+          "elementId": "wp-1",
+          "x": 40,
+          "y": 300
+        },
+        {
+          "elementId": "wp-2",
+          "x": 280,
+          "y": 300
+        },
+        {
+          "elementId": "wp-3",
+          "x": 520,
+          "y": 300
+        },
+        {
+          "elementId": "dl-1",
+          "x": 40,
+          "y": 430
+        },
+        {
+          "elementId": "dl-2",
+          "x": 280,
+          "y": 430
+        },
+        {
+          "elementId": "dl-3",
+          "x": 520,
+          "y": 430
+        }
+      ],
+      "viewEdges": [
+        {
+          "relationId": "rel-35"
+        },
+        {
+          "relationId": "rel-36"
+        },
+        {
+          "relationId": "rel-37"
+        },
+        {
+          "relationId": "rel-38"
+        },
+        {
+          "relationId": "rel-39"
+        },
+        {
+          "relationId": "rel-40"
+        },
+        {
+          "relationId": "rel-41"
+        },
+        {
+          "relationId": "rel-42"
+        },
+        {
+          "relationId": "rel-43"
+        },
+        {
+          "relationId": "rel-44"
+        },
+        {
+          "relationId": "rel-45"
+        },
+        {
+          "relationId": "rel-46"
+        }
+      ]
+    }
+  ]
+}

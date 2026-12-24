@@ -1,0 +1,67 @@
+# Манифест модуля M-DB-CHANGE «Управление изменениями баз данных».
+# Требования описаны в requirements/T-<DOM>-NNN.md в формате каталога mess-systems/requirements.
+# Режимы принятия те же, что в adoption.yaml репозитория requirements: inherit, refine, waive.
+
+id: M-DB-CHANGE
+title: Управление изменениями баз данных
+domain: infra-platform-delivery
+metamodel: archimate-4
+status: draft
+owner: role-database-engineering
+
+requirements:
+  catalog: https://github.com/mess-systems/requirements
+  release: 0.1.0
+  reused:
+    - {id: T-GOV-001, title: Журнал аудита действий пользователей и агентов, stage: 1}
+  new:
+    - {id: T-DATA-004, file: requirements/T-DATA-004.md, stage: 1}
+    - {id: T-DATA-005, file: requirements/T-DATA-005.md, stage: 2}
+    - {id: T-DATA-006, file: requirements/T-DATA-006.md, stage: 1}
+
+proposed_set:
+  id: db-change-baseline
+  kind: set
+  title: Управление изменениями баз данных
+  items: [T-GOV-001, T-DATA-004, T-DATA-005, T-DATA-006]
+
+motivation:
+  stakeholders: [stk-dba, stk-dev]
+  drivers: [drv-lock, drv-drift]
+  goals: [goal-ver, goal-safe]
+  requirement_links:
+    req-ver: T-DATA-004
+    req-check: T-DATA-005
+    req-noddl: {requirement: T-DATA-006, requirementKind: constraint}
+    req-audit: T-GOV-001
+
+groupings:
+  - id: production-databases
+    title: Продуктивные базы данных
+    membership: 'СУБД, обслуживающие промышленные приложения и аналитику'
+    attach:
+      - {id: T-DATA-004, mode: inherit}
+      - {id: T-DATA-005, mode: inherit}
+      - {id: T-DATA-006, mode: inherit}
+
+inheritance_rules:
+  - Требование привязывается к группировке связью Aggregation от группировки к Requirement.
+  - Вложенная группировка наследует требования родительской; циклы запрещены.
+  - Элемент в нескольких группировках получает объединение требований без дублей.
+  - Действующие требования вычисляются, в элемент не копируются; для каждого видно источник (группировка и модуль).
+  - Исключение или уточнение задаётся только через adoption.yaml проекта (waive с причиной, владельцем и сроком пересмотра; refine со ссылкой by).
+  - Изменение членства или привязки, предложенное агентом, применяется только после принятия proposal человеком.
+
+standards:
+  - {standard: DORA, ids: [Database change management]}
+  - {standard: COBIT 7, ids: [BAI06, BAI07]}
+
+mappings:
+  - framework: DORA
+    url: https://dora.dev/capabilities/
+    ids: [Database change management]
+  - framework: COBIT 7
+    url: https://www.isaca.org/resources/cobit
+    ids: [BAI06, BAI07]
+
+reference_model: reference-model.arch.json

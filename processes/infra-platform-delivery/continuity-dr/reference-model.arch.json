@@ -1,0 +1,916 @@
+{
+  "$schema": "https://mess.systems/schemas/linked-workspace/archjson/1.json",
+  "name": "M-CONTINUITY Непрерывность ИТ-услуг и аварийное восстановление: типовое решение",
+  "elements": [
+    {
+      "id": "stk-bcm",
+      "type": "STAKEHOLDER",
+      "name": "Менеджер непрерывности"
+    },
+    {
+      "id": "stk-ops",
+      "type": "STAKEHOLDER",
+      "name": "Инфраструктурная команда"
+    },
+    {
+      "id": "stk-biz",
+      "type": "STAKEHOLDER",
+      "name": "Руководство бизнеса"
+    },
+    {
+      "id": "drv-ransom",
+      "type": "DRIVER",
+      "name": "Риск шифровальщиков и утраты единственной копии данных"
+    },
+    {
+      "id": "drv-untested",
+      "type": "DRIVER",
+      "name": "Резервные копии никогда не проверялись реальным восстановлением"
+    },
+    {
+      "id": "asm-dr",
+      "type": "ASSESSMENT",
+      "name": "Подтверждённая восстанавливаемость критичных систем"
+    },
+    {
+      "id": "goal-rto",
+      "type": "GOAL",
+      "name": "Для всех критичных систем определены и подтверждены RTO и RPO"
+    },
+    {
+      "id": "goal-immutable",
+      "type": "GOAL",
+      "name": "Резервные копии защищены от изменения и регулярно тестируются"
+    },
+    {
+      "id": "out-drill",
+      "type": "OUTCOME",
+      "name": "Регулярные проверки восстановления"
+    },
+    {
+      "id": "out-backup",
+      "type": "OUTCOME",
+      "name": "Целостность резервных копий"
+    },
+    {
+      "id": "prn-321",
+      "type": "PRINCIPLE",
+      "name": "Правило 3-2-1 с минимум одной неизменяемой или изолированной копией"
+    },
+    {
+      "id": "prn-tested",
+      "type": "PRINCIPLE",
+      "name": "Непроверенная резервная копия не считается надёжной"
+    },
+    {
+      "id": "req-rto",
+      "type": "REQUIREMENT",
+      "name": "Целевые показатели RTO и RPO",
+      "properties": {
+        "requirementId": "T-INFRA-005"
+      }
+    },
+    {
+      "id": "req-bkp",
+      "type": "REQUIREMENT",
+      "name": "Защищённое резервное копирование",
+      "properties": {
+        "requirementId": "T-INFRA-006"
+      }
+    },
+    {
+      "id": "req-drill",
+      "type": "REQUIREMENT",
+      "name": "Регулярные учения по восстановлению",
+      "properties": {
+        "requirementId": "T-INFRA-007"
+      }
+    },
+    {
+      "id": "req-drp",
+      "type": "REQUIREMENT",
+      "name": "План аварийного восстановления (DRP)",
+      "properties": {
+        "requirementId": "T-INFRA-008"
+      }
+    },
+    {
+      "id": "req-ha",
+      "type": "REQUIREMENT",
+      "name": "Отказоустойчивое развёртывание",
+      "properties": {
+        "requirementId": "T-INFRA-001"
+      }
+    },
+    {
+      "id": "role-bcm",
+      "type": "ROLE",
+      "name": "Менеджер непрерывности"
+    },
+    {
+      "id": "role-ops",
+      "type": "ROLE",
+      "name": "Инженер резервирования"
+    },
+    {
+      "id": "proc-bkp",
+      "type": "PROCESS",
+      "name": "Резервное копирование и проверка"
+    },
+    {
+      "id": "proc-dr",
+      "type": "PROCESS",
+      "name": "Активация DR и учения"
+    },
+    {
+      "id": "app-bkp",
+      "type": "APPLICATION_COMPONENT",
+      "name": "Система резервного копирования"
+    },
+    {
+      "id": "node-dr",
+      "type": "NODE",
+      "name": "Изолированное хранилище / резервная площадка"
+    },
+    {
+      "id": "do-drp",
+      "type": "DATA_OBJECT",
+      "name": "Планы DRP и протоколы учений"
+    },
+    {
+      "id": "svc-dr",
+      "type": "SERVICE",
+      "name": "Сервис обеспечения непрерывности"
+    },
+    {
+      "id": "sys-core-db",
+      "type": "APPLICATION_COMPONENT",
+      "name": "Критичная транзакционная БД"
+    },
+    {
+      "id": "grp-mission-critical-systems",
+      "type": "GROUPING",
+      "name": "Бизнес-критичные системы",
+      "properties": {
+        "groupingId": "mission-critical-systems"
+      },
+      "memberIds": [
+        "sys-core-db"
+      ]
+    },
+    {
+      "id": "pl-0",
+      "type": "PLATEAU",
+      "name": "PL-0 «Базовые копии»"
+    },
+    {
+      "id": "asm-gap-1",
+      "type": "ASSESSMENT",
+      "name": "ASM-1: нет RTO/RPO и неизменяемого хранения"
+    },
+    {
+      "id": "wp-1",
+      "type": "WORK_PACKAGE",
+      "name": "WP-1 RTO/RPO и внешние копии"
+    },
+    {
+      "id": "dl-1",
+      "type": "DELIVERABLE",
+      "name": "DL-1 Матрица RTO/RPO и изолированные копии"
+    },
+    {
+      "id": "pl-1",
+      "type": "PLATEAU",
+      "name": "PL-1 «Защищённые копии»"
+    },
+    {
+      "id": "asm-gap-2",
+      "type": "ASSESSMENT",
+      "name": "ASM-2: восстановление не тестировалось"
+    },
+    {
+      "id": "wp-2",
+      "type": "WORK_PACKAGE",
+      "name": "WP-2 Планы DRP и первые учения"
+    },
+    {
+      "id": "dl-2",
+      "type": "DELIVERABLE",
+      "name": "DL-2 Утверждённый DRP и протокол восстановления"
+    },
+    {
+      "id": "pl-2",
+      "type": "PLATEAU",
+      "name": "PL-2 «Подтверждённая восстанавливаемость»"
+    },
+    {
+      "id": "asm-gap-3",
+      "type": "ASSESSMENT",
+      "name": "ASM-3: медленное ручное переключение"
+    },
+    {
+      "id": "wp-3",
+      "type": "WORK_PACKAGE",
+      "name": "WP-3 Автоматизация DR-сценариев"
+    },
+    {
+      "id": "dl-3",
+      "type": "DELIVERABLE",
+      "name": "DL-3 Скрипты переключения и регулярная валидация копий"
+    },
+    {
+      "id": "pl-3",
+      "type": "PLATEAU",
+      "name": "PL-3 «Устойчивые услуги»"
+    }
+  ],
+  "relations": [
+    {
+      "id": "rel-1",
+      "type": "ASSOCIATION",
+      "source": "stk-bcm",
+      "target": "drv-ransom"
+    },
+    {
+      "id": "rel-2",
+      "type": "ASSOCIATION",
+      "source": "stk-ops",
+      "target": "drv-untested"
+    },
+    {
+      "id": "rel-3",
+      "type": "ASSOCIATION",
+      "source": "stk-biz",
+      "target": "drv-ransom"
+    },
+    {
+      "id": "rel-4",
+      "type": "ASSOCIATION",
+      "source": "drv-ransom",
+      "target": "asm-dr"
+    },
+    {
+      "id": "rel-5",
+      "type": "ASSOCIATION",
+      "source": "drv-untested",
+      "target": "asm-dr"
+    },
+    {
+      "id": "rel-6",
+      "type": "INFLUENCE",
+      "source": "asm-dr",
+      "target": "goal-rto"
+    },
+    {
+      "id": "rel-7",
+      "type": "INFLUENCE",
+      "source": "asm-dr",
+      "target": "goal-immutable"
+    },
+    {
+      "id": "rel-8",
+      "type": "REALIZATION",
+      "source": "out-drill",
+      "target": "goal-rto"
+    },
+    {
+      "id": "rel-9",
+      "type": "REALIZATION",
+      "source": "out-backup",
+      "target": "goal-immutable"
+    },
+    {
+      "id": "rel-10",
+      "type": "INFLUENCE",
+      "source": "prn-321",
+      "target": "goal-rto"
+    },
+    {
+      "id": "rel-11",
+      "type": "INFLUENCE",
+      "source": "prn-tested",
+      "target": "goal-immutable"
+    },
+    {
+      "id": "rel-12",
+      "type": "REALIZATION",
+      "source": "req-rto",
+      "target": "goal-rto"
+    },
+    {
+      "id": "rel-13",
+      "type": "REALIZATION",
+      "source": "req-bkp",
+      "target": "goal-immutable"
+    },
+    {
+      "id": "rel-14",
+      "type": "REALIZATION",
+      "source": "req-drill",
+      "target": "goal-rto"
+    },
+    {
+      "id": "rel-15",
+      "type": "REALIZATION",
+      "source": "req-drp",
+      "target": "goal-immutable"
+    },
+    {
+      "id": "rel-16",
+      "type": "REALIZATION",
+      "source": "req-ha",
+      "target": "goal-rto"
+    },
+    {
+      "id": "rel-17",
+      "type": "ASSIGNMENT",
+      "source": "role-bcm",
+      "target": "proc-dr"
+    },
+    {
+      "id": "rel-18",
+      "type": "ASSIGNMENT",
+      "source": "role-ops",
+      "target": "proc-bkp"
+    },
+    {
+      "id": "rel-19",
+      "type": "REALIZATION",
+      "source": "proc-dr",
+      "target": "svc-dr"
+    },
+    {
+      "id": "rel-20",
+      "type": "SERVING",
+      "source": "app-bkp",
+      "target": "proc-bkp"
+    },
+    {
+      "id": "rel-21",
+      "type": "FLOW",
+      "source": "app-bkp",
+      "target": "node-dr"
+    },
+    {
+      "id": "rel-22",
+      "type": "ACCESS",
+      "source": "proc-dr",
+      "target": "do-drp"
+    },
+    {
+      "id": "rel-23",
+      "type": "TRIGGERING",
+      "source": "proc-bkp",
+      "target": "proc-dr"
+    },
+    {
+      "id": "rel-24",
+      "type": "REALIZATION",
+      "source": "do-drp",
+      "target": "req-rto"
+    },
+    {
+      "id": "rel-25",
+      "type": "REALIZATION",
+      "source": "app-bkp",
+      "target": "req-bkp"
+    },
+    {
+      "id": "rel-26",
+      "type": "REALIZATION",
+      "source": "proc-dr",
+      "target": "req-drill"
+    },
+    {
+      "id": "rel-27",
+      "type": "REALIZATION",
+      "source": "do-drp",
+      "target": "req-drp"
+    },
+    {
+      "id": "rel-28",
+      "type": "REALIZATION",
+      "source": "node-dr",
+      "target": "req-ha"
+    },
+    {
+      "id": "rel-29",
+      "type": "AGGREGATION",
+      "source": "grp-mission-critical-systems",
+      "target": "req-rto",
+      "properties": {
+        "module": "M-CONTINUITY"
+      }
+    },
+    {
+      "id": "rel-30",
+      "type": "AGGREGATION",
+      "source": "grp-mission-critical-systems",
+      "target": "req-bkp",
+      "properties": {
+        "module": "M-CONTINUITY"
+      }
+    },
+    {
+      "id": "rel-31",
+      "type": "AGGREGATION",
+      "source": "grp-mission-critical-systems",
+      "target": "req-drill",
+      "properties": {
+        "module": "M-CONTINUITY"
+      }
+    },
+    {
+      "id": "rel-32",
+      "type": "AGGREGATION",
+      "source": "grp-mission-critical-systems",
+      "target": "req-drp",
+      "properties": {
+        "module": "M-CONTINUITY"
+      }
+    },
+    {
+      "id": "rel-33",
+      "type": "ASSOCIATION",
+      "source": "asm-gap-1",
+      "target": "pl-0"
+    },
+    {
+      "id": "rel-34",
+      "type": "ASSOCIATION",
+      "source": "asm-gap-1",
+      "target": "pl-1"
+    },
+    {
+      "id": "rel-35",
+      "type": "REALIZATION",
+      "source": "wp-1",
+      "target": "dl-1"
+    },
+    {
+      "id": "rel-36",
+      "type": "REALIZATION",
+      "source": "wp-1",
+      "target": "pl-1"
+    },
+    {
+      "id": "rel-37",
+      "type": "ASSOCIATION",
+      "source": "asm-gap-2",
+      "target": "pl-1"
+    },
+    {
+      "id": "rel-38",
+      "type": "ASSOCIATION",
+      "source": "asm-gap-2",
+      "target": "pl-2"
+    },
+    {
+      "id": "rel-39",
+      "type": "REALIZATION",
+      "source": "wp-2",
+      "target": "dl-2"
+    },
+    {
+      "id": "rel-40",
+      "type": "REALIZATION",
+      "source": "wp-2",
+      "target": "pl-2"
+    },
+    {
+      "id": "rel-41",
+      "type": "ASSOCIATION",
+      "source": "asm-gap-3",
+      "target": "pl-2"
+    },
+    {
+      "id": "rel-42",
+      "type": "ASSOCIATION",
+      "source": "asm-gap-3",
+      "target": "pl-3"
+    },
+    {
+      "id": "rel-43",
+      "type": "REALIZATION",
+      "source": "wp-3",
+      "target": "dl-3"
+    },
+    {
+      "id": "rel-44",
+      "type": "REALIZATION",
+      "source": "wp-3",
+      "target": "pl-3"
+    }
+  ],
+  "views": [
+    {
+      "id": "motivation",
+      "name": "Мотивация",
+      "viewNodes": [
+        {
+          "elementId": "stk-bcm",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "elementId": "stk-ops",
+          "x": 280,
+          "y": 40
+        },
+        {
+          "elementId": "stk-biz",
+          "x": 520,
+          "y": 40
+        },
+        {
+          "elementId": "drv-ransom",
+          "x": 40,
+          "y": 170
+        },
+        {
+          "elementId": "drv-untested",
+          "x": 280,
+          "y": 170
+        },
+        {
+          "elementId": "asm-dr",
+          "x": 40,
+          "y": 300
+        },
+        {
+          "elementId": "goal-rto",
+          "x": 40,
+          "y": 430
+        },
+        {
+          "elementId": "goal-immutable",
+          "x": 280,
+          "y": 430
+        },
+        {
+          "elementId": "out-drill",
+          "x": 40,
+          "y": 560
+        },
+        {
+          "elementId": "out-backup",
+          "x": 280,
+          "y": 560
+        },
+        {
+          "elementId": "prn-321",
+          "x": 520,
+          "y": 560
+        },
+        {
+          "elementId": "prn-tested",
+          "x": 760,
+          "y": 560
+        },
+        {
+          "elementId": "req-rto",
+          "x": 40,
+          "y": 690
+        },
+        {
+          "elementId": "req-bkp",
+          "x": 280,
+          "y": 690
+        },
+        {
+          "elementId": "req-drill",
+          "x": 520,
+          "y": 690
+        },
+        {
+          "elementId": "req-drp",
+          "x": 760,
+          "y": 690
+        },
+        {
+          "elementId": "req-ha",
+          "x": 1000,
+          "y": 690
+        }
+      ],
+      "viewEdges": [
+        {
+          "relationId": "rel-1"
+        },
+        {
+          "relationId": "rel-2"
+        },
+        {
+          "relationId": "rel-3"
+        },
+        {
+          "relationId": "rel-4"
+        },
+        {
+          "relationId": "rel-5"
+        },
+        {
+          "relationId": "rel-6"
+        },
+        {
+          "relationId": "rel-7"
+        },
+        {
+          "relationId": "rel-8"
+        },
+        {
+          "relationId": "rel-9"
+        },
+        {
+          "relationId": "rel-10"
+        },
+        {
+          "relationId": "rel-11"
+        },
+        {
+          "relationId": "rel-12"
+        },
+        {
+          "relationId": "rel-13"
+        },
+        {
+          "relationId": "rel-14"
+        },
+        {
+          "relationId": "rel-15"
+        },
+        {
+          "relationId": "rel-16"
+        }
+      ]
+    },
+    {
+      "id": "solution",
+      "name": "Типовое решение",
+      "viewNodes": [
+        {
+          "elementId": "role-bcm",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "elementId": "role-ops",
+          "x": 280,
+          "y": 40
+        },
+        {
+          "elementId": "proc-bkp",
+          "x": 40,
+          "y": 170
+        },
+        {
+          "elementId": "proc-dr",
+          "x": 280,
+          "y": 170
+        },
+        {
+          "elementId": "svc-dr",
+          "x": 520,
+          "y": 170
+        },
+        {
+          "elementId": "app-bkp",
+          "x": 40,
+          "y": 300
+        },
+        {
+          "elementId": "node-dr",
+          "x": 280,
+          "y": 300
+        },
+        {
+          "elementId": "do-drp",
+          "x": 40,
+          "y": 430
+        },
+        {
+          "elementId": "req-rto",
+          "x": 40,
+          "y": 560
+        },
+        {
+          "elementId": "req-bkp",
+          "x": 280,
+          "y": 560
+        },
+        {
+          "elementId": "req-drill",
+          "x": 520,
+          "y": 560
+        },
+        {
+          "elementId": "req-drp",
+          "x": 760,
+          "y": 560
+        },
+        {
+          "elementId": "req-ha",
+          "x": 1000,
+          "y": 560
+        }
+      ],
+      "viewEdges": [
+        {
+          "relationId": "rel-17"
+        },
+        {
+          "relationId": "rel-18"
+        },
+        {
+          "relationId": "rel-19"
+        },
+        {
+          "relationId": "rel-20"
+        },
+        {
+          "relationId": "rel-21"
+        },
+        {
+          "relationId": "rel-22"
+        },
+        {
+          "relationId": "rel-23"
+        },
+        {
+          "relationId": "rel-24"
+        },
+        {
+          "relationId": "rel-25"
+        },
+        {
+          "relationId": "rel-26"
+        },
+        {
+          "relationId": "rel-27"
+        },
+        {
+          "relationId": "rel-28"
+        }
+      ]
+    },
+    {
+      "id": "groupings",
+      "name": "Группировки и требования",
+      "viewNodes": [
+        {
+          "elementId": "grp-mission-critical-systems",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "elementId": "sys-core-db",
+          "x": 40,
+          "y": 170
+        },
+        {
+          "elementId": "req-rto",
+          "x": 40,
+          "y": 300
+        },
+        {
+          "elementId": "req-bkp",
+          "x": 280,
+          "y": 300
+        },
+        {
+          "elementId": "req-drill",
+          "x": 520,
+          "y": 300
+        },
+        {
+          "elementId": "req-drp",
+          "x": 760,
+          "y": 300
+        }
+      ],
+      "viewEdges": [
+        {
+          "relationId": "rel-29"
+        },
+        {
+          "relationId": "rel-30"
+        },
+        {
+          "relationId": "rel-31"
+        },
+        {
+          "relationId": "rel-32"
+        }
+      ]
+    },
+    {
+      "id": "roadmap",
+      "name": "Дорожная карта",
+      "viewNodes": [
+        {
+          "elementId": "pl-0",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "elementId": "pl-1",
+          "x": 280,
+          "y": 40
+        },
+        {
+          "elementId": "pl-2",
+          "x": 520,
+          "y": 40
+        },
+        {
+          "elementId": "pl-3",
+          "x": 760,
+          "y": 40
+        },
+        {
+          "elementId": "asm-gap-1",
+          "x": 40,
+          "y": 170
+        },
+        {
+          "elementId": "asm-gap-2",
+          "x": 280,
+          "y": 170
+        },
+        {
+          "elementId": "asm-gap-3",
+          "x": 520,
+          "y": 170
+        },
+        {
+          "elementId": "wp-1",
+          "x": 40,
+          "y": 300
+        },
+        {
+          "elementId": "wp-2",
+          "x": 280,
+          "y": 300
+        },
+        {
+          "elementId": "wp-3",
+          "x": 520,
+          "y": 300
+        },
+        {
+          "elementId": "dl-1",
+          "x": 40,
+          "y": 430
+        },
+        {
+          "elementId": "dl-2",
+          "x": 280,
+          "y": 430
+        },
+        {
+          "elementId": "dl-3",
+          "x": 520,
+          "y": 430
+        }
+      ],
+      "viewEdges": [
+        {
+          "relationId": "rel-33"
+        },
+        {
+          "relationId": "rel-34"
+        },
+        {
+          "relationId": "rel-35"
+        },
+        {
+          "relationId": "rel-36"
+        },
+        {
+          "relationId": "rel-37"
+        },
+        {
+          "relationId": "rel-38"
+        },
+        {
+          "relationId": "rel-39"
+        },
+        {
+          "relationId": "rel-40"
+        },
+        {
+          "relationId": "rel-41"
+        },
+        {
+          "relationId": "rel-42"
+        },
+        {
+          "relationId": "rel-43"
+        },
+        {
+          "relationId": "rel-44"
+        }
+      ]
+    }
+  ]
+}

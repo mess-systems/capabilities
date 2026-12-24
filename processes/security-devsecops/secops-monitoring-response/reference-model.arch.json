@@ -1,0 +1,1071 @@
+{
+  "$schema": "https://mess.systems/schemas/linked-workspace/archjson/1.json",
+  "name": "M-SECOPS-IR Мониторинг ИБ, реагирование и восстановление: типовое решение",
+  "elements": [
+    {
+      "id": "stk-soc",
+      "type": "STAKEHOLDER",
+      "name": "Команда SecOps / SOC"
+    },
+    {
+      "id": "stk-exec",
+      "type": "STAKEHOLDER",
+      "name": "Руководство и юристы"
+    },
+    {
+      "id": "stk-ops",
+      "type": "STAKEHOLDER",
+      "name": "Эксплуатация"
+    },
+    {
+      "id": "drv-dwell",
+      "type": "DRIVER",
+      "name": "Долгое время обнаружения вторжения увеличивает ущерб"
+    },
+    {
+      "id": "drv-chaos",
+      "type": "DRIVER",
+      "name": "Неподготовленное реагирование приводит к утрате улик и сбою коммуникаций"
+    },
+    {
+      "id": "asm-soc",
+      "type": "ASSESSMENT",
+      "name": "Покрытие источников логами и готовность к реагированию"
+    },
+    {
+      "id": "goal-det",
+      "type": "GOAL",
+      "name": "События ИБ всех критичных систем собираются и коррелируются в SIEM"
+    },
+    {
+      "id": "goal-resp",
+      "type": "GOAL",
+      "name": "Инциденты ИБ сдерживаются и расследуются по отработанным сценариям"
+    },
+    {
+      "id": "goal-rec",
+      "type": "GOAL",
+      "name": "Восстановление и внешние уведомления выполняются координированно"
+    },
+    {
+      "id": "out-mttd",
+      "type": "OUTCOME",
+      "name": "Скорость обнаружения"
+    },
+    {
+      "id": "out-drill",
+      "type": "OUTCOME",
+      "name": "Готовность плейбуков"
+    },
+    {
+      "id": "prn-forensic",
+      "type": "PRINCIPLE",
+      "name": "При сдерживании сохраняются доказательства для расследования"
+    },
+    {
+      "id": "prn-notify",
+      "type": "PRINCIPLE",
+      "name": "Коммуникации идут по заранее согласованным каналам и шаблонам"
+    },
+    {
+      "id": "req-siem",
+      "type": "REQUIREMENT",
+      "name": "Сбор и корреляция событий в SIEM",
+      "properties": {
+        "requirementId": "T-SEC-020"
+      }
+    },
+    {
+      "id": "req-triage",
+      "type": "REQUIREMENT",
+      "name": "Классификация и расследование инцидентов",
+      "properties": {
+        "requirementId": "T-SEC-021"
+      }
+    },
+    {
+      "id": "req-play",
+      "type": "REQUIREMENT",
+      "name": "Плейбуки сдерживания и восстановления",
+      "properties": {
+        "requirementId": "T-SEC-022"
+      }
+    },
+    {
+      "id": "req-post",
+      "type": "REQUIREMENT",
+      "name": "Разбор уроков и обновление детектов",
+      "properties": {
+        "requirementId": "T-SEC-023"
+      }
+    },
+    {
+      "id": "req-export",
+      "type": "REQUIREMENT",
+      "name": "Выгрузка журнала аудита в SIEM",
+      "properties": {
+        "requirementId": "T-SEC-001"
+      }
+    },
+    {
+      "id": "req-anom",
+      "type": "REQUIREMENT",
+      "name": "Оповещения об аномалиях доступа",
+      "properties": {
+        "requirementId": "T-SEC-002"
+      }
+    },
+    {
+      "id": "req-notify",
+      "type": "REQUIREMENT",
+      "name": "Уведомление об инциденте с данными",
+      "properties": {
+        "requirementId": "T-SEC-003"
+      }
+    },
+    {
+      "id": "req-authlog",
+      "type": "REQUIREMENT",
+      "name": "Журнал событий аутентификации",
+      "properties": {
+        "requirementId": "T-IAM-032"
+      }
+    },
+    {
+      "id": "req-chglog",
+      "type": "REQUIREMENT",
+      "name": "Журнал изменений ролей и учётных записей",
+      "properties": {
+        "requirementId": "T-IAM-033"
+      }
+    },
+    {
+      "id": "role-soc",
+      "type": "ROLE",
+      "name": "Аналитик SecOps / SOC"
+    },
+    {
+      "id": "role-irlead",
+      "type": "ROLE",
+      "name": "Руководитель реагирования на инциденты ИБ"
+    },
+    {
+      "id": "proc-det",
+      "type": "PROCESS",
+      "name": "Непрерывный мониторинг и анализ событий"
+    },
+    {
+      "id": "proc-ir",
+      "type": "PROCESS",
+      "name": "Реагирование, сдерживание и восстановление"
+    },
+    {
+      "id": "app-siem",
+      "type": "APPLICATION_COMPONENT",
+      "name": "Платформа SIEM"
+    },
+    {
+      "id": "app-case",
+      "type": "APPLICATION_COMPONENT",
+      "name": "Система кейсов и SOAR"
+    },
+    {
+      "id": "do-play",
+      "type": "DATA_OBJECT",
+      "name": "Плейбуки и правила детекта"
+    },
+    {
+      "id": "svc-soc",
+      "type": "SERVICE",
+      "name": "Сервис мониторинга и реагирования ИБ"
+    },
+    {
+      "id": "sys-idp-prod",
+      "type": "APPLICATION_COMPONENT",
+      "name": "Корпоративный IdP"
+    },
+    {
+      "id": "grp-monitored-critical-systems",
+      "type": "GROUPING",
+      "name": "Критичные системы под мониторингом ИБ",
+      "properties": {
+        "groupingId": "monitored-critical-systems"
+      },
+      "memberIds": [
+        "sys-idp-prod"
+      ]
+    },
+    {
+      "id": "pl-0",
+      "type": "PLATEAU",
+      "name": "PL-0 «Слепая зона»"
+    },
+    {
+      "id": "asm-gap-1",
+      "type": "ASSESSMENT",
+      "name": "ASM-1: нет SIEM и базовых правил"
+    },
+    {
+      "id": "wp-1",
+      "type": "WORK_PACKAGE",
+      "name": "WP-1 Внедрение SIEM и сбор критичных логов"
+    },
+    {
+      "id": "dl-1",
+      "type": "DELIVERABLE",
+      "name": "DL-1 Подключение IdP, секретов и критичных систем"
+    },
+    {
+      "id": "pl-1",
+      "type": "PLATEAU",
+      "name": "PL-1 «Централизованный мониторинг»"
+    },
+    {
+      "id": "asm-gap-2",
+      "type": "ASSESSMENT",
+      "name": "ASM-2: нет сценариев сдерживания и кейс-трекера"
+    },
+    {
+      "id": "wp-2",
+      "type": "WORK_PACKAGE",
+      "name": "WP-2 Кейс-менеджмент и плейбуки IR"
+    },
+    {
+      "id": "dl-2",
+      "type": "DELIVERABLE",
+      "name": "DL-2 Плейбуки ключевых сценариев и регламент уведомлений"
+    },
+    {
+      "id": "pl-2",
+      "type": "PLATEAU",
+      "name": "PL-2 «Управляемое реагирование»"
+    },
+    {
+      "id": "asm-gap-3",
+      "type": "ASSESSMENT",
+      "name": "ASM-3: медленный ручной сбор контекста"
+    },
+    {
+      "id": "wp-3",
+      "type": "WORK_PACKAGE",
+      "name": "WP-3 Автоматизация обогащения и учения"
+    },
+    {
+      "id": "dl-3",
+      "type": "DELIVERABLE",
+      "name": "DL-3 Регулярные tabletop-учения и тесты правил корреляции"
+    },
+    {
+      "id": "pl-3",
+      "type": "PLATEAU",
+      "name": "PL-3 «Зрелый SecOps»"
+    }
+  ],
+  "relations": [
+    {
+      "id": "rel-1",
+      "type": "ASSOCIATION",
+      "source": "stk-soc",
+      "target": "drv-dwell"
+    },
+    {
+      "id": "rel-2",
+      "type": "ASSOCIATION",
+      "source": "stk-exec",
+      "target": "drv-chaos"
+    },
+    {
+      "id": "rel-3",
+      "type": "ASSOCIATION",
+      "source": "stk-ops",
+      "target": "drv-dwell"
+    },
+    {
+      "id": "rel-4",
+      "type": "ASSOCIATION",
+      "source": "drv-dwell",
+      "target": "asm-soc"
+    },
+    {
+      "id": "rel-5",
+      "type": "ASSOCIATION",
+      "source": "drv-chaos",
+      "target": "asm-soc"
+    },
+    {
+      "id": "rel-6",
+      "type": "INFLUENCE",
+      "source": "asm-soc",
+      "target": "goal-det"
+    },
+    {
+      "id": "rel-7",
+      "type": "INFLUENCE",
+      "source": "asm-soc",
+      "target": "goal-resp"
+    },
+    {
+      "id": "rel-8",
+      "type": "INFLUENCE",
+      "source": "asm-soc",
+      "target": "goal-rec"
+    },
+    {
+      "id": "rel-9",
+      "type": "REALIZATION",
+      "source": "out-mttd",
+      "target": "goal-det"
+    },
+    {
+      "id": "rel-10",
+      "type": "REALIZATION",
+      "source": "out-drill",
+      "target": "goal-resp"
+    },
+    {
+      "id": "rel-11",
+      "type": "INFLUENCE",
+      "source": "prn-forensic",
+      "target": "goal-det"
+    },
+    {
+      "id": "rel-12",
+      "type": "INFLUENCE",
+      "source": "prn-notify",
+      "target": "goal-resp"
+    },
+    {
+      "id": "rel-13",
+      "type": "REALIZATION",
+      "source": "req-siem",
+      "target": "goal-det"
+    },
+    {
+      "id": "rel-14",
+      "type": "REALIZATION",
+      "source": "req-triage",
+      "target": "goal-resp"
+    },
+    {
+      "id": "rel-15",
+      "type": "REALIZATION",
+      "source": "req-play",
+      "target": "goal-rec"
+    },
+    {
+      "id": "rel-16",
+      "type": "REALIZATION",
+      "source": "req-post",
+      "target": "goal-det"
+    },
+    {
+      "id": "rel-17",
+      "type": "REALIZATION",
+      "source": "req-export",
+      "target": "goal-resp"
+    },
+    {
+      "id": "rel-18",
+      "type": "REALIZATION",
+      "source": "req-anom",
+      "target": "goal-rec"
+    },
+    {
+      "id": "rel-19",
+      "type": "REALIZATION",
+      "source": "req-notify",
+      "target": "goal-det"
+    },
+    {
+      "id": "rel-20",
+      "type": "REALIZATION",
+      "source": "req-authlog",
+      "target": "goal-resp"
+    },
+    {
+      "id": "rel-21",
+      "type": "REALIZATION",
+      "source": "req-chglog",
+      "target": "goal-rec"
+    },
+    {
+      "id": "rel-22",
+      "type": "ASSIGNMENT",
+      "source": "role-soc",
+      "target": "proc-det"
+    },
+    {
+      "id": "rel-23",
+      "type": "ASSIGNMENT",
+      "source": "role-irlead",
+      "target": "proc-ir"
+    },
+    {
+      "id": "rel-24",
+      "type": "REALIZATION",
+      "source": "proc-ir",
+      "target": "svc-soc"
+    },
+    {
+      "id": "rel-25",
+      "type": "SERVING",
+      "source": "app-siem",
+      "target": "proc-det"
+    },
+    {
+      "id": "rel-26",
+      "type": "SERVING",
+      "source": "app-case",
+      "target": "proc-ir"
+    },
+    {
+      "id": "rel-27",
+      "type": "FLOW",
+      "source": "app-siem",
+      "target": "app-case"
+    },
+    {
+      "id": "rel-28",
+      "type": "ACCESS",
+      "source": "proc-ir",
+      "target": "do-play"
+    },
+    {
+      "id": "rel-29",
+      "type": "TRIGGERING",
+      "source": "proc-det",
+      "target": "proc-ir"
+    },
+    {
+      "id": "rel-30",
+      "type": "REALIZATION",
+      "source": "app-siem",
+      "target": "req-siem"
+    },
+    {
+      "id": "rel-31",
+      "type": "REALIZATION",
+      "source": "app-case",
+      "target": "req-triage"
+    },
+    {
+      "id": "rel-32",
+      "type": "REALIZATION",
+      "source": "do-play",
+      "target": "req-play"
+    },
+    {
+      "id": "rel-33",
+      "type": "REALIZATION",
+      "source": "proc-ir",
+      "target": "req-post"
+    },
+    {
+      "id": "rel-34",
+      "type": "REALIZATION",
+      "source": "app-siem",
+      "target": "req-export"
+    },
+    {
+      "id": "rel-35",
+      "type": "REALIZATION",
+      "source": "app-siem",
+      "target": "req-anom"
+    },
+    {
+      "id": "rel-36",
+      "type": "REALIZATION",
+      "source": "proc-ir",
+      "target": "req-notify"
+    },
+    {
+      "id": "rel-37",
+      "type": "REALIZATION",
+      "source": "app-siem",
+      "target": "req-authlog"
+    },
+    {
+      "id": "rel-38",
+      "type": "REALIZATION",
+      "source": "app-siem",
+      "target": "req-chglog"
+    },
+    {
+      "id": "rel-39",
+      "type": "AGGREGATION",
+      "source": "grp-monitored-critical-systems",
+      "target": "req-export",
+      "properties": {
+        "module": "M-SECOPS-IR"
+      }
+    },
+    {
+      "id": "rel-40",
+      "type": "AGGREGATION",
+      "source": "grp-monitored-critical-systems",
+      "target": "req-siem",
+      "properties": {
+        "module": "M-SECOPS-IR"
+      }
+    },
+    {
+      "id": "rel-41",
+      "type": "AGGREGATION",
+      "source": "grp-monitored-critical-systems",
+      "target": "req-authlog",
+      "properties": {
+        "module": "M-SECOPS-IR"
+      }
+    },
+    {
+      "id": "rel-42",
+      "type": "ASSOCIATION",
+      "source": "asm-gap-1",
+      "target": "pl-0"
+    },
+    {
+      "id": "rel-43",
+      "type": "ASSOCIATION",
+      "source": "asm-gap-1",
+      "target": "pl-1"
+    },
+    {
+      "id": "rel-44",
+      "type": "REALIZATION",
+      "source": "wp-1",
+      "target": "dl-1"
+    },
+    {
+      "id": "rel-45",
+      "type": "REALIZATION",
+      "source": "wp-1",
+      "target": "pl-1"
+    },
+    {
+      "id": "rel-46",
+      "type": "ASSOCIATION",
+      "source": "asm-gap-2",
+      "target": "pl-1"
+    },
+    {
+      "id": "rel-47",
+      "type": "ASSOCIATION",
+      "source": "asm-gap-2",
+      "target": "pl-2"
+    },
+    {
+      "id": "rel-48",
+      "type": "REALIZATION",
+      "source": "wp-2",
+      "target": "dl-2"
+    },
+    {
+      "id": "rel-49",
+      "type": "REALIZATION",
+      "source": "wp-2",
+      "target": "pl-2"
+    },
+    {
+      "id": "rel-50",
+      "type": "ASSOCIATION",
+      "source": "asm-gap-3",
+      "target": "pl-2"
+    },
+    {
+      "id": "rel-51",
+      "type": "ASSOCIATION",
+      "source": "asm-gap-3",
+      "target": "pl-3"
+    },
+    {
+      "id": "rel-52",
+      "type": "REALIZATION",
+      "source": "wp-3",
+      "target": "dl-3"
+    },
+    {
+      "id": "rel-53",
+      "type": "REALIZATION",
+      "source": "wp-3",
+      "target": "pl-3"
+    }
+  ],
+  "views": [
+    {
+      "id": "motivation",
+      "name": "Мотивация",
+      "viewNodes": [
+        {
+          "elementId": "stk-soc",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "elementId": "stk-exec",
+          "x": 280,
+          "y": 40
+        },
+        {
+          "elementId": "stk-ops",
+          "x": 520,
+          "y": 40
+        },
+        {
+          "elementId": "drv-dwell",
+          "x": 40,
+          "y": 170
+        },
+        {
+          "elementId": "drv-chaos",
+          "x": 280,
+          "y": 170
+        },
+        {
+          "elementId": "asm-soc",
+          "x": 40,
+          "y": 300
+        },
+        {
+          "elementId": "goal-det",
+          "x": 40,
+          "y": 430
+        },
+        {
+          "elementId": "goal-resp",
+          "x": 280,
+          "y": 430
+        },
+        {
+          "elementId": "goal-rec",
+          "x": 520,
+          "y": 430
+        },
+        {
+          "elementId": "out-mttd",
+          "x": 40,
+          "y": 560
+        },
+        {
+          "elementId": "out-drill",
+          "x": 280,
+          "y": 560
+        },
+        {
+          "elementId": "prn-forensic",
+          "x": 520,
+          "y": 560
+        },
+        {
+          "elementId": "prn-notify",
+          "x": 760,
+          "y": 560
+        },
+        {
+          "elementId": "req-siem",
+          "x": 40,
+          "y": 690
+        },
+        {
+          "elementId": "req-triage",
+          "x": 280,
+          "y": 690
+        },
+        {
+          "elementId": "req-play",
+          "x": 520,
+          "y": 690
+        },
+        {
+          "elementId": "req-post",
+          "x": 760,
+          "y": 690
+        },
+        {
+          "elementId": "req-export",
+          "x": 1000,
+          "y": 690
+        },
+        {
+          "elementId": "req-anom",
+          "x": 1240,
+          "y": 690
+        },
+        {
+          "elementId": "req-notify",
+          "x": 40,
+          "y": 820
+        },
+        {
+          "elementId": "req-authlog",
+          "x": 280,
+          "y": 820
+        },
+        {
+          "elementId": "req-chglog",
+          "x": 520,
+          "y": 820
+        }
+      ],
+      "viewEdges": [
+        {
+          "relationId": "rel-1"
+        },
+        {
+          "relationId": "rel-2"
+        },
+        {
+          "relationId": "rel-3"
+        },
+        {
+          "relationId": "rel-4"
+        },
+        {
+          "relationId": "rel-5"
+        },
+        {
+          "relationId": "rel-6"
+        },
+        {
+          "relationId": "rel-7"
+        },
+        {
+          "relationId": "rel-8"
+        },
+        {
+          "relationId": "rel-9"
+        },
+        {
+          "relationId": "rel-10"
+        },
+        {
+          "relationId": "rel-11"
+        },
+        {
+          "relationId": "rel-12"
+        },
+        {
+          "relationId": "rel-13"
+        },
+        {
+          "relationId": "rel-14"
+        },
+        {
+          "relationId": "rel-15"
+        },
+        {
+          "relationId": "rel-16"
+        },
+        {
+          "relationId": "rel-17"
+        },
+        {
+          "relationId": "rel-18"
+        },
+        {
+          "relationId": "rel-19"
+        },
+        {
+          "relationId": "rel-20"
+        },
+        {
+          "relationId": "rel-21"
+        }
+      ]
+    },
+    {
+      "id": "solution",
+      "name": "Типовое решение",
+      "viewNodes": [
+        {
+          "elementId": "role-soc",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "elementId": "role-irlead",
+          "x": 280,
+          "y": 40
+        },
+        {
+          "elementId": "proc-det",
+          "x": 40,
+          "y": 170
+        },
+        {
+          "elementId": "proc-ir",
+          "x": 280,
+          "y": 170
+        },
+        {
+          "elementId": "svc-soc",
+          "x": 520,
+          "y": 170
+        },
+        {
+          "elementId": "app-siem",
+          "x": 40,
+          "y": 300
+        },
+        {
+          "elementId": "app-case",
+          "x": 280,
+          "y": 300
+        },
+        {
+          "elementId": "do-play",
+          "x": 40,
+          "y": 430
+        },
+        {
+          "elementId": "req-siem",
+          "x": 40,
+          "y": 560
+        },
+        {
+          "elementId": "req-triage",
+          "x": 280,
+          "y": 560
+        },
+        {
+          "elementId": "req-play",
+          "x": 520,
+          "y": 560
+        },
+        {
+          "elementId": "req-post",
+          "x": 760,
+          "y": 560
+        },
+        {
+          "elementId": "req-export",
+          "x": 1000,
+          "y": 560
+        },
+        {
+          "elementId": "req-anom",
+          "x": 1240,
+          "y": 560
+        },
+        {
+          "elementId": "req-notify",
+          "x": 40,
+          "y": 690
+        },
+        {
+          "elementId": "req-authlog",
+          "x": 280,
+          "y": 690
+        },
+        {
+          "elementId": "req-chglog",
+          "x": 520,
+          "y": 690
+        }
+      ],
+      "viewEdges": [
+        {
+          "relationId": "rel-22"
+        },
+        {
+          "relationId": "rel-23"
+        },
+        {
+          "relationId": "rel-24"
+        },
+        {
+          "relationId": "rel-25"
+        },
+        {
+          "relationId": "rel-26"
+        },
+        {
+          "relationId": "rel-27"
+        },
+        {
+          "relationId": "rel-28"
+        },
+        {
+          "relationId": "rel-29"
+        },
+        {
+          "relationId": "rel-30"
+        },
+        {
+          "relationId": "rel-31"
+        },
+        {
+          "relationId": "rel-32"
+        },
+        {
+          "relationId": "rel-33"
+        },
+        {
+          "relationId": "rel-34"
+        },
+        {
+          "relationId": "rel-35"
+        },
+        {
+          "relationId": "rel-36"
+        },
+        {
+          "relationId": "rel-37"
+        },
+        {
+          "relationId": "rel-38"
+        }
+      ]
+    },
+    {
+      "id": "groupings",
+      "name": "Группировки и требования",
+      "viewNodes": [
+        {
+          "elementId": "grp-monitored-critical-systems",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "elementId": "sys-idp-prod",
+          "x": 40,
+          "y": 170
+        },
+        {
+          "elementId": "req-export",
+          "x": 40,
+          "y": 300
+        },
+        {
+          "elementId": "req-siem",
+          "x": 280,
+          "y": 300
+        },
+        {
+          "elementId": "req-authlog",
+          "x": 520,
+          "y": 300
+        }
+      ],
+      "viewEdges": [
+        {
+          "relationId": "rel-39"
+        },
+        {
+          "relationId": "rel-40"
+        },
+        {
+          "relationId": "rel-41"
+        }
+      ]
+    },
+    {
+      "id": "roadmap",
+      "name": "Дорожная карта",
+      "viewNodes": [
+        {
+          "elementId": "pl-0",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "elementId": "pl-1",
+          "x": 280,
+          "y": 40
+        },
+        {
+          "elementId": "pl-2",
+          "x": 520,
+          "y": 40
+        },
+        {
+          "elementId": "pl-3",
+          "x": 760,
+          "y": 40
+        },
+        {
+          "elementId": "asm-gap-1",
+          "x": 40,
+          "y": 170
+        },
+        {
+          "elementId": "asm-gap-2",
+          "x": 280,
+          "y": 170
+        },
+        {
+          "elementId": "asm-gap-3",
+          "x": 520,
+          "y": 170
+        },
+        {
+          "elementId": "wp-1",
+          "x": 40,
+          "y": 300
+        },
+        {
+          "elementId": "wp-2",
+          "x": 280,
+          "y": 300
+        },
+        {
+          "elementId": "wp-3",
+          "x": 520,
+          "y": 300
+        },
+        {
+          "elementId": "dl-1",
+          "x": 40,
+          "y": 430
+        },
+        {
+          "elementId": "dl-2",
+          "x": 280,
+          "y": 430
+        },
+        {
+          "elementId": "dl-3",
+          "x": 520,
+          "y": 430
+        }
+      ],
+      "viewEdges": [
+        {
+          "relationId": "rel-42"
+        },
+        {
+          "relationId": "rel-43"
+        },
+        {
+          "relationId": "rel-44"
+        },
+        {
+          "relationId": "rel-45"
+        },
+        {
+          "relationId": "rel-46"
+        },
+        {
+          "relationId": "rel-47"
+        },
+        {
+          "relationId": "rel-48"
+        },
+        {
+          "relationId": "rel-49"
+        },
+        {
+          "relationId": "rel-50"
+        },
+        {
+          "relationId": "rel-51"
+        },
+        {
+          "relationId": "rel-52"
+        },
+        {
+          "relationId": "rel-53"
+        }
+      ]
+    }
+  ]
+}

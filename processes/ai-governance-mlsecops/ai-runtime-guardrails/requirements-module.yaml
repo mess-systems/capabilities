@@ -1,0 +1,83 @@
+# Манифест модуля M-AI-GUARD «Защита ИИ в эксплуатации, guardrails и мониторинг».
+# Требования описаны в requirements/T-<DOM>-NNN.md в формате каталога mess-systems/requirements.
+# Режимы принятия те же, что в adoption.yaml репозитория requirements: inherit, refine, waive.
+
+id: M-AI-GUARD
+title: 'Защита ИИ в эксплуатации, guardrails и мониторинг'
+domain: ai-governance-mlsecops
+metamodel: archimate-4
+status: draft
+owner: role-ai-engineering
+
+requirements:
+  catalog: https://github.com/mess-systems/requirements
+  release: 0.1.0
+  reused:
+    - {id: T-AI-001, title: Вызовы моделей только через корпоративный AI-шлюз, stage: 1}
+    - {id: T-AI-004, title: Бюджеты расходов на модели с блокировкой, stage: 1}
+    - {id: T-AI-006, title: Фильтры защиты данных для запросов и ответов моделей, stage: 1}
+    - {id: T-ADLC-001, title: Ограничение сетевого выхода сред исполнения агентов, stage: 1}
+    - {id: T-ADLC-002, title: Исполнение агентов без доступа к управлению контейнерами хоста, stage: 1}
+  new:
+    - {id: T-AI-017, file: requirements/T-AI-017.md, stage: 1}
+    - {id: T-AI-018, file: requirements/T-AI-018.md, stage: 3}
+    - {id: T-AI-019, file: requirements/T-AI-019.md, stage: 2}
+    - {id: T-ADLC-006, file: requirements/T-ADLC-006.md, stage: 1}
+
+proposed_set:
+  id: ai-runtime-guardrails-baseline
+  kind: set
+  title: Защита ИИ в эксплуатации и guardrails
+  items: [T-AI-001, T-AI-004, T-AI-006, T-ADLC-001, T-ADLC-002, T-AI-017, T-AI-018, T-AI-019, T-ADLC-006]
+
+motivation:
+  stakeholders: [stk-ops, stk-sec]
+  drivers: [drv-inj, drv-drift]
+  goals: [goal-def, goal-ctrl, goal-kill]
+  requirement_links:
+    req-guard: T-AI-017
+    req-rt: T-AI-018
+    req-kill: T-AI-019
+    req-auto: T-ADLC-006
+    req-gw: T-AI-001
+    req-bgt: T-AI-004
+    req-dlp: T-AI-006
+    req-egr: T-ADLC-001
+    req-ndck: {requirement: T-ADLC-002, requirementKind: constraint}
+
+groupings:
+  - id: production-ai-agents
+    title: Продуктивные ИИ-сервисы и агенты
+    membership: 'агенты и LLM-приложения, работающие с пользователями или реальными системами'
+    attach:
+      - {id: T-AI-006, mode: inherit}
+      - {id: T-AI-017, mode: inherit}
+      - {id: T-AI-019, mode: inherit}
+      - {id: T-ADLC-006, mode: inherit}
+
+inheritance_rules:
+  - Требование привязывается к группировке связью Aggregation от группировки к Requirement.
+  - Вложенная группировка наследует требования родительской; циклы запрещены.
+  - Элемент в нескольких группировках получает объединение требований без дублей.
+  - Действующие требования вычисляются, в элемент не копируются; для каждого видно источник (группировка и модуль).
+  - Исключение или уточнение задаётся только через adoption.yaml проекта (waive с причиной, владельцем и сроком пересмотра; refine со ссылкой by).
+  - Изменение членства или привязки, предложенное агентом, применяется только после принятия proposal человеком.
+
+standards:
+  - {standard: NIST AI RMF 1.0, ids: [MANAGE]}
+  - {standard: 'ISO/IEC 42001:2023', ids: [A.9]}
+  - {standard: DevSecOps Assessment Framework, ids: [T-MLGUARD-VLN, T-MLGUARD-DEF]}
+
+mappings:
+  - framework: NIST AI RMF 1.0
+    url: https://www.nist.gov/itl/ai-risk-management-framework
+    ids: [MANAGE]
+  - framework: 'ISO/IEC 42001:2023'
+    url: https://www.iso.org/standard/81230.html
+    ids: [A.9]
+  - framework: DevSecOps Assessment Framework
+    url: https://github.com/Jet-Security-Team/DevSecOps-Assessment-Framework
+    license: Beer-Ware Revision 42
+    ids: [T-MLGUARD-VLN, T-MLGUARD-DEF]
+
+reference_model: reference-model.arch.json

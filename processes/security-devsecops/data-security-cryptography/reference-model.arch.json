@@ -1,0 +1,895 @@
+{
+  "$schema": "https://mess.systems/schemas/linked-workspace/archjson/1.json",
+  "name": "M-DATA-SEC Безопасность данных и криптография: типовое решение",
+  "elements": [
+    {
+      "id": "stk-sec",
+      "type": "STAKEHOLDER",
+      "name": "Инженеры безопасности"
+    },
+    {
+      "id": "stk-dpo",
+      "type": "STAKEHOLDER",
+      "name": "Ответственный за ПДн / комплаенс"
+    },
+    {
+      "id": "drv-breach",
+      "type": "DRIVER",
+      "name": "Утечка нешифрованных хранилищ или бэкапов ведёт к крупному ущербу"
+    },
+    {
+      "id": "drv-exp",
+      "type": "DRIVER",
+      "name": "Истёкший сертификат или потерянный ключ вызывают простой сервисов"
+    },
+    {
+      "id": "asm-ds",
+      "type": "ASSESSMENT",
+      "name": "Охват классификации и шифрования данных"
+    },
+    {
+      "id": "goal-class",
+      "type": "GOAL",
+      "name": "Чувствительные данные классифицированы и промаркированы"
+    },
+    {
+      "id": "goal-crypto",
+      "type": "GOAL",
+      "name": "Данные шифруются при передаче и хранении с управляемыми ключами"
+    },
+    {
+      "id": "out-enc",
+      "type": "OUTCOME",
+      "name": "Охват шифрованием"
+    },
+    {
+      "id": "out-cert",
+      "type": "OUTCOME",
+      "name": "Отсутствие просроченных сертификатов"
+    },
+    {
+      "id": "prn-enc",
+      "type": "PRINCIPLE",
+      "name": "Шифрование включено по умолчанию для всех сред с реальными данными"
+    },
+    {
+      "id": "prn-noprod",
+      "type": "PRINCIPLE",
+      "name": "Необезличенные продуктивные данные не копируются в тестовые среды"
+    },
+    {
+      "id": "req-class",
+      "type": "REQUIREMENT",
+      "name": "Классификация данных",
+      "properties": {
+        "requirementId": "T-SEC-005"
+      }
+    },
+    {
+      "id": "req-enc",
+      "type": "REQUIREMENT",
+      "name": "Шифрование in-transit и at-rest",
+      "properties": {
+        "requirementId": "T-SEC-006"
+      }
+    },
+    {
+      "id": "req-kms",
+      "type": "REQUIREMENT",
+      "name": "Управление ключами и сертификатами",
+      "properties": {
+        "requirementId": "T-SEC-007"
+      }
+    },
+    {
+      "id": "req-mask",
+      "type": "REQUIREMENT",
+      "name": "Обезличивание и удаление по сроку",
+      "properties": {
+        "requirementId": "T-SEC-008"
+      }
+    },
+    {
+      "id": "req-ret",
+      "type": "REQUIREMENT",
+      "name": "Сроки хранения данных",
+      "properties": {
+        "requirementId": "T-GOV-002"
+      }
+    },
+    {
+      "id": "req-sec",
+      "type": "REQUIREMENT",
+      "name": "Секреты из внешнего хранилища",
+      "properties": {
+        "requirementId": "T-IAM-008"
+      }
+    },
+    {
+      "id": "role-crypto",
+      "type": "ROLE",
+      "name": "Инженер безопасности данных / PKI"
+    },
+    {
+      "id": "proc-ds",
+      "type": "PROCESS",
+      "name": "Классификация и защита данных"
+    },
+    {
+      "id": "app-kms",
+      "type": "APPLICATION_COMPONENT",
+      "name": "KMS и центр сертификации (PKI)"
+    },
+    {
+      "id": "app-dlp",
+      "type": "APPLICATION_COMPONENT",
+      "name": "Сканер чувствительных данных / DLP"
+    },
+    {
+      "id": "do-keys",
+      "type": "DATA_OBJECT",
+      "name": "Реестр ключей и сертификатов"
+    },
+    {
+      "id": "svc-crypto",
+      "type": "SERVICE",
+      "name": "Сервис криптографической защиты"
+    },
+    {
+      "id": "sys-pdn-store",
+      "type": "APPLICATION_COMPONENT",
+      "name": "Хранилище персональных данных"
+    },
+    {
+      "id": "grp-sensitive-data-stores",
+      "type": "GROUPING",
+      "name": "Хранилища чувствительных данных",
+      "properties": {
+        "groupingId": "sensitive-data-stores"
+      },
+      "memberIds": [
+        "sys-pdn-store"
+      ]
+    },
+    {
+      "id": "pl-0",
+      "type": "PLATEAU",
+      "name": "PL-0 «Частичное шифрование»"
+    },
+    {
+      "id": "asm-gap-1",
+      "type": "ASSESSMENT",
+      "name": "ASM-1: нет классификации и шифрования at-rest"
+    },
+    {
+      "id": "wp-1",
+      "type": "WORK_PACKAGE",
+      "name": "WP-1 Классификация и шифрование"
+    },
+    {
+      "id": "dl-1",
+      "type": "DELIVERABLE",
+      "name": "DL-1 Шкала данных и шифрование всех хранилищ"
+    },
+    {
+      "id": "pl-1",
+      "type": "PLATEAU",
+      "name": "PL-1 «Базовое шифрование»"
+    },
+    {
+      "id": "asm-gap-2",
+      "type": "ASSESSMENT",
+      "name": "ASM-2: ключи и сертификаты управляются вручную"
+    },
+    {
+      "id": "wp-2",
+      "type": "WORK_PACKAGE",
+      "name": "WP-2 KMS и авто-PKI"
+    },
+    {
+      "id": "dl-2",
+      "type": "DELIVERABLE",
+      "name": "DL-2 Централизованный KMS и автопродление сертификатов"
+    },
+    {
+      "id": "pl-2",
+      "type": "PLATEAU",
+      "name": "PL-2 «Управляемая криптография»"
+    },
+    {
+      "id": "asm-gap-3",
+      "type": "ASSESSMENT",
+      "name": "ASM-3: тестовые среды получают копии без маскирования"
+    },
+    {
+      "id": "wp-3",
+      "type": "WORK_PACKAGE",
+      "name": "WP-3 Обезличивание и автоудаление"
+    },
+    {
+      "id": "dl-3",
+      "type": "DELIVERABLE",
+      "name": "DL-3 Пайплайн маскирования и контроль сроков хранения"
+    },
+    {
+      "id": "pl-3",
+      "type": "PLATEAU",
+      "name": "PL-3 «Защищённый жизненный цикл данных»"
+    }
+  ],
+  "relations": [
+    {
+      "id": "rel-1",
+      "type": "ASSOCIATION",
+      "source": "stk-sec",
+      "target": "drv-breach"
+    },
+    {
+      "id": "rel-2",
+      "type": "ASSOCIATION",
+      "source": "stk-dpo",
+      "target": "drv-exp"
+    },
+    {
+      "id": "rel-3",
+      "type": "ASSOCIATION",
+      "source": "drv-breach",
+      "target": "asm-ds"
+    },
+    {
+      "id": "rel-4",
+      "type": "ASSOCIATION",
+      "source": "drv-exp",
+      "target": "asm-ds"
+    },
+    {
+      "id": "rel-5",
+      "type": "INFLUENCE",
+      "source": "asm-ds",
+      "target": "goal-class"
+    },
+    {
+      "id": "rel-6",
+      "type": "INFLUENCE",
+      "source": "asm-ds",
+      "target": "goal-crypto"
+    },
+    {
+      "id": "rel-7",
+      "type": "REALIZATION",
+      "source": "out-enc",
+      "target": "goal-class"
+    },
+    {
+      "id": "rel-8",
+      "type": "REALIZATION",
+      "source": "out-cert",
+      "target": "goal-crypto"
+    },
+    {
+      "id": "rel-9",
+      "type": "INFLUENCE",
+      "source": "prn-enc",
+      "target": "goal-class"
+    },
+    {
+      "id": "rel-10",
+      "type": "INFLUENCE",
+      "source": "prn-noprod",
+      "target": "goal-crypto"
+    },
+    {
+      "id": "rel-11",
+      "type": "REALIZATION",
+      "source": "req-class",
+      "target": "goal-class"
+    },
+    {
+      "id": "rel-12",
+      "type": "REALIZATION",
+      "source": "req-enc",
+      "target": "goal-crypto"
+    },
+    {
+      "id": "rel-13",
+      "type": "REALIZATION",
+      "source": "req-kms",
+      "target": "goal-class"
+    },
+    {
+      "id": "rel-14",
+      "type": "REALIZATION",
+      "source": "req-mask",
+      "target": "goal-crypto"
+    },
+    {
+      "id": "rel-15",
+      "type": "REALIZATION",
+      "source": "req-ret",
+      "target": "goal-class"
+    },
+    {
+      "id": "rel-16",
+      "type": "REALIZATION",
+      "source": "req-sec",
+      "target": "goal-crypto"
+    },
+    {
+      "id": "rel-17",
+      "type": "ASSIGNMENT",
+      "source": "role-crypto",
+      "target": "proc-ds"
+    },
+    {
+      "id": "rel-18",
+      "type": "REALIZATION",
+      "source": "proc-ds",
+      "target": "svc-crypto"
+    },
+    {
+      "id": "rel-19",
+      "type": "REALIZATION",
+      "source": "app-kms",
+      "target": "svc-crypto"
+    },
+    {
+      "id": "rel-20",
+      "type": "SERVING",
+      "source": "app-dlp",
+      "target": "proc-ds"
+    },
+    {
+      "id": "rel-21",
+      "type": "ACCESS",
+      "source": "app-kms",
+      "target": "do-keys"
+    },
+    {
+      "id": "rel-22",
+      "type": "REALIZATION",
+      "source": "app-dlp",
+      "target": "req-class"
+    },
+    {
+      "id": "rel-23",
+      "type": "REALIZATION",
+      "source": "app-kms",
+      "target": "req-enc"
+    },
+    {
+      "id": "rel-24",
+      "type": "REALIZATION",
+      "source": "app-kms",
+      "target": "req-kms"
+    },
+    {
+      "id": "rel-25",
+      "type": "REALIZATION",
+      "source": "proc-ds",
+      "target": "req-mask"
+    },
+    {
+      "id": "rel-26",
+      "type": "REALIZATION",
+      "source": "proc-ds",
+      "target": "req-ret"
+    },
+    {
+      "id": "rel-27",
+      "type": "REALIZATION",
+      "source": "app-kms",
+      "target": "req-sec"
+    },
+    {
+      "id": "rel-28",
+      "type": "AGGREGATION",
+      "source": "grp-sensitive-data-stores",
+      "target": "req-class",
+      "properties": {
+        "module": "M-DATA-SEC"
+      }
+    },
+    {
+      "id": "rel-29",
+      "type": "AGGREGATION",
+      "source": "grp-sensitive-data-stores",
+      "target": "req-enc",
+      "properties": {
+        "module": "M-DATA-SEC"
+      }
+    },
+    {
+      "id": "rel-30",
+      "type": "AGGREGATION",
+      "source": "grp-sensitive-data-stores",
+      "target": "req-kms",
+      "properties": {
+        "module": "M-DATA-SEC"
+      }
+    },
+    {
+      "id": "rel-31",
+      "type": "AGGREGATION",
+      "source": "grp-sensitive-data-stores",
+      "target": "req-ret",
+      "properties": {
+        "module": "M-DATA-SEC"
+      }
+    },
+    {
+      "id": "rel-32",
+      "type": "ASSOCIATION",
+      "source": "asm-gap-1",
+      "target": "pl-0"
+    },
+    {
+      "id": "rel-33",
+      "type": "ASSOCIATION",
+      "source": "asm-gap-1",
+      "target": "pl-1"
+    },
+    {
+      "id": "rel-34",
+      "type": "REALIZATION",
+      "source": "wp-1",
+      "target": "dl-1"
+    },
+    {
+      "id": "rel-35",
+      "type": "REALIZATION",
+      "source": "wp-1",
+      "target": "pl-1"
+    },
+    {
+      "id": "rel-36",
+      "type": "ASSOCIATION",
+      "source": "asm-gap-2",
+      "target": "pl-1"
+    },
+    {
+      "id": "rel-37",
+      "type": "ASSOCIATION",
+      "source": "asm-gap-2",
+      "target": "pl-2"
+    },
+    {
+      "id": "rel-38",
+      "type": "REALIZATION",
+      "source": "wp-2",
+      "target": "dl-2"
+    },
+    {
+      "id": "rel-39",
+      "type": "REALIZATION",
+      "source": "wp-2",
+      "target": "pl-2"
+    },
+    {
+      "id": "rel-40",
+      "type": "ASSOCIATION",
+      "source": "asm-gap-3",
+      "target": "pl-2"
+    },
+    {
+      "id": "rel-41",
+      "type": "ASSOCIATION",
+      "source": "asm-gap-3",
+      "target": "pl-3"
+    },
+    {
+      "id": "rel-42",
+      "type": "REALIZATION",
+      "source": "wp-3",
+      "target": "dl-3"
+    },
+    {
+      "id": "rel-43",
+      "type": "REALIZATION",
+      "source": "wp-3",
+      "target": "pl-3"
+    }
+  ],
+  "views": [
+    {
+      "id": "motivation",
+      "name": "Мотивация",
+      "viewNodes": [
+        {
+          "elementId": "stk-sec",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "elementId": "stk-dpo",
+          "x": 280,
+          "y": 40
+        },
+        {
+          "elementId": "drv-breach",
+          "x": 40,
+          "y": 170
+        },
+        {
+          "elementId": "drv-exp",
+          "x": 280,
+          "y": 170
+        },
+        {
+          "elementId": "asm-ds",
+          "x": 40,
+          "y": 300
+        },
+        {
+          "elementId": "goal-class",
+          "x": 40,
+          "y": 430
+        },
+        {
+          "elementId": "goal-crypto",
+          "x": 280,
+          "y": 430
+        },
+        {
+          "elementId": "out-enc",
+          "x": 40,
+          "y": 560
+        },
+        {
+          "elementId": "out-cert",
+          "x": 280,
+          "y": 560
+        },
+        {
+          "elementId": "prn-enc",
+          "x": 520,
+          "y": 560
+        },
+        {
+          "elementId": "prn-noprod",
+          "x": 760,
+          "y": 560
+        },
+        {
+          "elementId": "req-class",
+          "x": 40,
+          "y": 690
+        },
+        {
+          "elementId": "req-enc",
+          "x": 280,
+          "y": 690
+        },
+        {
+          "elementId": "req-kms",
+          "x": 520,
+          "y": 690
+        },
+        {
+          "elementId": "req-mask",
+          "x": 760,
+          "y": 690
+        },
+        {
+          "elementId": "req-ret",
+          "x": 1000,
+          "y": 690
+        },
+        {
+          "elementId": "req-sec",
+          "x": 1240,
+          "y": 690
+        }
+      ],
+      "viewEdges": [
+        {
+          "relationId": "rel-1"
+        },
+        {
+          "relationId": "rel-2"
+        },
+        {
+          "relationId": "rel-3"
+        },
+        {
+          "relationId": "rel-4"
+        },
+        {
+          "relationId": "rel-5"
+        },
+        {
+          "relationId": "rel-6"
+        },
+        {
+          "relationId": "rel-7"
+        },
+        {
+          "relationId": "rel-8"
+        },
+        {
+          "relationId": "rel-9"
+        },
+        {
+          "relationId": "rel-10"
+        },
+        {
+          "relationId": "rel-11"
+        },
+        {
+          "relationId": "rel-12"
+        },
+        {
+          "relationId": "rel-13"
+        },
+        {
+          "relationId": "rel-14"
+        },
+        {
+          "relationId": "rel-15"
+        },
+        {
+          "relationId": "rel-16"
+        }
+      ]
+    },
+    {
+      "id": "solution",
+      "name": "Типовое решение",
+      "viewNodes": [
+        {
+          "elementId": "role-crypto",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "elementId": "proc-ds",
+          "x": 40,
+          "y": 170
+        },
+        {
+          "elementId": "svc-crypto",
+          "x": 280,
+          "y": 170
+        },
+        {
+          "elementId": "app-kms",
+          "x": 40,
+          "y": 300
+        },
+        {
+          "elementId": "app-dlp",
+          "x": 280,
+          "y": 300
+        },
+        {
+          "elementId": "do-keys",
+          "x": 40,
+          "y": 430
+        },
+        {
+          "elementId": "req-class",
+          "x": 40,
+          "y": 560
+        },
+        {
+          "elementId": "req-enc",
+          "x": 280,
+          "y": 560
+        },
+        {
+          "elementId": "req-kms",
+          "x": 520,
+          "y": 560
+        },
+        {
+          "elementId": "req-mask",
+          "x": 760,
+          "y": 560
+        },
+        {
+          "elementId": "req-ret",
+          "x": 1000,
+          "y": 560
+        },
+        {
+          "elementId": "req-sec",
+          "x": 1240,
+          "y": 560
+        }
+      ],
+      "viewEdges": [
+        {
+          "relationId": "rel-17"
+        },
+        {
+          "relationId": "rel-18"
+        },
+        {
+          "relationId": "rel-19"
+        },
+        {
+          "relationId": "rel-20"
+        },
+        {
+          "relationId": "rel-21"
+        },
+        {
+          "relationId": "rel-22"
+        },
+        {
+          "relationId": "rel-23"
+        },
+        {
+          "relationId": "rel-24"
+        },
+        {
+          "relationId": "rel-25"
+        },
+        {
+          "relationId": "rel-26"
+        },
+        {
+          "relationId": "rel-27"
+        }
+      ]
+    },
+    {
+      "id": "groupings",
+      "name": "Группировки и требования",
+      "viewNodes": [
+        {
+          "elementId": "grp-sensitive-data-stores",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "elementId": "sys-pdn-store",
+          "x": 40,
+          "y": 170
+        },
+        {
+          "elementId": "req-class",
+          "x": 40,
+          "y": 300
+        },
+        {
+          "elementId": "req-enc",
+          "x": 280,
+          "y": 300
+        },
+        {
+          "elementId": "req-kms",
+          "x": 520,
+          "y": 300
+        },
+        {
+          "elementId": "req-ret",
+          "x": 760,
+          "y": 300
+        }
+      ],
+      "viewEdges": [
+        {
+          "relationId": "rel-28"
+        },
+        {
+          "relationId": "rel-29"
+        },
+        {
+          "relationId": "rel-30"
+        },
+        {
+          "relationId": "rel-31"
+        }
+      ]
+    },
+    {
+      "id": "roadmap",
+      "name": "Дорожная карта",
+      "viewNodes": [
+        {
+          "elementId": "pl-0",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "elementId": "pl-1",
+          "x": 280,
+          "y": 40
+        },
+        {
+          "elementId": "pl-2",
+          "x": 520,
+          "y": 40
+        },
+        {
+          "elementId": "pl-3",
+          "x": 760,
+          "y": 40
+        },
+        {
+          "elementId": "asm-gap-1",
+          "x": 40,
+          "y": 170
+        },
+        {
+          "elementId": "asm-gap-2",
+          "x": 280,
+          "y": 170
+        },
+        {
+          "elementId": "asm-gap-3",
+          "x": 520,
+          "y": 170
+        },
+        {
+          "elementId": "wp-1",
+          "x": 40,
+          "y": 300
+        },
+        {
+          "elementId": "wp-2",
+          "x": 280,
+          "y": 300
+        },
+        {
+          "elementId": "wp-3",
+          "x": 520,
+          "y": 300
+        },
+        {
+          "elementId": "dl-1",
+          "x": 40,
+          "y": 430
+        },
+        {
+          "elementId": "dl-2",
+          "x": 280,
+          "y": 430
+        },
+        {
+          "elementId": "dl-3",
+          "x": 520,
+          "y": 430
+        }
+      ],
+      "viewEdges": [
+        {
+          "relationId": "rel-32"
+        },
+        {
+          "relationId": "rel-33"
+        },
+        {
+          "relationId": "rel-34"
+        },
+        {
+          "relationId": "rel-35"
+        },
+        {
+          "relationId": "rel-36"
+        },
+        {
+          "relationId": "rel-37"
+        },
+        {
+          "relationId": "rel-38"
+        },
+        {
+          "relationId": "rel-39"
+        },
+        {
+          "relationId": "rel-40"
+        },
+        {
+          "relationId": "rel-41"
+        },
+        {
+          "relationId": "rel-42"
+        },
+        {
+          "relationId": "rel-43"
+        }
+      ]
+    }
+  ]
+}

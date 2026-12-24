@@ -1,0 +1,86 @@
+# Манифест модуля M-SECOPS-IR «Мониторинг ИБ, реагирование и восстановление».
+# Требования описаны в requirements/T-<DOM>-NNN.md в формате каталога mess-systems/requirements.
+# Режимы принятия те же, что в adoption.yaml репозитория requirements: inherit, refine, waive.
+
+id: M-SECOPS-IR
+title: 'Мониторинг ИБ, реагирование и восстановление'
+domain: security-devsecops
+metamodel: archimate-4
+status: draft
+owner: role-secops
+
+requirements:
+  catalog: https://github.com/mess-systems/requirements
+  release: 0.1.0
+  reused:
+    - {id: T-SEC-001, title: Выгрузка журнала аудита в SIEM, stage: 1}
+    - {id: T-SEC-002, title: Оповещения об аномалиях доступа, stage: 2}
+    - {id: T-SEC-003, title: Уведомление об инциденте с данными в сжатые сроки, stage: 1}
+    - {id: T-IAM-032, title: Журнал событий аутентификации, stage: 1}
+    - {id: T-IAM-033, title: 'Журнал изменений учётных записей, ролей и согласований', stage: 1}
+  new:
+    - {id: T-SEC-020, file: requirements/T-SEC-020.md, stage: 1}
+    - {id: T-SEC-021, file: requirements/T-SEC-021.md, stage: 1}
+    - {id: T-SEC-022, file: requirements/T-SEC-022.md, stage: 2}
+    - {id: T-SEC-023, file: requirements/T-SEC-023.md, stage: 2}
+
+proposed_set:
+  id: secops-ir-baseline
+  kind: set
+  title: Мониторинг ИБ и реагирование
+  items: [T-SEC-001, T-SEC-002, T-SEC-003, T-IAM-032, T-IAM-033, T-SEC-020, T-SEC-021, T-SEC-022, T-SEC-023]
+
+motivation:
+  stakeholders: [stk-soc, stk-exec, stk-ops]
+  drivers: [drv-dwell, drv-chaos]
+  goals: [goal-det, goal-resp, goal-rec]
+  requirement_links:
+    req-siem: T-SEC-020
+    req-triage: T-SEC-021
+    req-play: T-SEC-022
+    req-post: T-SEC-023
+    req-export: T-SEC-001
+    req-anom: T-SEC-002
+    req-notify: T-SEC-003
+    req-authlog: T-IAM-032
+    req-chglog: T-IAM-033
+
+groupings:
+  - id: monitored-critical-systems
+    title: Критичные системы под мониторингом ИБ
+    membership: сервисы и платформы с обязательной передачей событий в SIEM
+    attach:
+      - {id: T-SEC-001, mode: inherit}
+      - {id: T-SEC-020, mode: inherit}
+      - {id: T-IAM-032, mode: inherit}
+
+inheritance_rules:
+  - Требование привязывается к группировке связью Aggregation от группировки к Requirement.
+  - Вложенная группировка наследует требования родительской; циклы запрещены.
+  - Элемент в нескольких группировках получает объединение требований без дублей.
+  - Действующие требования вычисляются, в элемент не копируются; для каждого видно источник (группировка и модуль).
+  - Исключение или уточнение задаётся только через adoption.yaml проекта (waive с причиной, владельцем и сроком пересмотра; refine со ссылкой by).
+  - Изменение членства или привязки, предложенное агентом, применяется только после принятия proposal человеком.
+
+standards:
+  - {standard: NIST CSF 2.0, ids: [DE.CM, DE.AE, RS.MA, RS.AN, RS.CO, RS.MI, RC.RP, RC.CO]}
+  - {standard: OWASP SAMM v2.2.0, ids: [Incident Management]}
+  - {standard: COBIT 7, ids: [DSS05]}
+  - {standard: DevSecOps Assessment Framework, ids: [T-PROD-EVENTS]}
+
+mappings:
+  - framework: NIST CSF 2.0
+    url: https://www.nist.gov/cyberframework
+    ids: [DE.CM, DE.AE, RS.MA, RS.AN, RS.CO, RS.MI, RC.RP, RC.CO]
+  - framework: OWASP SAMM v2.2.0
+    url: https://owaspsamm.org/model/
+    ids: [Incident Management]
+  - framework: COBIT 7
+    url: https://www.isaca.org/resources/cobit
+    ids: [DSS05]
+  - framework: DevSecOps Assessment Framework
+    url: https://github.com/Jet-Security-Team/DevSecOps-Assessment-Framework
+    license: Beer-Ware Revision 42
+    ids: [T-PROD-EVENTS]
+
+reference_model: reference-model.arch.json

@@ -1,0 +1,923 @@
+{
+  "$schema": "https://mess.systems/schemas/linked-workspace/archjson/1.json",
+  "name": "M-AI-VENDOR Внешние ИИ-провайдеры и третьи стороны: типовое решение",
+  "elements": [
+    {
+      "id": "stk-proc",
+      "type": "STAKEHOLDER",
+      "name": "Закупки и юристы"
+    },
+    {
+      "id": "stk-sec",
+      "type": "STAKEHOLDER",
+      "name": "Безопасность"
+    },
+    {
+      "id": "stk-eng",
+      "type": "STAKEHOLDER",
+      "name": "Команды продуктов"
+    },
+    {
+      "id": "drv-train",
+      "type": "DRIVER",
+      "name": "Конфиденциальные данные могут использоваться внешним вендором для обучения"
+    },
+    {
+      "id": "drv-deprec",
+      "type": "DRIVER",
+      "name": "Тихое обновление или вывод версии модели ломает продуктивные сценарии"
+    },
+    {
+      "id": "asm-aiv",
+      "type": "ASSESSMENT",
+      "name": "Полнота проверки и мониторинга ИИ-провайдеров"
+    },
+    {
+      "id": "goal-vet",
+      "type": "GOAL",
+      "name": "Каждый внешний ИИ-провайдер оценён до подключения к корпоративным данным"
+    },
+    {
+      "id": "goal-route",
+      "type": "GOAL",
+      "name": "Доступ идёт через единый шлюз с учётом цены, квот и возможностью замены провайдера"
+    },
+    {
+      "id": "out-vet",
+      "type": "OUTCOME",
+      "name": "Одобренные провайдеры"
+    },
+    {
+      "id": "out-cost",
+      "type": "OUTCOME",
+      "name": "Прозрачность расхода"
+    },
+    {
+      "id": "prn-nodata",
+      "type": "PRINCIPLE",
+      "name": "Отправка чувствительных данных во внешние модели без договорных гарантий запрещена"
+    },
+    {
+      "id": "prn-swap",
+      "type": "PRINCIPLE",
+      "name": "Архитектура позволяет сменить провайдера или версию модели через шлюз"
+    },
+    {
+      "id": "req-vet",
+      "type": "REQUIREMENT",
+      "name": "Оценка и договоры с ИИ-провайдерами",
+      "properties": {
+        "requirementId": "T-AI-020"
+      }
+    },
+    {
+      "id": "req-route",
+      "type": "REQUIREMENT",
+      "name": "Контроль данных при отправке во внешние модели",
+      "properties": {
+        "requirementId": "T-AI-021"
+      }
+    },
+    {
+      "id": "req-sla",
+      "type": "REQUIREMENT",
+      "name": "Мониторинг версий, SLA и резервирование",
+      "properties": {
+        "requirementId": "T-AI-022"
+      }
+    },
+    {
+      "id": "req-gw",
+      "type": "REQUIREMENT",
+      "name": "Единый AI-шлюз",
+      "properties": {
+        "requirementId": "T-AI-001"
+      }
+    },
+    {
+      "id": "req-bgt",
+      "type": "REQUIREMENT",
+      "name": "Бюджеты расходов с блокировкой",
+      "properties": {
+        "requirementId": "T-AI-004"
+      }
+    },
+    {
+      "id": "req-price",
+      "type": "REQUIREMENT",
+      "name": "Собственный прайс моделей и валюта",
+      "properties": {
+        "requirementId": "T-AI-005"
+      }
+    },
+    {
+      "id": "role-vdm",
+      "type": "ROLE",
+      "name": "Менеджер ИИ-поставщиков"
+    },
+    {
+      "id": "proc-aiv",
+      "type": "PROCESS",
+      "name": "Оценка и контроль внешних ИИ-сервисов"
+    },
+    {
+      "id": "app-aigw",
+      "type": "APPLICATION_COMPONENT",
+      "name": "AI-шлюз с маршрутизацией провайдеров"
+    },
+    {
+      "id": "app-vreg",
+      "type": "APPLICATION_COMPONENT",
+      "name": "Реестр ИИ-провайдеров"
+    },
+    {
+      "id": "do-dpa",
+      "type": "DATA_OBJECT",
+      "name": "Договоры, DPA и матрица данных"
+    },
+    {
+      "id": "svc-aiv",
+      "type": "SERVICE",
+      "name": "Сервис управляемого доступа к внешнему ИИ"
+    },
+    {
+      "id": "sys-ext-llm",
+      "type": "APPLICATION_COMPONENT",
+      "name": "Внешний API-провайдер моделей"
+    },
+    {
+      "id": "grp-external-ai-providers",
+      "type": "GROUPING",
+      "name": "Внешние ИИ-провайдеры и API",
+      "properties": {
+        "groupingId": "external-ai-providers"
+      },
+      "memberIds": [
+        "sys-ext-llm"
+      ]
+    },
+    {
+      "id": "pl-0",
+      "type": "PLATEAU",
+      "name": "PL-0 «Прямые API-ключи»"
+    },
+    {
+      "id": "asm-gap-1",
+      "type": "ASSESSMENT",
+      "name": "ASM-1: нет оценки вендоров и единого шлюза"
+    },
+    {
+      "id": "wp-1",
+      "type": "WORK_PACKAGE",
+      "name": "WP-1 Реестр провайдеров и AI-шлюз"
+    },
+    {
+      "id": "dl-1",
+      "type": "DELIVERABLE",
+      "name": "DL-1 Одобренный список вендоров и блокировка обходов"
+    },
+    {
+      "id": "pl-1",
+      "type": "PLATEAU",
+      "name": "PL-1 «Учтённые провайдеры»"
+    },
+    {
+      "id": "asm-gap-2",
+      "type": "ASSESSMENT",
+      "name": "ASM-2: нет маршрутизации по чувствительности данных"
+    },
+    {
+      "id": "wp-2",
+      "type": "WORK_PACKAGE",
+      "name": "WP-2 DLP-маршрутизация и свой прайс"
+    },
+    {
+      "id": "dl-2",
+      "type": "DELIVERABLE",
+      "name": "DL-2 Разделение локальных/внешних моделей и контроль затрат"
+    },
+    {
+      "id": "pl-2",
+      "type": "PLATEAU",
+      "name": "PL-2 «Управляемая зависимость»"
+    },
+    {
+      "id": "asm-gap-3",
+      "type": "ASSESSMENT",
+      "name": "ASM-3: нет проверенного fallback"
+    },
+    {
+      "id": "wp-3",
+      "type": "WORK_PACKAGE",
+      "name": "WP-3 Резервные маршруты и мониторинг SLA"
+    },
+    {
+      "id": "dl-3",
+      "type": "DELIVERABLE",
+      "name": "DL-3 Проверенное переключение между провайдерами"
+    },
+    {
+      "id": "pl-3",
+      "type": "PLATEAU",
+      "name": "PL-3 «Управляемая и безопасная экосистема ИИ»"
+    }
+  ],
+  "relations": [
+    {
+      "id": "rel-1",
+      "type": "ASSOCIATION",
+      "source": "stk-proc",
+      "target": "drv-train"
+    },
+    {
+      "id": "rel-2",
+      "type": "ASSOCIATION",
+      "source": "stk-sec",
+      "target": "drv-deprec"
+    },
+    {
+      "id": "rel-3",
+      "type": "ASSOCIATION",
+      "source": "stk-eng",
+      "target": "drv-train"
+    },
+    {
+      "id": "rel-4",
+      "type": "ASSOCIATION",
+      "source": "drv-train",
+      "target": "asm-aiv"
+    },
+    {
+      "id": "rel-5",
+      "type": "ASSOCIATION",
+      "source": "drv-deprec",
+      "target": "asm-aiv"
+    },
+    {
+      "id": "rel-6",
+      "type": "INFLUENCE",
+      "source": "asm-aiv",
+      "target": "goal-vet"
+    },
+    {
+      "id": "rel-7",
+      "type": "INFLUENCE",
+      "source": "asm-aiv",
+      "target": "goal-route"
+    },
+    {
+      "id": "rel-8",
+      "type": "REALIZATION",
+      "source": "out-vet",
+      "target": "goal-vet"
+    },
+    {
+      "id": "rel-9",
+      "type": "REALIZATION",
+      "source": "out-cost",
+      "target": "goal-route"
+    },
+    {
+      "id": "rel-10",
+      "type": "INFLUENCE",
+      "source": "prn-nodata",
+      "target": "goal-vet"
+    },
+    {
+      "id": "rel-11",
+      "type": "INFLUENCE",
+      "source": "prn-swap",
+      "target": "goal-route"
+    },
+    {
+      "id": "rel-12",
+      "type": "REALIZATION",
+      "source": "req-vet",
+      "target": "goal-vet"
+    },
+    {
+      "id": "rel-13",
+      "type": "REALIZATION",
+      "source": "req-route",
+      "target": "goal-route"
+    },
+    {
+      "id": "rel-14",
+      "type": "REALIZATION",
+      "source": "req-sla",
+      "target": "goal-vet"
+    },
+    {
+      "id": "rel-15",
+      "type": "REALIZATION",
+      "source": "req-gw",
+      "target": "goal-route"
+    },
+    {
+      "id": "rel-16",
+      "type": "REALIZATION",
+      "source": "req-bgt",
+      "target": "goal-vet"
+    },
+    {
+      "id": "rel-17",
+      "type": "REALIZATION",
+      "source": "req-price",
+      "target": "goal-route"
+    },
+    {
+      "id": "rel-18",
+      "type": "ASSIGNMENT",
+      "source": "role-vdm",
+      "target": "proc-aiv"
+    },
+    {
+      "id": "rel-19",
+      "type": "REALIZATION",
+      "source": "proc-aiv",
+      "target": "svc-aiv"
+    },
+    {
+      "id": "rel-20",
+      "type": "REALIZATION",
+      "source": "app-aigw",
+      "target": "svc-aiv"
+    },
+    {
+      "id": "rel-21",
+      "type": "SERVING",
+      "source": "app-vreg",
+      "target": "proc-aiv"
+    },
+    {
+      "id": "rel-22",
+      "type": "ACCESS",
+      "source": "proc-aiv",
+      "target": "do-dpa"
+    },
+    {
+      "id": "rel-23",
+      "type": "FLOW",
+      "source": "app-vreg",
+      "target": "app-aigw"
+    },
+    {
+      "id": "rel-24",
+      "type": "REALIZATION",
+      "source": "app-vreg",
+      "target": "req-vet"
+    },
+    {
+      "id": "rel-25",
+      "type": "REALIZATION",
+      "source": "app-aigw",
+      "target": "req-route"
+    },
+    {
+      "id": "rel-26",
+      "type": "REALIZATION",
+      "source": "app-aigw",
+      "target": "req-sla"
+    },
+    {
+      "id": "rel-27",
+      "type": "REALIZATION",
+      "source": "app-aigw",
+      "target": "req-gw"
+    },
+    {
+      "id": "rel-28",
+      "type": "REALIZATION",
+      "source": "app-aigw",
+      "target": "req-bgt"
+    },
+    {
+      "id": "rel-29",
+      "type": "REALIZATION",
+      "source": "app-aigw",
+      "target": "req-price"
+    },
+    {
+      "id": "rel-30",
+      "type": "AGGREGATION",
+      "source": "grp-external-ai-providers",
+      "target": "req-gw",
+      "properties": {
+        "module": "M-AI-VENDOR"
+      }
+    },
+    {
+      "id": "rel-31",
+      "type": "AGGREGATION",
+      "source": "grp-external-ai-providers",
+      "target": "req-vet",
+      "properties": {
+        "module": "M-AI-VENDOR"
+      }
+    },
+    {
+      "id": "rel-32",
+      "type": "AGGREGATION",
+      "source": "grp-external-ai-providers",
+      "target": "req-route",
+      "properties": {
+        "module": "M-AI-VENDOR"
+      }
+    },
+    {
+      "id": "rel-33",
+      "type": "AGGREGATION",
+      "source": "grp-external-ai-providers",
+      "target": "req-sla",
+      "properties": {
+        "module": "M-AI-VENDOR"
+      }
+    },
+    {
+      "id": "rel-34",
+      "type": "ASSOCIATION",
+      "source": "asm-gap-1",
+      "target": "pl-0"
+    },
+    {
+      "id": "rel-35",
+      "type": "ASSOCIATION",
+      "source": "asm-gap-1",
+      "target": "pl-1"
+    },
+    {
+      "id": "rel-36",
+      "type": "REALIZATION",
+      "source": "wp-1",
+      "target": "dl-1"
+    },
+    {
+      "id": "rel-37",
+      "type": "REALIZATION",
+      "source": "wp-1",
+      "target": "pl-1"
+    },
+    {
+      "id": "rel-38",
+      "type": "ASSOCIATION",
+      "source": "asm-gap-2",
+      "target": "pl-1"
+    },
+    {
+      "id": "rel-39",
+      "type": "ASSOCIATION",
+      "source": "asm-gap-2",
+      "target": "pl-2"
+    },
+    {
+      "id": "rel-40",
+      "type": "REALIZATION",
+      "source": "wp-2",
+      "target": "dl-2"
+    },
+    {
+      "id": "rel-41",
+      "type": "REALIZATION",
+      "source": "wp-2",
+      "target": "pl-2"
+    },
+    {
+      "id": "rel-42",
+      "type": "ASSOCIATION",
+      "source": "asm-gap-3",
+      "target": "pl-2"
+    },
+    {
+      "id": "rel-43",
+      "type": "ASSOCIATION",
+      "source": "asm-gap-3",
+      "target": "pl-3"
+    },
+    {
+      "id": "rel-44",
+      "type": "REALIZATION",
+      "source": "wp-3",
+      "target": "dl-3"
+    },
+    {
+      "id": "rel-45",
+      "type": "REALIZATION",
+      "source": "wp-3",
+      "target": "pl-3"
+    }
+  ],
+  "views": [
+    {
+      "id": "motivation",
+      "name": "Мотивация",
+      "viewNodes": [
+        {
+          "elementId": "stk-proc",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "elementId": "stk-sec",
+          "x": 280,
+          "y": 40
+        },
+        {
+          "elementId": "stk-eng",
+          "x": 520,
+          "y": 40
+        },
+        {
+          "elementId": "drv-train",
+          "x": 40,
+          "y": 170
+        },
+        {
+          "elementId": "drv-deprec",
+          "x": 280,
+          "y": 170
+        },
+        {
+          "elementId": "asm-aiv",
+          "x": 40,
+          "y": 300
+        },
+        {
+          "elementId": "goal-vet",
+          "x": 40,
+          "y": 430
+        },
+        {
+          "elementId": "goal-route",
+          "x": 280,
+          "y": 430
+        },
+        {
+          "elementId": "out-vet",
+          "x": 40,
+          "y": 560
+        },
+        {
+          "elementId": "out-cost",
+          "x": 280,
+          "y": 560
+        },
+        {
+          "elementId": "prn-nodata",
+          "x": 520,
+          "y": 560
+        },
+        {
+          "elementId": "prn-swap",
+          "x": 760,
+          "y": 560
+        },
+        {
+          "elementId": "req-vet",
+          "x": 40,
+          "y": 690
+        },
+        {
+          "elementId": "req-route",
+          "x": 280,
+          "y": 690
+        },
+        {
+          "elementId": "req-sla",
+          "x": 520,
+          "y": 690
+        },
+        {
+          "elementId": "req-gw",
+          "x": 760,
+          "y": 690
+        },
+        {
+          "elementId": "req-bgt",
+          "x": 1000,
+          "y": 690
+        },
+        {
+          "elementId": "req-price",
+          "x": 1240,
+          "y": 690
+        }
+      ],
+      "viewEdges": [
+        {
+          "relationId": "rel-1"
+        },
+        {
+          "relationId": "rel-2"
+        },
+        {
+          "relationId": "rel-3"
+        },
+        {
+          "relationId": "rel-4"
+        },
+        {
+          "relationId": "rel-5"
+        },
+        {
+          "relationId": "rel-6"
+        },
+        {
+          "relationId": "rel-7"
+        },
+        {
+          "relationId": "rel-8"
+        },
+        {
+          "relationId": "rel-9"
+        },
+        {
+          "relationId": "rel-10"
+        },
+        {
+          "relationId": "rel-11"
+        },
+        {
+          "relationId": "rel-12"
+        },
+        {
+          "relationId": "rel-13"
+        },
+        {
+          "relationId": "rel-14"
+        },
+        {
+          "relationId": "rel-15"
+        },
+        {
+          "relationId": "rel-16"
+        },
+        {
+          "relationId": "rel-17"
+        }
+      ]
+    },
+    {
+      "id": "solution",
+      "name": "Типовое решение",
+      "viewNodes": [
+        {
+          "elementId": "role-vdm",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "elementId": "proc-aiv",
+          "x": 40,
+          "y": 170
+        },
+        {
+          "elementId": "svc-aiv",
+          "x": 280,
+          "y": 170
+        },
+        {
+          "elementId": "app-aigw",
+          "x": 40,
+          "y": 300
+        },
+        {
+          "elementId": "app-vreg",
+          "x": 280,
+          "y": 300
+        },
+        {
+          "elementId": "do-dpa",
+          "x": 40,
+          "y": 430
+        },
+        {
+          "elementId": "req-vet",
+          "x": 40,
+          "y": 560
+        },
+        {
+          "elementId": "req-route",
+          "x": 280,
+          "y": 560
+        },
+        {
+          "elementId": "req-sla",
+          "x": 520,
+          "y": 560
+        },
+        {
+          "elementId": "req-gw",
+          "x": 760,
+          "y": 560
+        },
+        {
+          "elementId": "req-bgt",
+          "x": 1000,
+          "y": 560
+        },
+        {
+          "elementId": "req-price",
+          "x": 1240,
+          "y": 560
+        }
+      ],
+      "viewEdges": [
+        {
+          "relationId": "rel-18"
+        },
+        {
+          "relationId": "rel-19"
+        },
+        {
+          "relationId": "rel-20"
+        },
+        {
+          "relationId": "rel-21"
+        },
+        {
+          "relationId": "rel-22"
+        },
+        {
+          "relationId": "rel-23"
+        },
+        {
+          "relationId": "rel-24"
+        },
+        {
+          "relationId": "rel-25"
+        },
+        {
+          "relationId": "rel-26"
+        },
+        {
+          "relationId": "rel-27"
+        },
+        {
+          "relationId": "rel-28"
+        },
+        {
+          "relationId": "rel-29"
+        }
+      ]
+    },
+    {
+      "id": "groupings",
+      "name": "Группировки и требования",
+      "viewNodes": [
+        {
+          "elementId": "grp-external-ai-providers",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "elementId": "sys-ext-llm",
+          "x": 40,
+          "y": 170
+        },
+        {
+          "elementId": "req-gw",
+          "x": 40,
+          "y": 300
+        },
+        {
+          "elementId": "req-vet",
+          "x": 280,
+          "y": 300
+        },
+        {
+          "elementId": "req-route",
+          "x": 520,
+          "y": 300
+        },
+        {
+          "elementId": "req-sla",
+          "x": 760,
+          "y": 300
+        }
+      ],
+      "viewEdges": [
+        {
+          "relationId": "rel-30"
+        },
+        {
+          "relationId": "rel-31"
+        },
+        {
+          "relationId": "rel-32"
+        },
+        {
+          "relationId": "rel-33"
+        }
+      ]
+    },
+    {
+      "id": "roadmap",
+      "name": "Дорожная карта",
+      "viewNodes": [
+        {
+          "elementId": "pl-0",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "elementId": "pl-1",
+          "x": 280,
+          "y": 40
+        },
+        {
+          "elementId": "pl-2",
+          "x": 520,
+          "y": 40
+        },
+        {
+          "elementId": "pl-3",
+          "x": 760,
+          "y": 40
+        },
+        {
+          "elementId": "asm-gap-1",
+          "x": 40,
+          "y": 170
+        },
+        {
+          "elementId": "asm-gap-2",
+          "x": 280,
+          "y": 170
+        },
+        {
+          "elementId": "asm-gap-3",
+          "x": 520,
+          "y": 170
+        },
+        {
+          "elementId": "wp-1",
+          "x": 40,
+          "y": 300
+        },
+        {
+          "elementId": "wp-2",
+          "x": 280,
+          "y": 300
+        },
+        {
+          "elementId": "wp-3",
+          "x": 520,
+          "y": 300
+        },
+        {
+          "elementId": "dl-1",
+          "x": 40,
+          "y": 430
+        },
+        {
+          "elementId": "dl-2",
+          "x": 280,
+          "y": 430
+        },
+        {
+          "elementId": "dl-3",
+          "x": 520,
+          "y": 430
+        }
+      ],
+      "viewEdges": [
+        {
+          "relationId": "rel-34"
+        },
+        {
+          "relationId": "rel-35"
+        },
+        {
+          "relationId": "rel-36"
+        },
+        {
+          "relationId": "rel-37"
+        },
+        {
+          "relationId": "rel-38"
+        },
+        {
+          "relationId": "rel-39"
+        },
+        {
+          "relationId": "rel-40"
+        },
+        {
+          "relationId": "rel-41"
+        },
+        {
+          "relationId": "rel-42"
+        },
+        {
+          "relationId": "rel-43"
+        },
+        {
+          "relationId": "rel-44"
+        },
+        {
+          "relationId": "rel-45"
+        }
+      ]
+    }
+  ]
+}

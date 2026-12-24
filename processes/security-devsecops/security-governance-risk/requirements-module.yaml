@@ -1,0 +1,88 @@
+# Манифест модуля M-SEC-GOV «Управление ИБ, политики, роли и риски ИБ».
+# Требования описаны в requirements/T-<DOM>-NNN.md в формате каталога mess-systems/requirements.
+# Режимы принятия те же, что в adoption.yaml репозитория requirements: inherit, refine, waive.
+
+id: M-SEC-GOV
+title: 'Управление ИБ, политики, роли и риски ИБ'
+domain: security-devsecops
+metamodel: archimate-4
+status: draft
+owner: role-ciso
+
+requirements:
+  catalog: https://github.com/mess-systems/requirements
+  release: 0.1.0
+  reused:
+    - {id: T-GOV-001, title: Журнал аудита действий пользователей и агентов, stage: 1}
+    - {id: T-GOV-002, title: Сроки хранения всех видов данных, stage: 2}
+  new:
+    - {id: T-GOV-016, file: requirements/T-GOV-016.md, stage: 1}
+    - {id: T-GOV-017, file: requirements/T-GOV-017.md, stage: 1}
+    - {id: T-GOV-018, file: requirements/T-GOV-018.md, stage: 2}
+    - {id: T-SEC-027, file: requirements/T-SEC-027.md, stage: 1}
+
+proposed_set:
+  id: security-governance-baseline
+  kind: set
+  title: 'Управление ИБ, политики и риски'
+  items: [T-GOV-001, T-GOV-002, T-GOV-016, T-GOV-017, T-GOV-018, T-SEC-027]
+
+motivation:
+  stakeholders: [stk-ciso, stk-exec, stk-sc]
+  drivers: [drv-threat, drv-unclear]
+  goals: [goal-policy, goal-risk, goal-metrics]
+  requirement_links:
+    req-policy: T-GOV-016
+    req-roles: T-GOV-017
+    req-metrics: T-GOV-018
+    req-risk: T-SEC-027
+    req-audit: T-GOV-001
+    req-ret: T-GOV-002
+
+groupings:
+  - id: all-product-teams
+    title: Продуктовые и платформенные команды
+    membership: 'все команды, разрабатывающие или эксплуатирующие информационные системы'
+    attach:
+      - {id: T-GOV-016, mode: inherit}
+      - {id: T-GOV-017, mode: inherit}
+      - {id: T-SEC-027, mode: inherit}
+
+inheritance_rules:
+  - Требование привязывается к группировке связью Aggregation от группировки к Requirement.
+  - Вложенная группировка наследует требования родительской; циклы запрещены.
+  - Элемент в нескольких группировках получает объединение требований без дублей.
+  - Действующие требования вычисляются, в элемент не копируются; для каждого видно источник (группировка и модуль).
+  - Исключение или уточнение задаётся только через adoption.yaml проекта (waive с причиной, владельцем и сроком пересмотра; refine со ссылкой by).
+  - Изменение членства или привязки, предложенное агентом, применяется только после принятия proposal человеком.
+
+standards:
+  - {standard: COBIT 7, ids: [APO13]}
+  - {standard: ITIL (Version 5) / ITIL 4, ids: [Information security management]}
+  - {standard: NIST CSF 2.0, ids: [GV.OC, GV.RM, GV.RR, GV.PO, GV.OV, ID.RA, ID.IM]}
+  - {standard: NIST SSDF 1.1, ids: [PO.1, PO.2]}
+  - {standard: OWASP SAMM v2.2.0, ids: ['Strategy & Metrics', 'Policy & Compliance']}
+  - {standard: DevSecOps Assessment Framework, ids: [P-MET-SET, P-MET-EX, P-ROLE-SC, P-ROLE-RESP]}
+
+mappings:
+  - framework: COBIT 7
+    url: https://www.isaca.org/resources/cobit
+    ids: [APO13]
+  - framework: ITIL (Version 5) / ITIL 4
+    url: https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154
+    ids: [Information security management]
+  - framework: NIST CSF 2.0
+    url: https://www.nist.gov/cyberframework
+    ids: [GV.OC, GV.RM, GV.RR, GV.PO, GV.OV, ID.RA, ID.IM]
+  - framework: NIST SSDF 1.1
+    url: https://csrc.nist.gov/projects/ssdf
+    ids: [PO.1, PO.2]
+  - framework: OWASP SAMM v2.2.0
+    url: https://owaspsamm.org/model/
+    ids: ['Strategy & Metrics', 'Policy & Compliance']
+  - framework: DevSecOps Assessment Framework
+    url: https://github.com/Jet-Security-Team/DevSecOps-Assessment-Framework
+    license: Beer-Ware Revision 42
+    ids: [P-MET-SET, P-MET-EX, P-ROLE-SC, P-ROLE-RESP]
+
+reference_model: reference-model.arch.json

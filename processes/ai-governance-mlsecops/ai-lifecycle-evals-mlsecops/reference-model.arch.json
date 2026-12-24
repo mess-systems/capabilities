@@ -1,0 +1,925 @@
+{
+  "$schema": "https://mess.systems/schemas/linked-workspace/archjson/1.json",
+  "name": "M-AI-MLSECOPS Жизненный цикл моделей ИИ, evals и MLSecOps: типовое решение",
+  "elements": [
+    {
+      "id": "stk-ml",
+      "type": "STAKEHOLDER",
+      "name": "ML-инженеры"
+    },
+    {
+      "id": "stk-sec",
+      "type": "STAKEHOLDER",
+      "name": "MLSecOps / AppSec"
+    },
+    {
+      "id": "drv-pickle",
+      "type": "DRIVER",
+      "name": "Небезопасные файлы моделей (например, pickle) могут выполнять произвольный код"
+    },
+    {
+      "id": "drv-regress",
+      "type": "DRIVER",
+      "name": "Смена модели или промпта незаметно ухудшает качество и безопасность ответов"
+    },
+    {
+      "id": "asm-evals",
+      "type": "ASSESSMENT",
+      "name": "Покрытие моделей evals и проверками файлов"
+    },
+    {
+      "id": "goal-file",
+      "type": "GOAL",
+      "name": "Файлы моделей проверяются на вредоносный код и хранятся в доверенном реестре"
+    },
+    {
+      "id": "goal-eval",
+      "type": "GOAL",
+      "name": "Выпуск модели, промпта или агента блокируется при регрессии evals"
+    },
+    {
+      "id": "goal-rob",
+      "type": "GOAL",
+      "name": "Критичные модели проверяются на уязвимости и устойчивость к возмущениям"
+    },
+    {
+      "id": "out-evals",
+      "type": "OUTCOME",
+      "name": "Покрытие evals"
+    },
+    {
+      "id": "out-safe",
+      "type": "OUTCOME",
+      "name": "Безопасные форматы весов"
+    },
+    {
+      "id": "prn-harness",
+      "type": "PRINCIPLE",
+      "name": "Качество определяется системным харнессом оценок, а не субъективным впечатлением от пары запросов"
+    },
+    {
+      "id": "prn-safe-fmt",
+      "type": "PRINCIPLE",
+      "name": "Небезопасные исполняемые форматы сериализации моделей запрещены без изоляции и проверки"
+    },
+    {
+      "id": "req-file",
+      "type": "REQUIREMENT",
+      "name": "Проверка безопасности файлов моделей",
+      "properties": {
+        "requirementId": "T-AI-013"
+      }
+    },
+    {
+      "id": "req-vln",
+      "type": "REQUIREMENT",
+      "name": "Анализ моделей на уязвимости",
+      "properties": {
+        "requirementId": "T-AI-014"
+      }
+    },
+    {
+      "id": "req-rob",
+      "type": "REQUIREMENT",
+      "name": "Проверка робастности моделей",
+      "properties": {
+        "requirementId": "T-AI-015"
+      }
+    },
+    {
+      "id": "req-reg",
+      "type": "REQUIREMENT",
+      "name": "Воспроизводимый реестр моделей",
+      "properties": {
+        "requirementId": "T-AI-016"
+      }
+    },
+    {
+      "id": "req-evals",
+      "type": "REQUIREMENT",
+      "name": "Обязательные evals перед выпуском",
+      "properties": {
+        "requirementId": "T-ADLC-004"
+      }
+    },
+    {
+      "id": "req-otlp",
+      "type": "REQUIREMENT",
+      "name": "Трассировки вызовов моделей по OTLP",
+      "properties": {
+        "requirementId": "T-AI-003"
+      }
+    },
+    {
+      "id": "role-mle",
+      "type": "ROLE",
+      "name": "ML-инженер / разработчик агентов"
+    },
+    {
+      "id": "proc-ml",
+      "type": "PROCESS",
+      "name": "Проверка, оценка и выпуск моделей"
+    },
+    {
+      "id": "app-mreg",
+      "type": "APPLICATION_COMPONENT",
+      "name": "Реестр моделей и карточек"
+    },
+    {
+      "id": "app-eval",
+      "type": "APPLICATION_COMPONENT",
+      "name": "Платформа evals и тестов моделей"
+    },
+    {
+      "id": "app-mscan",
+      "type": "APPLICATION_COMPONENT",
+      "name": "Сканер файлов моделей"
+    },
+    {
+      "id": "do-mcard",
+      "type": "DATA_OBJECT",
+      "name": "Карточки моделей и отчёты evals"
+    },
+    {
+      "id": "svc-ml",
+      "type": "SERVICE",
+      "name": "Конвейер MLSecOps"
+    },
+    {
+      "id": "sys-ml-pipe",
+      "type": "APPLICATION_COMPONENT",
+      "name": "Конвейер выпуска моделей"
+    },
+    {
+      "id": "grp-ml-models-and-agents",
+      "type": "GROUPING",
+      "name": "Модели и агенты в разработке",
+      "properties": {
+        "groupingId": "ml-models-and-agents"
+      },
+      "memberIds": [
+        "sys-ml-pipe"
+      ]
+    },
+    {
+      "id": "pl-0",
+      "type": "PLATEAU",
+      "name": "PL-0 «Ручная оценка»"
+    },
+    {
+      "id": "asm-gap-1",
+      "type": "ASSESSMENT",
+      "name": "ASM-1: нет реестра, сканирования и evals"
+    },
+    {
+      "id": "wp-1",
+      "type": "WORK_PACKAGE",
+      "name": "WP-1 Реестр моделей и сканер весов"
+    },
+    {
+      "id": "dl-1",
+      "type": "DELIVERABLE",
+      "name": "DL-1 Доверенный реестр и проверка файлов моделей"
+    },
+    {
+      "id": "pl-1",
+      "type": "PLATEAU",
+      "name": "PL-1 «Воспроизводимые модели»"
+    },
+    {
+      "id": "asm-gap-2",
+      "type": "ASSESSMENT",
+      "name": "ASM-2: изменения промптов выходят без evals"
+    },
+    {
+      "id": "wp-2",
+      "type": "WORK_PACKAGE",
+      "name": "WP-2 Наборы evals в CI"
+    },
+    {
+      "id": "dl-2",
+      "type": "DELIVERABLE",
+      "name": "DL-2 Блокирующие проверки качества и безопасности"
+    },
+    {
+      "id": "pl-2",
+      "type": "PLATEAU",
+      "name": "PL-2 «Защищённый жизненный цикл»"
+    },
+    {
+      "id": "asm-gap-3",
+      "type": "ASSESSMENT",
+      "name": "ASM-3: нет тестов робастности и состязательных сценариев"
+    },
+    {
+      "id": "wp-3",
+      "type": "WORK_PACKAGE",
+      "name": "WP-3 Тестирование робастности"
+    },
+    {
+      "id": "dl-3",
+      "type": "DELIVERABLE",
+      "name": "DL-3 Регулярные проверки сдвига и возмущений"
+    },
+    {
+      "id": "pl-3",
+      "type": "PLATEAU",
+      "name": "PL-3 «Зрелый MLSecOps»"
+    }
+  ],
+  "relations": [
+    {
+      "id": "rel-1",
+      "type": "ASSOCIATION",
+      "source": "stk-ml",
+      "target": "drv-pickle"
+    },
+    {
+      "id": "rel-2",
+      "type": "ASSOCIATION",
+      "source": "stk-sec",
+      "target": "drv-regress"
+    },
+    {
+      "id": "rel-3",
+      "type": "ASSOCIATION",
+      "source": "drv-pickle",
+      "target": "asm-evals"
+    },
+    {
+      "id": "rel-4",
+      "type": "ASSOCIATION",
+      "source": "drv-regress",
+      "target": "asm-evals"
+    },
+    {
+      "id": "rel-5",
+      "type": "INFLUENCE",
+      "source": "asm-evals",
+      "target": "goal-file"
+    },
+    {
+      "id": "rel-6",
+      "type": "INFLUENCE",
+      "source": "asm-evals",
+      "target": "goal-eval"
+    },
+    {
+      "id": "rel-7",
+      "type": "INFLUENCE",
+      "source": "asm-evals",
+      "target": "goal-rob"
+    },
+    {
+      "id": "rel-8",
+      "type": "REALIZATION",
+      "source": "out-evals",
+      "target": "goal-file"
+    },
+    {
+      "id": "rel-9",
+      "type": "REALIZATION",
+      "source": "out-safe",
+      "target": "goal-eval"
+    },
+    {
+      "id": "rel-10",
+      "type": "INFLUENCE",
+      "source": "prn-harness",
+      "target": "goal-file"
+    },
+    {
+      "id": "rel-11",
+      "type": "INFLUENCE",
+      "source": "prn-safe-fmt",
+      "target": "goal-eval"
+    },
+    {
+      "id": "rel-12",
+      "type": "REALIZATION",
+      "source": "req-file",
+      "target": "goal-file"
+    },
+    {
+      "id": "rel-13",
+      "type": "REALIZATION",
+      "source": "req-vln",
+      "target": "goal-eval"
+    },
+    {
+      "id": "rel-14",
+      "type": "REALIZATION",
+      "source": "req-rob",
+      "target": "goal-rob"
+    },
+    {
+      "id": "rel-15",
+      "type": "REALIZATION",
+      "source": "req-reg",
+      "target": "goal-file"
+    },
+    {
+      "id": "rel-16",
+      "type": "REALIZATION",
+      "source": "req-evals",
+      "target": "goal-eval"
+    },
+    {
+      "id": "rel-17",
+      "type": "REALIZATION",
+      "source": "req-otlp",
+      "target": "goal-rob"
+    },
+    {
+      "id": "rel-18",
+      "type": "ASSIGNMENT",
+      "source": "role-mle",
+      "target": "proc-ml"
+    },
+    {
+      "id": "rel-19",
+      "type": "REALIZATION",
+      "source": "proc-ml",
+      "target": "svc-ml"
+    },
+    {
+      "id": "rel-20",
+      "type": "SERVING",
+      "source": "app-mscan",
+      "target": "app-mreg"
+    },
+    {
+      "id": "rel-21",
+      "type": "SERVING",
+      "source": "app-eval",
+      "target": "proc-ml"
+    },
+    {
+      "id": "rel-22",
+      "type": "SERVING",
+      "source": "app-mreg",
+      "target": "proc-ml"
+    },
+    {
+      "id": "rel-23",
+      "type": "ACCESS",
+      "source": "app-eval",
+      "target": "do-mcard"
+    },
+    {
+      "id": "rel-24",
+      "type": "ACCESS",
+      "source": "app-mreg",
+      "target": "do-mcard"
+    },
+    {
+      "id": "rel-25",
+      "type": "REALIZATION",
+      "source": "app-mscan",
+      "target": "req-file"
+    },
+    {
+      "id": "rel-26",
+      "type": "REALIZATION",
+      "source": "app-eval",
+      "target": "req-vln"
+    },
+    {
+      "id": "rel-27",
+      "type": "REALIZATION",
+      "source": "app-eval",
+      "target": "req-rob"
+    },
+    {
+      "id": "rel-28",
+      "type": "REALIZATION",
+      "source": "app-mreg",
+      "target": "req-reg"
+    },
+    {
+      "id": "rel-29",
+      "type": "REALIZATION",
+      "source": "app-eval",
+      "target": "req-evals"
+    },
+    {
+      "id": "rel-30",
+      "type": "REALIZATION",
+      "source": "app-eval",
+      "target": "req-otlp"
+    },
+    {
+      "id": "rel-31",
+      "type": "AGGREGATION",
+      "source": "grp-ml-models-and-agents",
+      "target": "req-file",
+      "properties": {
+        "module": "M-AI-MLSECOPS"
+      }
+    },
+    {
+      "id": "rel-32",
+      "type": "AGGREGATION",
+      "source": "grp-ml-models-and-agents",
+      "target": "req-reg",
+      "properties": {
+        "module": "M-AI-MLSECOPS"
+      }
+    },
+    {
+      "id": "rel-33",
+      "type": "AGGREGATION",
+      "source": "grp-ml-models-and-agents",
+      "target": "req-evals",
+      "properties": {
+        "module": "M-AI-MLSECOPS"
+      }
+    },
+    {
+      "id": "rel-34",
+      "type": "ASSOCIATION",
+      "source": "asm-gap-1",
+      "target": "pl-0"
+    },
+    {
+      "id": "rel-35",
+      "type": "ASSOCIATION",
+      "source": "asm-gap-1",
+      "target": "pl-1"
+    },
+    {
+      "id": "rel-36",
+      "type": "REALIZATION",
+      "source": "wp-1",
+      "target": "dl-1"
+    },
+    {
+      "id": "rel-37",
+      "type": "REALIZATION",
+      "source": "wp-1",
+      "target": "pl-1"
+    },
+    {
+      "id": "rel-38",
+      "type": "ASSOCIATION",
+      "source": "asm-gap-2",
+      "target": "pl-1"
+    },
+    {
+      "id": "rel-39",
+      "type": "ASSOCIATION",
+      "source": "asm-gap-2",
+      "target": "pl-2"
+    },
+    {
+      "id": "rel-40",
+      "type": "REALIZATION",
+      "source": "wp-2",
+      "target": "dl-2"
+    },
+    {
+      "id": "rel-41",
+      "type": "REALIZATION",
+      "source": "wp-2",
+      "target": "pl-2"
+    },
+    {
+      "id": "rel-42",
+      "type": "ASSOCIATION",
+      "source": "asm-gap-3",
+      "target": "pl-2"
+    },
+    {
+      "id": "rel-43",
+      "type": "ASSOCIATION",
+      "source": "asm-gap-3",
+      "target": "pl-3"
+    },
+    {
+      "id": "rel-44",
+      "type": "REALIZATION",
+      "source": "wp-3",
+      "target": "dl-3"
+    },
+    {
+      "id": "rel-45",
+      "type": "REALIZATION",
+      "source": "wp-3",
+      "target": "pl-3"
+    }
+  ],
+  "views": [
+    {
+      "id": "motivation",
+      "name": "Мотивация",
+      "viewNodes": [
+        {
+          "elementId": "stk-ml",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "elementId": "stk-sec",
+          "x": 280,
+          "y": 40
+        },
+        {
+          "elementId": "drv-pickle",
+          "x": 40,
+          "y": 170
+        },
+        {
+          "elementId": "drv-regress",
+          "x": 280,
+          "y": 170
+        },
+        {
+          "elementId": "asm-evals",
+          "x": 40,
+          "y": 300
+        },
+        {
+          "elementId": "goal-file",
+          "x": 40,
+          "y": 430
+        },
+        {
+          "elementId": "goal-eval",
+          "x": 280,
+          "y": 430
+        },
+        {
+          "elementId": "goal-rob",
+          "x": 520,
+          "y": 430
+        },
+        {
+          "elementId": "out-evals",
+          "x": 40,
+          "y": 560
+        },
+        {
+          "elementId": "out-safe",
+          "x": 280,
+          "y": 560
+        },
+        {
+          "elementId": "prn-harness",
+          "x": 520,
+          "y": 560
+        },
+        {
+          "elementId": "prn-safe-fmt",
+          "x": 760,
+          "y": 560
+        },
+        {
+          "elementId": "req-file",
+          "x": 40,
+          "y": 690
+        },
+        {
+          "elementId": "req-vln",
+          "x": 280,
+          "y": 690
+        },
+        {
+          "elementId": "req-rob",
+          "x": 520,
+          "y": 690
+        },
+        {
+          "elementId": "req-reg",
+          "x": 760,
+          "y": 690
+        },
+        {
+          "elementId": "req-evals",
+          "x": 1000,
+          "y": 690
+        },
+        {
+          "elementId": "req-otlp",
+          "x": 1240,
+          "y": 690
+        }
+      ],
+      "viewEdges": [
+        {
+          "relationId": "rel-1"
+        },
+        {
+          "relationId": "rel-2"
+        },
+        {
+          "relationId": "rel-3"
+        },
+        {
+          "relationId": "rel-4"
+        },
+        {
+          "relationId": "rel-5"
+        },
+        {
+          "relationId": "rel-6"
+        },
+        {
+          "relationId": "rel-7"
+        },
+        {
+          "relationId": "rel-8"
+        },
+        {
+          "relationId": "rel-9"
+        },
+        {
+          "relationId": "rel-10"
+        },
+        {
+          "relationId": "rel-11"
+        },
+        {
+          "relationId": "rel-12"
+        },
+        {
+          "relationId": "rel-13"
+        },
+        {
+          "relationId": "rel-14"
+        },
+        {
+          "relationId": "rel-15"
+        },
+        {
+          "relationId": "rel-16"
+        },
+        {
+          "relationId": "rel-17"
+        }
+      ]
+    },
+    {
+      "id": "solution",
+      "name": "Типовое решение",
+      "viewNodes": [
+        {
+          "elementId": "role-mle",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "elementId": "proc-ml",
+          "x": 40,
+          "y": 170
+        },
+        {
+          "elementId": "svc-ml",
+          "x": 280,
+          "y": 170
+        },
+        {
+          "elementId": "app-mreg",
+          "x": 40,
+          "y": 300
+        },
+        {
+          "elementId": "app-eval",
+          "x": 280,
+          "y": 300
+        },
+        {
+          "elementId": "app-mscan",
+          "x": 520,
+          "y": 300
+        },
+        {
+          "elementId": "do-mcard",
+          "x": 40,
+          "y": 430
+        },
+        {
+          "elementId": "req-file",
+          "x": 40,
+          "y": 560
+        },
+        {
+          "elementId": "req-vln",
+          "x": 280,
+          "y": 560
+        },
+        {
+          "elementId": "req-rob",
+          "x": 520,
+          "y": 560
+        },
+        {
+          "elementId": "req-reg",
+          "x": 760,
+          "y": 560
+        },
+        {
+          "elementId": "req-evals",
+          "x": 1000,
+          "y": 560
+        },
+        {
+          "elementId": "req-otlp",
+          "x": 1240,
+          "y": 560
+        }
+      ],
+      "viewEdges": [
+        {
+          "relationId": "rel-18"
+        },
+        {
+          "relationId": "rel-19"
+        },
+        {
+          "relationId": "rel-20"
+        },
+        {
+          "relationId": "rel-21"
+        },
+        {
+          "relationId": "rel-22"
+        },
+        {
+          "relationId": "rel-23"
+        },
+        {
+          "relationId": "rel-24"
+        },
+        {
+          "relationId": "rel-25"
+        },
+        {
+          "relationId": "rel-26"
+        },
+        {
+          "relationId": "rel-27"
+        },
+        {
+          "relationId": "rel-28"
+        },
+        {
+          "relationId": "rel-29"
+        },
+        {
+          "relationId": "rel-30"
+        }
+      ]
+    },
+    {
+      "id": "groupings",
+      "name": "Группировки и требования",
+      "viewNodes": [
+        {
+          "elementId": "grp-ml-models-and-agents",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "elementId": "sys-ml-pipe",
+          "x": 40,
+          "y": 170
+        },
+        {
+          "elementId": "req-file",
+          "x": 40,
+          "y": 300
+        },
+        {
+          "elementId": "req-reg",
+          "x": 280,
+          "y": 300
+        },
+        {
+          "elementId": "req-evals",
+          "x": 520,
+          "y": 300
+        }
+      ],
+      "viewEdges": [
+        {
+          "relationId": "rel-31"
+        },
+        {
+          "relationId": "rel-32"
+        },
+        {
+          "relationId": "rel-33"
+        }
+      ]
+    },
+    {
+      "id": "roadmap",
+      "name": "Дорожная карта",
+      "viewNodes": [
+        {
+          "elementId": "pl-0",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "elementId": "pl-1",
+          "x": 280,
+          "y": 40
+        },
+        {
+          "elementId": "pl-2",
+          "x": 520,
+          "y": 40
+        },
+        {
+          "elementId": "pl-3",
+          "x": 760,
+          "y": 40
+        },
+        {
+          "elementId": "asm-gap-1",
+          "x": 40,
+          "y": 170
+        },
+        {
+          "elementId": "asm-gap-2",
+          "x": 280,
+          "y": 170
+        },
+        {
+          "elementId": "asm-gap-3",
+          "x": 520,
+          "y": 170
+        },
+        {
+          "elementId": "wp-1",
+          "x": 40,
+          "y": 300
+        },
+        {
+          "elementId": "wp-2",
+          "x": 280,
+          "y": 300
+        },
+        {
+          "elementId": "wp-3",
+          "x": 520,
+          "y": 300
+        },
+        {
+          "elementId": "dl-1",
+          "x": 40,
+          "y": 430
+        },
+        {
+          "elementId": "dl-2",
+          "x": 280,
+          "y": 430
+        },
+        {
+          "elementId": "dl-3",
+          "x": 520,
+          "y": 430
+        }
+      ],
+      "viewEdges": [
+        {
+          "relationId": "rel-34"
+        },
+        {
+          "relationId": "rel-35"
+        },
+        {
+          "relationId": "rel-36"
+        },
+        {
+          "relationId": "rel-37"
+        },
+        {
+          "relationId": "rel-38"
+        },
+        {
+          "relationId": "rel-39"
+        },
+        {
+          "relationId": "rel-40"
+        },
+        {
+          "relationId": "rel-41"
+        },
+        {
+          "relationId": "rel-42"
+        },
+        {
+          "relationId": "rel-43"
+        },
+        {
+          "relationId": "rel-44"
+        },
+        {
+          "relationId": "rel-45"
+        }
+      ]
+    }
+  ]
+}

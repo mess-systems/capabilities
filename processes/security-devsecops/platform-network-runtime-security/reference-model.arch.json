@@ -1,0 +1,934 @@
+{
+  "$schema": "https://mess.systems/schemas/linked-workspace/archjson/1.json",
+  "name": "M-RUNTIME-SEC Безопасность платформ, сетей и среды исполнения: типовое решение",
+  "elements": [
+    {
+      "id": "stk-plat",
+      "type": "STAKEHOLDER",
+      "name": "Платформенная команда"
+    },
+    {
+      "id": "stk-sec",
+      "type": "STAKEHOLDER",
+      "name": "Безопасность"
+    },
+    {
+      "id": "drv-flat",
+      "type": "DRIVER",
+      "name": "Плоская сеть позволяет злоумышленнику свободно перемещаться между сервисами"
+    },
+    {
+      "id": "drv-cfg",
+      "type": "DRIVER",
+      "name": "Контейнеры с избыточными привилегиями дают выход на хост"
+    },
+    {
+      "id": "asm-rt",
+      "type": "ASSESSMENT",
+      "name": "Охват hardening и сетевой сегментацией"
+    },
+    {
+      "id": "goal-seg",
+      "type": "GOAL",
+      "name": "Сеть сегментирована по принципу явного разрешения нужных потоков"
+    },
+    {
+      "id": "goal-hard",
+      "type": "GOAL",
+      "name": "Узлы и контейнеры работают с минимальными привилегиями и защитой runtime"
+    },
+    {
+      "id": "out-net",
+      "type": "OUTCOME",
+      "name": "Покрытие сетевыми политиками"
+    },
+    {
+      "id": "out-hard",
+      "type": "OUTCOME",
+      "name": "Соответствие профилям укрепления"
+    },
+    {
+      "id": "prn-deny",
+      "type": "PRINCIPLE",
+      "name": "Любое сетевое взаимодействие и привилегия запрещены, пока явно не разрешены"
+    },
+    {
+      "id": "prn-min",
+      "type": "PRINCIPLE",
+      "name": "Минимальная поверхность атаки в образе и среде исполнения"
+    },
+    {
+      "id": "req-seg",
+      "type": "REQUIREMENT",
+      "name": "Сетевая сегментация deny-by-default",
+      "properties": {
+        "requirementId": "T-NET-001"
+      }
+    },
+    {
+      "id": "req-mtls",
+      "type": "REQUIREMENT",
+      "name": "Шифрование и mTLS между сервисами",
+      "properties": {
+        "requirementId": "T-NET-002"
+      }
+    },
+    {
+      "id": "req-hard",
+      "type": "REQUIREMENT",
+      "name": "Укрепление ОС, кластеров и контейнеров",
+      "properties": {
+        "requirementId": "T-SEC-017"
+      }
+    },
+    {
+      "id": "req-rt",
+      "type": "REQUIREMENT",
+      "name": "Обнаружение аномалий в runtime",
+      "properties": {
+        "requirementId": "T-SEC-018"
+      }
+    },
+    {
+      "id": "req-edge",
+      "type": "REQUIREMENT",
+      "name": "Защита периметра и отказоустойчивость",
+      "properties": {
+        "requirementId": "T-SEC-019"
+      }
+    },
+    {
+      "id": "req-egress",
+      "type": "REQUIREMENT",
+      "name": "Ограничение выхода сред агентов",
+      "properties": {
+        "requirementId": "T-ADLC-001"
+      }
+    },
+    {
+      "id": "req-nodock",
+      "type": "REQUIREMENT",
+      "name": "Запрет управления контейнерами хоста",
+      "properties": {
+        "requirementId": "T-ADLC-002",
+        "requirementKind": "constraint"
+      }
+    },
+    {
+      "id": "role-platsec",
+      "type": "ROLE",
+      "name": "Инженер безопасности платформы"
+    },
+    {
+      "id": "proc-rt",
+      "type": "PROCESS",
+      "name": "Укрепление и защита среды исполнения"
+    },
+    {
+      "id": "app-cni",
+      "type": "APPLICATION_COMPONENT",
+      "name": "Сетевая плоскость / Service Mesh"
+    },
+    {
+      "id": "app-edr",
+      "type": "APPLICATION_COMPONENT",
+      "name": "Агенты runtime-защиты (EDR/eBPF)"
+    },
+    {
+      "id": "app-waf",
+      "type": "APPLICATION_COMPONENT",
+      "name": "Шлюз периметра и WAF"
+    },
+    {
+      "id": "node-prod",
+      "type": "NODE",
+      "name": "Укреплённые продуктивные узлы"
+    },
+    {
+      "id": "svc-rt",
+      "type": "SERVICE",
+      "name": "Сервис защиты среды исполнения"
+    },
+    {
+      "id": "sys-app-pod",
+      "type": "NODE",
+      "name": "Типовой продуктовый сервис"
+    },
+    {
+      "id": "grp-runtime-workloads",
+      "type": "GROUPING",
+      "name": "Продуктивные рабочие нагрузки",
+      "properties": {
+        "groupingId": "runtime-workloads"
+      },
+      "memberIds": [
+        "sys-app-pod"
+      ]
+    },
+    {
+      "id": "pl-0",
+      "type": "PLATEAU",
+      "name": "PL-0 «Плоская сеть и root»"
+    },
+    {
+      "id": "asm-gap-1",
+      "type": "ASSESSMENT",
+      "name": "ASM-1: нет сегментации и профилей укрепления"
+    },
+    {
+      "id": "wp-1",
+      "type": "WORK_PACKAGE",
+      "name": "WP-1 Базовый hardening и сетевые политики"
+    },
+    {
+      "id": "dl-1",
+      "type": "DELIVERABLE",
+      "name": "DL-1 Deny-by-default политики и запрет root-контейнеров"
+    },
+    {
+      "id": "pl-1",
+      "type": "PLATEAU",
+      "name": "PL-1 «Укреплённые среды»"
+    },
+    {
+      "id": "asm-gap-2",
+      "type": "ASSESSMENT",
+      "name": "ASM-2: нет runtime-контроля и защиты периметра"
+    },
+    {
+      "id": "wp-2",
+      "type": "WORK_PACKAGE",
+      "name": "WP-2 Runtime-сенсоры и WAF"
+    },
+    {
+      "id": "dl-2",
+      "type": "DELIVERABLE",
+      "name": "DL-2 Поток событий eBPF/EDR в SIEM и лимиты на входе"
+    },
+    {
+      "id": "pl-2",
+      "type": "PLATEAU",
+      "name": "PL-2 «Наблюдаемый runtime»"
+    },
+    {
+      "id": "asm-gap-3",
+      "type": "ASSESSMENT",
+      "name": "ASM-3: внутренний трафик не использует mTLS"
+    },
+    {
+      "id": "wp-3",
+      "type": "WORK_PACKAGE",
+      "name": "WP-3 Service Mesh и mTLS"
+    },
+    {
+      "id": "dl-3",
+      "type": "DELIVERABLE",
+      "name": "DL-3 Взаимная аутентификация сервисов и ротация сертификатов"
+    },
+    {
+      "id": "pl-3",
+      "type": "PLATEAU",
+      "name": "PL-3 «Глубокоэшелонированная платформа»"
+    }
+  ],
+  "relations": [
+    {
+      "id": "rel-1",
+      "type": "ASSOCIATION",
+      "source": "stk-plat",
+      "target": "drv-flat"
+    },
+    {
+      "id": "rel-2",
+      "type": "ASSOCIATION",
+      "source": "stk-sec",
+      "target": "drv-cfg"
+    },
+    {
+      "id": "rel-3",
+      "type": "ASSOCIATION",
+      "source": "drv-flat",
+      "target": "asm-rt"
+    },
+    {
+      "id": "rel-4",
+      "type": "ASSOCIATION",
+      "source": "drv-cfg",
+      "target": "asm-rt"
+    },
+    {
+      "id": "rel-5",
+      "type": "INFLUENCE",
+      "source": "asm-rt",
+      "target": "goal-seg"
+    },
+    {
+      "id": "rel-6",
+      "type": "INFLUENCE",
+      "source": "asm-rt",
+      "target": "goal-hard"
+    },
+    {
+      "id": "rel-7",
+      "type": "REALIZATION",
+      "source": "out-net",
+      "target": "goal-seg"
+    },
+    {
+      "id": "rel-8",
+      "type": "REALIZATION",
+      "source": "out-hard",
+      "target": "goal-hard"
+    },
+    {
+      "id": "rel-9",
+      "type": "INFLUENCE",
+      "source": "prn-deny",
+      "target": "goal-seg"
+    },
+    {
+      "id": "rel-10",
+      "type": "INFLUENCE",
+      "source": "prn-min",
+      "target": "goal-hard"
+    },
+    {
+      "id": "rel-11",
+      "type": "REALIZATION",
+      "source": "req-seg",
+      "target": "goal-seg"
+    },
+    {
+      "id": "rel-12",
+      "type": "REALIZATION",
+      "source": "req-mtls",
+      "target": "goal-hard"
+    },
+    {
+      "id": "rel-13",
+      "type": "REALIZATION",
+      "source": "req-hard",
+      "target": "goal-seg"
+    },
+    {
+      "id": "rel-14",
+      "type": "REALIZATION",
+      "source": "req-rt",
+      "target": "goal-hard"
+    },
+    {
+      "id": "rel-15",
+      "type": "REALIZATION",
+      "source": "req-edge",
+      "target": "goal-seg"
+    },
+    {
+      "id": "rel-16",
+      "type": "REALIZATION",
+      "source": "req-egress",
+      "target": "goal-hard"
+    },
+    {
+      "id": "rel-17",
+      "type": "REALIZATION",
+      "source": "req-nodock",
+      "target": "goal-seg"
+    },
+    {
+      "id": "rel-18",
+      "type": "ASSIGNMENT",
+      "source": "role-platsec",
+      "target": "proc-rt"
+    },
+    {
+      "id": "rel-19",
+      "type": "REALIZATION",
+      "source": "proc-rt",
+      "target": "svc-rt"
+    },
+    {
+      "id": "rel-20",
+      "type": "SERVING",
+      "source": "app-cni",
+      "target": "node-prod"
+    },
+    {
+      "id": "rel-21",
+      "type": "SERVING",
+      "source": "app-edr",
+      "target": "node-prod"
+    },
+    {
+      "id": "rel-22",
+      "type": "FLOW",
+      "source": "app-waf",
+      "target": "app-cni"
+    },
+    {
+      "id": "rel-23",
+      "type": "FLOW",
+      "source": "app-edr",
+      "target": "proc-rt"
+    },
+    {
+      "id": "rel-24",
+      "type": "REALIZATION",
+      "source": "app-cni",
+      "target": "req-seg"
+    },
+    {
+      "id": "rel-25",
+      "type": "REALIZATION",
+      "source": "app-cni",
+      "target": "req-mtls"
+    },
+    {
+      "id": "rel-26",
+      "type": "REALIZATION",
+      "source": "node-prod",
+      "target": "req-hard"
+    },
+    {
+      "id": "rel-27",
+      "type": "REALIZATION",
+      "source": "app-edr",
+      "target": "req-rt"
+    },
+    {
+      "id": "rel-28",
+      "type": "REALIZATION",
+      "source": "app-waf",
+      "target": "req-edge"
+    },
+    {
+      "id": "rel-29",
+      "type": "REALIZATION",
+      "source": "app-cni",
+      "target": "req-egress"
+    },
+    {
+      "id": "rel-30",
+      "type": "REALIZATION",
+      "source": "node-prod",
+      "target": "req-nodock"
+    },
+    {
+      "id": "rel-31",
+      "type": "AGGREGATION",
+      "source": "grp-runtime-workloads",
+      "target": "req-seg",
+      "properties": {
+        "module": "M-RUNTIME-SEC"
+      }
+    },
+    {
+      "id": "rel-32",
+      "type": "AGGREGATION",
+      "source": "grp-runtime-workloads",
+      "target": "req-hard",
+      "properties": {
+        "module": "M-RUNTIME-SEC"
+      }
+    },
+    {
+      "id": "rel-33",
+      "type": "AGGREGATION",
+      "source": "grp-runtime-workloads",
+      "target": "req-rt",
+      "properties": {
+        "module": "M-RUNTIME-SEC"
+      }
+    },
+    {
+      "id": "rel-34",
+      "type": "ASSOCIATION",
+      "source": "asm-gap-1",
+      "target": "pl-0"
+    },
+    {
+      "id": "rel-35",
+      "type": "ASSOCIATION",
+      "source": "asm-gap-1",
+      "target": "pl-1"
+    },
+    {
+      "id": "rel-36",
+      "type": "REALIZATION",
+      "source": "wp-1",
+      "target": "dl-1"
+    },
+    {
+      "id": "rel-37",
+      "type": "REALIZATION",
+      "source": "wp-1",
+      "target": "pl-1"
+    },
+    {
+      "id": "rel-38",
+      "type": "ASSOCIATION",
+      "source": "asm-gap-2",
+      "target": "pl-1"
+    },
+    {
+      "id": "rel-39",
+      "type": "ASSOCIATION",
+      "source": "asm-gap-2",
+      "target": "pl-2"
+    },
+    {
+      "id": "rel-40",
+      "type": "REALIZATION",
+      "source": "wp-2",
+      "target": "dl-2"
+    },
+    {
+      "id": "rel-41",
+      "type": "REALIZATION",
+      "source": "wp-2",
+      "target": "pl-2"
+    },
+    {
+      "id": "rel-42",
+      "type": "ASSOCIATION",
+      "source": "asm-gap-3",
+      "target": "pl-2"
+    },
+    {
+      "id": "rel-43",
+      "type": "ASSOCIATION",
+      "source": "asm-gap-3",
+      "target": "pl-3"
+    },
+    {
+      "id": "rel-44",
+      "type": "REALIZATION",
+      "source": "wp-3",
+      "target": "dl-3"
+    },
+    {
+      "id": "rel-45",
+      "type": "REALIZATION",
+      "source": "wp-3",
+      "target": "pl-3"
+    }
+  ],
+  "views": [
+    {
+      "id": "motivation",
+      "name": "Мотивация",
+      "viewNodes": [
+        {
+          "elementId": "stk-plat",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "elementId": "stk-sec",
+          "x": 280,
+          "y": 40
+        },
+        {
+          "elementId": "drv-flat",
+          "x": 40,
+          "y": 170
+        },
+        {
+          "elementId": "drv-cfg",
+          "x": 280,
+          "y": 170
+        },
+        {
+          "elementId": "asm-rt",
+          "x": 40,
+          "y": 300
+        },
+        {
+          "elementId": "goal-seg",
+          "x": 40,
+          "y": 430
+        },
+        {
+          "elementId": "goal-hard",
+          "x": 280,
+          "y": 430
+        },
+        {
+          "elementId": "out-net",
+          "x": 40,
+          "y": 560
+        },
+        {
+          "elementId": "out-hard",
+          "x": 280,
+          "y": 560
+        },
+        {
+          "elementId": "prn-deny",
+          "x": 520,
+          "y": 560
+        },
+        {
+          "elementId": "prn-min",
+          "x": 760,
+          "y": 560
+        },
+        {
+          "elementId": "req-seg",
+          "x": 40,
+          "y": 690
+        },
+        {
+          "elementId": "req-mtls",
+          "x": 280,
+          "y": 690
+        },
+        {
+          "elementId": "req-hard",
+          "x": 520,
+          "y": 690
+        },
+        {
+          "elementId": "req-rt",
+          "x": 760,
+          "y": 690
+        },
+        {
+          "elementId": "req-edge",
+          "x": 1000,
+          "y": 690
+        },
+        {
+          "elementId": "req-egress",
+          "x": 1240,
+          "y": 690
+        },
+        {
+          "elementId": "req-nodock",
+          "x": 40,
+          "y": 820
+        }
+      ],
+      "viewEdges": [
+        {
+          "relationId": "rel-1"
+        },
+        {
+          "relationId": "rel-2"
+        },
+        {
+          "relationId": "rel-3"
+        },
+        {
+          "relationId": "rel-4"
+        },
+        {
+          "relationId": "rel-5"
+        },
+        {
+          "relationId": "rel-6"
+        },
+        {
+          "relationId": "rel-7"
+        },
+        {
+          "relationId": "rel-8"
+        },
+        {
+          "relationId": "rel-9"
+        },
+        {
+          "relationId": "rel-10"
+        },
+        {
+          "relationId": "rel-11"
+        },
+        {
+          "relationId": "rel-12"
+        },
+        {
+          "relationId": "rel-13"
+        },
+        {
+          "relationId": "rel-14"
+        },
+        {
+          "relationId": "rel-15"
+        },
+        {
+          "relationId": "rel-16"
+        },
+        {
+          "relationId": "rel-17"
+        }
+      ]
+    },
+    {
+      "id": "solution",
+      "name": "Типовое решение",
+      "viewNodes": [
+        {
+          "elementId": "role-platsec",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "elementId": "proc-rt",
+          "x": 40,
+          "y": 170
+        },
+        {
+          "elementId": "svc-rt",
+          "x": 280,
+          "y": 170
+        },
+        {
+          "elementId": "app-cni",
+          "x": 40,
+          "y": 300
+        },
+        {
+          "elementId": "app-edr",
+          "x": 280,
+          "y": 300
+        },
+        {
+          "elementId": "app-waf",
+          "x": 520,
+          "y": 300
+        },
+        {
+          "elementId": "node-prod",
+          "x": 760,
+          "y": 300
+        },
+        {
+          "elementId": "req-seg",
+          "x": 40,
+          "y": 560
+        },
+        {
+          "elementId": "req-mtls",
+          "x": 280,
+          "y": 560
+        },
+        {
+          "elementId": "req-hard",
+          "x": 520,
+          "y": 560
+        },
+        {
+          "elementId": "req-rt",
+          "x": 760,
+          "y": 560
+        },
+        {
+          "elementId": "req-edge",
+          "x": 1000,
+          "y": 560
+        },
+        {
+          "elementId": "req-egress",
+          "x": 1240,
+          "y": 560
+        },
+        {
+          "elementId": "req-nodock",
+          "x": 40,
+          "y": 690
+        }
+      ],
+      "viewEdges": [
+        {
+          "relationId": "rel-18"
+        },
+        {
+          "relationId": "rel-19"
+        },
+        {
+          "relationId": "rel-20"
+        },
+        {
+          "relationId": "rel-21"
+        },
+        {
+          "relationId": "rel-22"
+        },
+        {
+          "relationId": "rel-23"
+        },
+        {
+          "relationId": "rel-24"
+        },
+        {
+          "relationId": "rel-25"
+        },
+        {
+          "relationId": "rel-26"
+        },
+        {
+          "relationId": "rel-27"
+        },
+        {
+          "relationId": "rel-28"
+        },
+        {
+          "relationId": "rel-29"
+        },
+        {
+          "relationId": "rel-30"
+        }
+      ]
+    },
+    {
+      "id": "groupings",
+      "name": "Группировки и требования",
+      "viewNodes": [
+        {
+          "elementId": "grp-runtime-workloads",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "elementId": "sys-app-pod",
+          "x": 40,
+          "y": 170
+        },
+        {
+          "elementId": "req-seg",
+          "x": 40,
+          "y": 300
+        },
+        {
+          "elementId": "req-hard",
+          "x": 280,
+          "y": 300
+        },
+        {
+          "elementId": "req-rt",
+          "x": 520,
+          "y": 300
+        }
+      ],
+      "viewEdges": [
+        {
+          "relationId": "rel-31"
+        },
+        {
+          "relationId": "rel-32"
+        },
+        {
+          "relationId": "rel-33"
+        }
+      ]
+    },
+    {
+      "id": "roadmap",
+      "name": "Дорожная карта",
+      "viewNodes": [
+        {
+          "elementId": "pl-0",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "elementId": "pl-1",
+          "x": 280,
+          "y": 40
+        },
+        {
+          "elementId": "pl-2",
+          "x": 520,
+          "y": 40
+        },
+        {
+          "elementId": "pl-3",
+          "x": 760,
+          "y": 40
+        },
+        {
+          "elementId": "asm-gap-1",
+          "x": 40,
+          "y": 170
+        },
+        {
+          "elementId": "asm-gap-2",
+          "x": 280,
+          "y": 170
+        },
+        {
+          "elementId": "asm-gap-3",
+          "x": 520,
+          "y": 170
+        },
+        {
+          "elementId": "wp-1",
+          "x": 40,
+          "y": 300
+        },
+        {
+          "elementId": "wp-2",
+          "x": 280,
+          "y": 300
+        },
+        {
+          "elementId": "wp-3",
+          "x": 520,
+          "y": 300
+        },
+        {
+          "elementId": "dl-1",
+          "x": 40,
+          "y": 430
+        },
+        {
+          "elementId": "dl-2",
+          "x": 280,
+          "y": 430
+        },
+        {
+          "elementId": "dl-3",
+          "x": 520,
+          "y": 430
+        }
+      ],
+      "viewEdges": [
+        {
+          "relationId": "rel-34"
+        },
+        {
+          "relationId": "rel-35"
+        },
+        {
+          "relationId": "rel-36"
+        },
+        {
+          "relationId": "rel-37"
+        },
+        {
+          "relationId": "rel-38"
+        },
+        {
+          "relationId": "rel-39"
+        },
+        {
+          "relationId": "rel-40"
+        },
+        {
+          "relationId": "rel-41"
+        },
+        {
+          "relationId": "rel-42"
+        },
+        {
+          "relationId": "rel-43"
+        },
+        {
+          "relationId": "rel-44"
+        },
+        {
+          "relationId": "rel-45"
+        }
+      ]
+    }
+  ]
+}

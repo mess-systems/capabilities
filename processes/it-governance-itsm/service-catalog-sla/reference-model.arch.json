@@ -1,0 +1,863 @@
+{
+  "$schema": "https://mess.systems/schemas/linked-workspace/archjson/1.json",
+  "name": "M-SERVICE-SLA Каталог услуг, дизайн сервисов и SLA: типовое решение",
+  "elements": [
+    {
+      "id": "stk-cust",
+      "type": "STAKEHOLDER",
+      "name": "Потребители услуг"
+    },
+    {
+      "id": "stk-so",
+      "type": "STAKEHOLDER",
+      "name": "Владельцы услуг"
+    },
+    {
+      "id": "stk-sd",
+      "type": "STAKEHOLDER",
+      "name": "Служба поддержки"
+    },
+    {
+      "id": "drv-expect",
+      "type": "DRIVER",
+      "name": "Ожидания потребителей расходятся с возможностями эксплуатации"
+    },
+    {
+      "id": "drv-hidden",
+      "type": "DRIVER",
+      "name": "Услуги не описаны, непонятно к кому обращаться и в какие сроки"
+    },
+    {
+      "id": "asm-sla",
+      "type": "ASSESSMENT",
+      "name": "Полнота каталога услуг и действующих SLA"
+    },
+    {
+      "id": "goal-cat",
+      "type": "GOAL",
+      "name": "Все рабочие услуги описаны в едином каталоге"
+    },
+    {
+      "id": "goal-sla",
+      "type": "GOAL",
+      "name": "Для критичных услуг согласованы и измеряются SLA и OLA"
+    },
+    {
+      "id": "out-cat",
+      "type": "OUTCOME",
+      "name": "Актуальный каталог услуг"
+    },
+    {
+      "id": "out-sla",
+      "type": "OUTCOME",
+      "name": "Выполнение соглашений"
+    },
+    {
+      "id": "prn-user-lang",
+      "type": "PRINCIPLE",
+      "name": "Описание услуги пишется языком ценности для потребителя"
+    },
+    {
+      "id": "prn-measurable",
+      "type": "PRINCIPLE",
+      "name": "Каждое обязательство SLA должно быть измеряемо автоматически"
+    },
+    {
+      "id": "req-catalog",
+      "type": "REQUIREMENT",
+      "name": "Единый каталог услуг с владельцами",
+      "properties": {
+        "requirementId": "T-ITSM-001"
+      }
+    },
+    {
+      "id": "req-sla",
+      "type": "REQUIREMENT",
+      "name": "Измеримые соглашения SLA",
+      "properties": {
+        "requirementId": "T-ITSM-002"
+      }
+    },
+    {
+      "id": "req-design",
+      "type": "REQUIREMENT",
+      "name": "Проектирование услуги до запуска",
+      "properties": {
+        "requirementId": "T-ITSM-003"
+      }
+    },
+    {
+      "id": "req-metrics",
+      "type": "REQUIREMENT",
+      "name": "Метрики работы для контроля SLA",
+      "properties": {
+        "requirementId": "T-OBS-001"
+      }
+    },
+    {
+      "id": "role-so",
+      "type": "ROLE",
+      "name": "Владелец услуги"
+    },
+    {
+      "id": "role-rel",
+      "type": "ROLE",
+      "name": "Менеджер по взаимоотношениям"
+    },
+    {
+      "id": "proc-cat",
+      "type": "PROCESS",
+      "name": "Ведение каталога и дизайн услуг"
+    },
+    {
+      "id": "proc-slm",
+      "type": "PROCESS",
+      "name": "Управление уровнем обслуживания"
+    },
+    {
+      "id": "app-portal",
+      "type": "APPLICATION_COMPONENT",
+      "name": "Портал каталога услуг"
+    },
+    {
+      "id": "do-catalog",
+      "type": "DATA_OBJECT",
+      "name": "Каталог услуг"
+    },
+    {
+      "id": "do-sla",
+      "type": "DATA_OBJECT",
+      "name": "Соглашения SLA и отчёты"
+    },
+    {
+      "id": "svc-slm",
+      "type": "SERVICE",
+      "name": "Сервис согласования и контроля SLA"
+    },
+    {
+      "id": "sys-portal-svc",
+      "type": "APPLICATION_COMPONENT",
+      "name": "Корпоративный портал самообслуживания"
+    },
+    {
+      "id": "grp-customer-facing-services",
+      "type": "GROUPING",
+      "name": "Услуги для потребителей",
+      "properties": {
+        "groupingId": "customer-facing-services"
+      },
+      "memberIds": [
+        "sys-portal-svc"
+      ]
+    },
+    {
+      "id": "pl-0",
+      "type": "PLATEAU",
+      "name": "PL-0 «Неформальные услуги»"
+    },
+    {
+      "id": "asm-gap-1",
+      "type": "ASSESSMENT",
+      "name": "ASM-1: нет каталога и владельцев"
+    },
+    {
+      "id": "wp-1",
+      "type": "WORK_PACKAGE",
+      "name": "WP-1 Каталог критичных услуг"
+    },
+    {
+      "id": "dl-1",
+      "type": "DELIVERABLE",
+      "name": "DL-1 Опубликованный каталог с владельцами"
+    },
+    {
+      "id": "pl-1",
+      "type": "PLATEAU",
+      "name": "PL-1 «Описанный каталог»"
+    },
+    {
+      "id": "asm-gap-2",
+      "type": "ASSESSMENT",
+      "name": "ASM-2: нет измеряемых SLA"
+    },
+    {
+      "id": "wp-2",
+      "type": "WORK_PACKAGE",
+      "name": "WP-2 Внедрение SLA и телеметрии"
+    },
+    {
+      "id": "dl-2",
+      "type": "DELIVERABLE",
+      "name": "DL-2 Согласованные SLA и дашборды"
+    },
+    {
+      "id": "pl-2",
+      "type": "PLATEAU",
+      "name": "PL-2 «Управляемый уровень услуг»"
+    },
+    {
+      "id": "asm-gap-3",
+      "type": "ASSESSMENT",
+      "name": "ASM-3: нет обязательного дизайна новых услуг"
+    },
+    {
+      "id": "wp-3",
+      "type": "WORK_PACKAGE",
+      "name": "WP-3 Контроль готовности дизайна услуг"
+    },
+    {
+      "id": "dl-3",
+      "type": "DELIVERABLE",
+      "name": "DL-3 Чек-лист и приёмка новых услуг"
+    },
+    {
+      "id": "pl-3",
+      "type": "PLATEAU",
+      "name": "PL-3 «Зрелое управление услугами»"
+    }
+  ],
+  "relations": [
+    {
+      "id": "rel-1",
+      "type": "ASSOCIATION",
+      "source": "stk-cust",
+      "target": "drv-expect"
+    },
+    {
+      "id": "rel-2",
+      "type": "ASSOCIATION",
+      "source": "stk-so",
+      "target": "drv-hidden"
+    },
+    {
+      "id": "rel-3",
+      "type": "ASSOCIATION",
+      "source": "stk-sd",
+      "target": "drv-expect"
+    },
+    {
+      "id": "rel-4",
+      "type": "ASSOCIATION",
+      "source": "drv-expect",
+      "target": "asm-sla"
+    },
+    {
+      "id": "rel-5",
+      "type": "ASSOCIATION",
+      "source": "drv-hidden",
+      "target": "asm-sla"
+    },
+    {
+      "id": "rel-6",
+      "type": "INFLUENCE",
+      "source": "asm-sla",
+      "target": "goal-cat"
+    },
+    {
+      "id": "rel-7",
+      "type": "INFLUENCE",
+      "source": "asm-sla",
+      "target": "goal-sla"
+    },
+    {
+      "id": "rel-8",
+      "type": "REALIZATION",
+      "source": "out-cat",
+      "target": "goal-cat"
+    },
+    {
+      "id": "rel-9",
+      "type": "REALIZATION",
+      "source": "out-sla",
+      "target": "goal-sla"
+    },
+    {
+      "id": "rel-10",
+      "type": "INFLUENCE",
+      "source": "prn-user-lang",
+      "target": "goal-cat"
+    },
+    {
+      "id": "rel-11",
+      "type": "INFLUENCE",
+      "source": "prn-measurable",
+      "target": "goal-sla"
+    },
+    {
+      "id": "rel-12",
+      "type": "REALIZATION",
+      "source": "req-catalog",
+      "target": "goal-cat"
+    },
+    {
+      "id": "rel-13",
+      "type": "REALIZATION",
+      "source": "req-sla",
+      "target": "goal-sla"
+    },
+    {
+      "id": "rel-14",
+      "type": "REALIZATION",
+      "source": "req-design",
+      "target": "goal-cat"
+    },
+    {
+      "id": "rel-15",
+      "type": "REALIZATION",
+      "source": "req-metrics",
+      "target": "goal-sla"
+    },
+    {
+      "id": "rel-16",
+      "type": "ASSIGNMENT",
+      "source": "role-so",
+      "target": "proc-cat"
+    },
+    {
+      "id": "rel-17",
+      "type": "ASSIGNMENT",
+      "source": "role-rel",
+      "target": "proc-slm"
+    },
+    {
+      "id": "rel-18",
+      "type": "REALIZATION",
+      "source": "proc-slm",
+      "target": "svc-slm"
+    },
+    {
+      "id": "rel-19",
+      "type": "SERVING",
+      "source": "app-portal",
+      "target": "proc-cat"
+    },
+    {
+      "id": "rel-20",
+      "type": "ACCESS",
+      "source": "proc-cat",
+      "target": "do-catalog"
+    },
+    {
+      "id": "rel-21",
+      "type": "ACCESS",
+      "source": "proc-slm",
+      "target": "do-sla"
+    },
+    {
+      "id": "rel-22",
+      "type": "TRIGGERING",
+      "source": "proc-cat",
+      "target": "proc-slm"
+    },
+    {
+      "id": "rel-23",
+      "type": "REALIZATION",
+      "source": "app-portal",
+      "target": "req-catalog"
+    },
+    {
+      "id": "rel-24",
+      "type": "REALIZATION",
+      "source": "proc-slm",
+      "target": "req-sla"
+    },
+    {
+      "id": "rel-25",
+      "type": "REALIZATION",
+      "source": "proc-cat",
+      "target": "req-design"
+    },
+    {
+      "id": "rel-26",
+      "type": "REALIZATION",
+      "source": "do-sla",
+      "target": "req-metrics"
+    },
+    {
+      "id": "rel-27",
+      "type": "AGGREGATION",
+      "source": "grp-customer-facing-services",
+      "target": "req-catalog",
+      "properties": {
+        "module": "M-SERVICE-SLA"
+      }
+    },
+    {
+      "id": "rel-28",
+      "type": "AGGREGATION",
+      "source": "grp-customer-facing-services",
+      "target": "req-sla",
+      "properties": {
+        "module": "M-SERVICE-SLA"
+      }
+    },
+    {
+      "id": "rel-29",
+      "type": "AGGREGATION",
+      "source": "grp-customer-facing-services",
+      "target": "req-design",
+      "properties": {
+        "module": "M-SERVICE-SLA"
+      }
+    },
+    {
+      "id": "rel-30",
+      "type": "ASSOCIATION",
+      "source": "asm-gap-1",
+      "target": "pl-0"
+    },
+    {
+      "id": "rel-31",
+      "type": "ASSOCIATION",
+      "source": "asm-gap-1",
+      "target": "pl-1"
+    },
+    {
+      "id": "rel-32",
+      "type": "REALIZATION",
+      "source": "wp-1",
+      "target": "dl-1"
+    },
+    {
+      "id": "rel-33",
+      "type": "REALIZATION",
+      "source": "wp-1",
+      "target": "pl-1"
+    },
+    {
+      "id": "rel-34",
+      "type": "ASSOCIATION",
+      "source": "asm-gap-2",
+      "target": "pl-1"
+    },
+    {
+      "id": "rel-35",
+      "type": "ASSOCIATION",
+      "source": "asm-gap-2",
+      "target": "pl-2"
+    },
+    {
+      "id": "rel-36",
+      "type": "REALIZATION",
+      "source": "wp-2",
+      "target": "dl-2"
+    },
+    {
+      "id": "rel-37",
+      "type": "REALIZATION",
+      "source": "wp-2",
+      "target": "pl-2"
+    },
+    {
+      "id": "rel-38",
+      "type": "ASSOCIATION",
+      "source": "asm-gap-3",
+      "target": "pl-2"
+    },
+    {
+      "id": "rel-39",
+      "type": "ASSOCIATION",
+      "source": "asm-gap-3",
+      "target": "pl-3"
+    },
+    {
+      "id": "rel-40",
+      "type": "REALIZATION",
+      "source": "wp-3",
+      "target": "dl-3"
+    },
+    {
+      "id": "rel-41",
+      "type": "REALIZATION",
+      "source": "wp-3",
+      "target": "pl-3"
+    }
+  ],
+  "views": [
+    {
+      "id": "motivation",
+      "name": "Мотивация",
+      "viewNodes": [
+        {
+          "elementId": "stk-cust",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "elementId": "stk-so",
+          "x": 280,
+          "y": 40
+        },
+        {
+          "elementId": "stk-sd",
+          "x": 520,
+          "y": 40
+        },
+        {
+          "elementId": "drv-expect",
+          "x": 40,
+          "y": 170
+        },
+        {
+          "elementId": "drv-hidden",
+          "x": 280,
+          "y": 170
+        },
+        {
+          "elementId": "asm-sla",
+          "x": 40,
+          "y": 300
+        },
+        {
+          "elementId": "goal-cat",
+          "x": 40,
+          "y": 430
+        },
+        {
+          "elementId": "goal-sla",
+          "x": 280,
+          "y": 430
+        },
+        {
+          "elementId": "out-cat",
+          "x": 40,
+          "y": 560
+        },
+        {
+          "elementId": "out-sla",
+          "x": 280,
+          "y": 560
+        },
+        {
+          "elementId": "prn-user-lang",
+          "x": 520,
+          "y": 560
+        },
+        {
+          "elementId": "prn-measurable",
+          "x": 760,
+          "y": 560
+        },
+        {
+          "elementId": "req-catalog",
+          "x": 40,
+          "y": 690
+        },
+        {
+          "elementId": "req-sla",
+          "x": 280,
+          "y": 690
+        },
+        {
+          "elementId": "req-design",
+          "x": 520,
+          "y": 690
+        },
+        {
+          "elementId": "req-metrics",
+          "x": 760,
+          "y": 690
+        }
+      ],
+      "viewEdges": [
+        {
+          "relationId": "rel-1"
+        },
+        {
+          "relationId": "rel-2"
+        },
+        {
+          "relationId": "rel-3"
+        },
+        {
+          "relationId": "rel-4"
+        },
+        {
+          "relationId": "rel-5"
+        },
+        {
+          "relationId": "rel-6"
+        },
+        {
+          "relationId": "rel-7"
+        },
+        {
+          "relationId": "rel-8"
+        },
+        {
+          "relationId": "rel-9"
+        },
+        {
+          "relationId": "rel-10"
+        },
+        {
+          "relationId": "rel-11"
+        },
+        {
+          "relationId": "rel-12"
+        },
+        {
+          "relationId": "rel-13"
+        },
+        {
+          "relationId": "rel-14"
+        },
+        {
+          "relationId": "rel-15"
+        }
+      ]
+    },
+    {
+      "id": "solution",
+      "name": "Типовое решение",
+      "viewNodes": [
+        {
+          "elementId": "role-so",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "elementId": "role-rel",
+          "x": 280,
+          "y": 40
+        },
+        {
+          "elementId": "proc-cat",
+          "x": 40,
+          "y": 170
+        },
+        {
+          "elementId": "proc-slm",
+          "x": 280,
+          "y": 170
+        },
+        {
+          "elementId": "svc-slm",
+          "x": 520,
+          "y": 170
+        },
+        {
+          "elementId": "app-portal",
+          "x": 40,
+          "y": 300
+        },
+        {
+          "elementId": "do-catalog",
+          "x": 40,
+          "y": 430
+        },
+        {
+          "elementId": "do-sla",
+          "x": 280,
+          "y": 430
+        },
+        {
+          "elementId": "req-catalog",
+          "x": 40,
+          "y": 560
+        },
+        {
+          "elementId": "req-sla",
+          "x": 280,
+          "y": 560
+        },
+        {
+          "elementId": "req-design",
+          "x": 520,
+          "y": 560
+        },
+        {
+          "elementId": "req-metrics",
+          "x": 760,
+          "y": 560
+        }
+      ],
+      "viewEdges": [
+        {
+          "relationId": "rel-16"
+        },
+        {
+          "relationId": "rel-17"
+        },
+        {
+          "relationId": "rel-18"
+        },
+        {
+          "relationId": "rel-19"
+        },
+        {
+          "relationId": "rel-20"
+        },
+        {
+          "relationId": "rel-21"
+        },
+        {
+          "relationId": "rel-22"
+        },
+        {
+          "relationId": "rel-23"
+        },
+        {
+          "relationId": "rel-24"
+        },
+        {
+          "relationId": "rel-25"
+        },
+        {
+          "relationId": "rel-26"
+        }
+      ]
+    },
+    {
+      "id": "groupings",
+      "name": "Группировки и требования",
+      "viewNodes": [
+        {
+          "elementId": "grp-customer-facing-services",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "elementId": "sys-portal-svc",
+          "x": 40,
+          "y": 170
+        },
+        {
+          "elementId": "req-catalog",
+          "x": 40,
+          "y": 300
+        },
+        {
+          "elementId": "req-sla",
+          "x": 280,
+          "y": 300
+        },
+        {
+          "elementId": "req-design",
+          "x": 520,
+          "y": 300
+        }
+      ],
+      "viewEdges": [
+        {
+          "relationId": "rel-27"
+        },
+        {
+          "relationId": "rel-28"
+        },
+        {
+          "relationId": "rel-29"
+        }
+      ]
+    },
+    {
+      "id": "roadmap",
+      "name": "Дорожная карта",
+      "viewNodes": [
+        {
+          "elementId": "pl-0",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "elementId": "pl-1",
+          "x": 280,
+          "y": 40
+        },
+        {
+          "elementId": "pl-2",
+          "x": 520,
+          "y": 40
+        },
+        {
+          "elementId": "pl-3",
+          "x": 760,
+          "y": 40
+        },
+        {
+          "elementId": "asm-gap-1",
+          "x": 40,
+          "y": 170
+        },
+        {
+          "elementId": "asm-gap-2",
+          "x": 280,
+          "y": 170
+        },
+        {
+          "elementId": "asm-gap-3",
+          "x": 520,
+          "y": 170
+        },
+        {
+          "elementId": "wp-1",
+          "x": 40,
+          "y": 300
+        },
+        {
+          "elementId": "wp-2",
+          "x": 280,
+          "y": 300
+        },
+        {
+          "elementId": "wp-3",
+          "x": 520,
+          "y": 300
+        },
+        {
+          "elementId": "dl-1",
+          "x": 40,
+          "y": 430
+        },
+        {
+          "elementId": "dl-2",
+          "x": 280,
+          "y": 430
+        },
+        {
+          "elementId": "dl-3",
+          "x": 520,
+          "y": 430
+        }
+      ],
+      "viewEdges": [
+        {
+          "relationId": "rel-30"
+        },
+        {
+          "relationId": "rel-31"
+        },
+        {
+          "relationId": "rel-32"
+        },
+        {
+          "relationId": "rel-33"
+        },
+        {
+          "relationId": "rel-34"
+        },
+        {
+          "relationId": "rel-35"
+        },
+        {
+          "relationId": "rel-36"
+        },
+        {
+          "relationId": "rel-37"
+        },
+        {
+          "relationId": "rel-38"
+        },
+        {
+          "relationId": "rel-39"
+        },
+        {
+          "relationId": "rel-40"
+        },
+        {
+          "relationId": "rel-41"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,844 @@
+{
+  "$schema": "https://mess.systems/schemas/linked-workspace/archjson/1.json",
+  "name": "M-PLATFORM Платформенная инженерия и инфраструктура: типовое решение",
+  "elements": [
+    {
+      "id": "stk-plat",
+      "type": "STAKEHOLDER",
+      "name": "Платформенная команда"
+    },
+    {
+      "id": "stk-dev",
+      "type": "STAKEHOLDER",
+      "name": "Продуктовые команды"
+    },
+    {
+      "id": "stk-sec",
+      "type": "STAKEHOLDER",
+      "name": "Безопасность"
+    },
+    {
+      "id": "drv-snowflake",
+      "type": "DRIVER",
+      "name": "Ручная настройка серверов создаёт невоспроизводимые среды"
+    },
+    {
+      "id": "drv-wait",
+      "type": "DRIVER",
+      "name": "Команды ждут выделения ресурсов неделями"
+    },
+    {
+      "id": "asm-plat",
+      "type": "ASSESSMENT",
+      "name": "Доля инфраструктуры в коде и уровень самообслуживания"
+    },
+    {
+      "id": "goal-iac",
+      "type": "GOAL",
+      "name": "Вся инфраструктура описывается декларативно и хранится в репозитории"
+    },
+    {
+      "id": "goal-golden",
+      "type": "GOAL",
+      "name": "Команды разворачивают типовые сервисы через проверенные шаблоны"
+    },
+    {
+      "id": "out-iac",
+      "type": "OUTCOME",
+      "name": "Покрытие IaC"
+    },
+    {
+      "id": "out-lead",
+      "type": "OUTCOME",
+      "name": "Время выдачи среды"
+    },
+    {
+      "id": "prn-iac",
+      "type": "PRINCIPLE",
+      "name": "Инфраструктура изменяется через репозиторий и ревью, а не вручную на хосте"
+    },
+    {
+      "id": "prn-paved",
+      "type": "PRINCIPLE",
+      "name": "Безопасный путь должен быть самым простым для разработчика"
+    },
+    {
+      "id": "req-iac",
+      "type": "REQUIREMENT",
+      "name": "Декларативная инфраструктура как код",
+      "properties": {
+        "requirementId": "T-INFRA-002"
+      }
+    },
+    {
+      "id": "req-templates",
+      "type": "REQUIREMENT",
+      "name": "Платформенные шаблоны самообслуживания",
+      "properties": {
+        "requirementId": "T-INFRA-003"
+      }
+    },
+    {
+      "id": "req-isolation",
+      "type": "REQUIREMENT",
+      "name": "Изоляция сред разработки, теста и продуктива",
+      "properties": {
+        "requirementId": "T-INFRA-004"
+      }
+    },
+    {
+      "id": "req-ha",
+      "type": "REQUIREMENT",
+      "name": "Отказоустойчивое развёртывание в Kubernetes",
+      "properties": {
+        "requirementId": "T-INFRA-001"
+      }
+    },
+    {
+      "id": "role-pe",
+      "type": "ROLE",
+      "name": "Платформенный инженер"
+    },
+    {
+      "id": "proc-prov",
+      "type": "PROCESS",
+      "name": "Выделение и сопровождение сред"
+    },
+    {
+      "id": "app-iac",
+      "type": "APPLICATION_COMPONENT",
+      "name": "Система оркестрации IaC"
+    },
+    {
+      "id": "app-idp",
+      "type": "APPLICATION_COMPONENT",
+      "name": "Внутренний портал платформы"
+    },
+    {
+      "id": "node-k8s",
+      "type": "NODE",
+      "name": "Кластеры оркестрации контейнеров"
+    },
+    {
+      "id": "do-manifests",
+      "type": "DATA_OBJECT",
+      "name": "Репозиторий манифестов и шаблонов"
+    },
+    {
+      "id": "svc-plat",
+      "type": "SERVICE",
+      "name": "Платформенные среды по запросу"
+    },
+    {
+      "id": "sys-prod-cluster",
+      "type": "NODE",
+      "name": "Продуктивный кластер"
+    },
+    {
+      "id": "grp-platform-environments",
+      "type": "GROUPING",
+      "name": "Среды исполнения платформы",
+      "properties": {
+        "groupingId": "platform-environments"
+      },
+      "memberIds": [
+        "sys-prod-cluster"
+      ]
+    },
+    {
+      "id": "pl-0",
+      "type": "PLATEAU",
+      "name": "PL-0 «Ручная инфраструктура»"
+    },
+    {
+      "id": "asm-gap-1",
+      "type": "ASSESSMENT",
+      "name": "ASM-1: нет IaC и изоляции сред"
+    },
+    {
+      "id": "wp-1",
+      "type": "WORK_PACKAGE",
+      "name": "WP-1 Базовый IaC и изоляция"
+    },
+    {
+      "id": "dl-1",
+      "type": "DELIVERABLE",
+      "name": "DL-1 Репозиторий манифестов и раздельные среды"
+    },
+    {
+      "id": "pl-1",
+      "type": "PLATEAU",
+      "name": "PL-1 «Воспроизводимые среды»"
+    },
+    {
+      "id": "asm-gap-2",
+      "type": "ASSESSMENT",
+      "name": "ASM-2: команды запрашивают ресурсы через заявки"
+    },
+    {
+      "id": "wp-2",
+      "type": "WORK_PACKAGE",
+      "name": "WP-2 Шаблоны и портал самообслуживания"
+    },
+    {
+      "id": "dl-2",
+      "type": "DELIVERABLE",
+      "name": "DL-2 Каталог эталонных шаблонов сервисов"
+    },
+    {
+      "id": "pl-2",
+      "type": "PLATEAU",
+      "name": "PL-2 «Внутренняя платформа»"
+    },
+    {
+      "id": "asm-gap-3",
+      "type": "ASSESSMENT",
+      "name": "ASM-3: нет автопроверки дрейфа и отказоустойчивости"
+    },
+    {
+      "id": "wp-3",
+      "type": "WORK_PACKAGE",
+      "name": "WP-3 Контроль дрейфа и HA"
+    },
+    {
+      "id": "dl-3",
+      "type": "DELIVERABLE",
+      "name": "DL-3 Непрерывная сверка и HA-профили кластеров"
+    },
+    {
+      "id": "pl-3",
+      "type": "PLATEAU",
+      "name": "PL-3 «Зрелая платформа самообслуживания»"
+    }
+  ],
+  "relations": [
+    {
+      "id": "rel-1",
+      "type": "ASSOCIATION",
+      "source": "stk-plat",
+      "target": "drv-snowflake"
+    },
+    {
+      "id": "rel-2",
+      "type": "ASSOCIATION",
+      "source": "stk-dev",
+      "target": "drv-wait"
+    },
+    {
+      "id": "rel-3",
+      "type": "ASSOCIATION",
+      "source": "stk-sec",
+      "target": "drv-snowflake"
+    },
+    {
+      "id": "rel-4",
+      "type": "ASSOCIATION",
+      "source": "drv-snowflake",
+      "target": "asm-plat"
+    },
+    {
+      "id": "rel-5",
+      "type": "ASSOCIATION",
+      "source": "drv-wait",
+      "target": "asm-plat"
+    },
+    {
+      "id": "rel-6",
+      "type": "INFLUENCE",
+      "source": "asm-plat",
+      "target": "goal-iac"
+    },
+    {
+      "id": "rel-7",
+      "type": "INFLUENCE",
+      "source": "asm-plat",
+      "target": "goal-golden"
+    },
+    {
+      "id": "rel-8",
+      "type": "REALIZATION",
+      "source": "out-iac",
+      "target": "goal-iac"
+    },
+    {
+      "id": "rel-9",
+      "type": "REALIZATION",
+      "source": "out-lead",
+      "target": "goal-golden"
+    },
+    {
+      "id": "rel-10",
+      "type": "INFLUENCE",
+      "source": "prn-iac",
+      "target": "goal-iac"
+    },
+    {
+      "id": "rel-11",
+      "type": "INFLUENCE",
+      "source": "prn-paved",
+      "target": "goal-golden"
+    },
+    {
+      "id": "rel-12",
+      "type": "REALIZATION",
+      "source": "req-iac",
+      "target": "goal-iac"
+    },
+    {
+      "id": "rel-13",
+      "type": "REALIZATION",
+      "source": "req-templates",
+      "target": "goal-golden"
+    },
+    {
+      "id": "rel-14",
+      "type": "REALIZATION",
+      "source": "req-isolation",
+      "target": "goal-iac"
+    },
+    {
+      "id": "rel-15",
+      "type": "REALIZATION",
+      "source": "req-ha",
+      "target": "goal-golden"
+    },
+    {
+      "id": "rel-16",
+      "type": "ASSIGNMENT",
+      "source": "role-pe",
+      "target": "proc-prov"
+    },
+    {
+      "id": "rel-17",
+      "type": "REALIZATION",
+      "source": "proc-prov",
+      "target": "svc-plat"
+    },
+    {
+      "id": "rel-18",
+      "type": "SERVING",
+      "source": "app-idp",
+      "target": "proc-prov"
+    },
+    {
+      "id": "rel-19",
+      "type": "SERVING",
+      "source": "app-iac",
+      "target": "node-k8s"
+    },
+    {
+      "id": "rel-20",
+      "type": "ACCESS",
+      "source": "app-iac",
+      "target": "do-manifests"
+    },
+    {
+      "id": "rel-21",
+      "type": "TRIGGERING",
+      "source": "app-idp",
+      "target": "app-iac"
+    },
+    {
+      "id": "rel-22",
+      "type": "REALIZATION",
+      "source": "app-iac",
+      "target": "req-iac"
+    },
+    {
+      "id": "rel-23",
+      "type": "REALIZATION",
+      "source": "app-idp",
+      "target": "req-templates"
+    },
+    {
+      "id": "rel-24",
+      "type": "REALIZATION",
+      "source": "node-k8s",
+      "target": "req-isolation"
+    },
+    {
+      "id": "rel-25",
+      "type": "REALIZATION",
+      "source": "node-k8s",
+      "target": "req-ha"
+    },
+    {
+      "id": "rel-26",
+      "type": "AGGREGATION",
+      "source": "grp-platform-environments",
+      "target": "req-ha",
+      "properties": {
+        "module": "M-PLATFORM"
+      }
+    },
+    {
+      "id": "rel-27",
+      "type": "AGGREGATION",
+      "source": "grp-platform-environments",
+      "target": "req-iac",
+      "properties": {
+        "module": "M-PLATFORM"
+      }
+    },
+    {
+      "id": "rel-28",
+      "type": "AGGREGATION",
+      "source": "grp-platform-environments",
+      "target": "req-isolation",
+      "properties": {
+        "module": "M-PLATFORM"
+      }
+    },
+    {
+      "id": "rel-29",
+      "type": "ASSOCIATION",
+      "source": "asm-gap-1",
+      "target": "pl-0"
+    },
+    {
+      "id": "rel-30",
+      "type": "ASSOCIATION",
+      "source": "asm-gap-1",
+      "target": "pl-1"
+    },
+    {
+      "id": "rel-31",
+      "type": "REALIZATION",
+      "source": "wp-1",
+      "target": "dl-1"
+    },
+    {
+      "id": "rel-32",
+      "type": "REALIZATION",
+      "source": "wp-1",
+      "target": "pl-1"
+    },
+    {
+      "id": "rel-33",
+      "type": "ASSOCIATION",
+      "source": "asm-gap-2",
+      "target": "pl-1"
+    },
+    {
+      "id": "rel-34",
+      "type": "ASSOCIATION",
+      "source": "asm-gap-2",
+      "target": "pl-2"
+    },
+    {
+      "id": "rel-35",
+      "type": "REALIZATION",
+      "source": "wp-2",
+      "target": "dl-2"
+    },
+    {
+      "id": "rel-36",
+      "type": "REALIZATION",
+      "source": "wp-2",
+      "target": "pl-2"
+    },
+    {
+      "id": "rel-37",
+      "type": "ASSOCIATION",
+      "source": "asm-gap-3",
+      "target": "pl-2"
+    },
+    {
+      "id": "rel-38",
+      "type": "ASSOCIATION",
+      "source": "asm-gap-3",
+      "target": "pl-3"
+    },
+    {
+      "id": "rel-39",
+      "type": "REALIZATION",
+      "source": "wp-3",
+      "target": "dl-3"
+    },
+    {
+      "id": "rel-40",
+      "type": "REALIZATION",
+      "source": "wp-3",
+      "target": "pl-3"
+    }
+  ],
+  "views": [
+    {
+      "id": "motivation",
+      "name": "Мотивация",
+      "viewNodes": [
+        {
+          "elementId": "stk-plat",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "elementId": "stk-dev",
+          "x": 280,
+          "y": 40
+        },
+        {
+          "elementId": "stk-sec",
+          "x": 520,
+          "y": 40
+        },
+        {
+          "elementId": "drv-snowflake",
+          "x": 40,
+          "y": 170
+        },
+        {
+          "elementId": "drv-wait",
+          "x": 280,
+          "y": 170
+        },
+        {
+          "elementId": "asm-plat",
+          "x": 40,
+          "y": 300
+        },
+        {
+          "elementId": "goal-iac",
+          "x": 40,
+          "y": 430
+        },
+        {
+          "elementId": "goal-golden",
+          "x": 280,
+          "y": 430
+        },
+        {
+          "elementId": "out-iac",
+          "x": 40,
+          "y": 560
+        },
+        {
+          "elementId": "out-lead",
+          "x": 280,
+          "y": 560
+        },
+        {
+          "elementId": "prn-iac",
+          "x": 520,
+          "y": 560
+        },
+        {
+          "elementId": "prn-paved",
+          "x": 760,
+          "y": 560
+        },
+        {
+          "elementId": "req-iac",
+          "x": 40,
+          "y": 690
+        },
+        {
+          "elementId": "req-templates",
+          "x": 280,
+          "y": 690
+        },
+        {
+          "elementId": "req-isolation",
+          "x": 520,
+          "y": 690
+        },
+        {
+          "elementId": "req-ha",
+          "x": 760,
+          "y": 690
+        }
+      ],
+      "viewEdges": [
+        {
+          "relationId": "rel-1"
+        },
+        {
+          "relationId": "rel-2"
+        },
+        {
+          "relationId": "rel-3"
+        },
+        {
+          "relationId": "rel-4"
+        },
+        {
+          "relationId": "rel-5"
+        },
+        {
+          "relationId": "rel-6"
+        },
+        {
+          "relationId": "rel-7"
+        },
+        {
+          "relationId": "rel-8"
+        },
+        {
+          "relationId": "rel-9"
+        },
+        {
+          "relationId": "rel-10"
+        },
+        {
+          "relationId": "rel-11"
+        },
+        {
+          "relationId": "rel-12"
+        },
+        {
+          "relationId": "rel-13"
+        },
+        {
+          "relationId": "rel-14"
+        },
+        {
+          "relationId": "rel-15"
+        }
+      ]
+    },
+    {
+      "id": "solution",
+      "name": "Типовое решение",
+      "viewNodes": [
+        {
+          "elementId": "role-pe",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "elementId": "proc-prov",
+          "x": 40,
+          "y": 170
+        },
+        {
+          "elementId": "svc-plat",
+          "x": 280,
+          "y": 170
+        },
+        {
+          "elementId": "app-iac",
+          "x": 40,
+          "y": 300
+        },
+        {
+          "elementId": "app-idp",
+          "x": 280,
+          "y": 300
+        },
+        {
+          "elementId": "node-k8s",
+          "x": 520,
+          "y": 300
+        },
+        {
+          "elementId": "do-manifests",
+          "x": 40,
+          "y": 430
+        },
+        {
+          "elementId": "req-iac",
+          "x": 40,
+          "y": 560
+        },
+        {
+          "elementId": "req-templates",
+          "x": 280,
+          "y": 560
+        },
+        {
+          "elementId": "req-isolation",
+          "x": 520,
+          "y": 560
+        },
+        {
+          "elementId": "req-ha",
+          "x": 760,
+          "y": 560
+        }
+      ],
+      "viewEdges": [
+        {
+          "relationId": "rel-16"
+        },
+        {
+          "relationId": "rel-17"
+        },
+        {
+          "relationId": "rel-18"
+        },
+        {
+          "relationId": "rel-19"
+        },
+        {
+          "relationId": "rel-20"
+        },
+        {
+          "relationId": "rel-21"
+        },
+        {
+          "relationId": "rel-22"
+        },
+        {
+          "relationId": "rel-23"
+        },
+        {
+          "relationId": "rel-24"
+        },
+        {
+          "relationId": "rel-25"
+        }
+      ]
+    },
+    {
+      "id": "groupings",
+      "name": "Группировки и требования",
+      "viewNodes": [
+        {
+          "elementId": "grp-platform-environments",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "elementId": "sys-prod-cluster",
+          "x": 40,
+          "y": 170
+        },
+        {
+          "elementId": "req-ha",
+          "x": 40,
+          "y": 300
+        },
+        {
+          "elementId": "req-iac",
+          "x": 280,
+          "y": 300
+        },
+        {
+          "elementId": "req-isolation",
+          "x": 520,
+          "y": 300
+        }
+      ],
+      "viewEdges": [
+        {
+          "relationId": "rel-26"
+        },
+        {
+          "relationId": "rel-27"
+        },
+        {
+          "relationId": "rel-28"
+        }
+      ]
+    },
+    {
+      "id": "roadmap",
+      "name": "Дорожная карта",
+      "viewNodes": [
+        {
+          "elementId": "pl-0",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "elementId": "pl-1",
+          "x": 280,
+          "y": 40
+        },
+        {
+          "elementId": "pl-2",
+          "x": 520,
+          "y": 40
+        },
+        {
+          "elementId": "pl-3",
+          "x": 760,
+          "y": 40
+        },
+        {
+          "elementId": "asm-gap-1",
+          "x": 40,
+          "y": 170
+        },
+        {
+          "elementId": "asm-gap-2",
+          "x": 280,
+          "y": 170
+        },
+        {
+          "elementId": "asm-gap-3",
+          "x": 520,
+          "y": 170
+        },
+        {
+          "elementId": "wp-1",
+          "x": 40,
+          "y": 300
+        },
+        {
+          "elementId": "wp-2",
+          "x": 280,
+          "y": 300
+        },
+        {
+          "elementId": "wp-3",
+          "x": 520,
+          "y": 300
+        },
+        {
+          "elementId": "dl-1",
+          "x": 40,
+          "y": 430
+        },
+        {
+          "elementId": "dl-2",
+          "x": 280,
+          "y": 430
+        },
+        {
+          "elementId": "dl-3",
+          "x": 520,
+          "y": 430
+        }
+      ],
+      "viewEdges": [
+        {
+          "relationId": "rel-29"
+        },
+        {
+          "relationId": "rel-30"
+        },
+        {
+          "relationId": "rel-31"
+        },
+        {
+          "relationId": "rel-32"
+        },
+        {
+          "relationId": "rel-33"
+        },
+        {
+          "relationId": "rel-34"
+        },
+        {
+          "relationId": "rel-35"
+        },
+        {
+          "relationId": "rel-36"
+        },
+        {
+          "relationId": "rel-37"
+        },
+        {
+          "relationId": "rel-38"
+        },
+        {
+          "relationId": "rel-39"
+        },
+        {
+          "relationId": "rel-40"
+        }
+      ]
+    }
+  ]
+}

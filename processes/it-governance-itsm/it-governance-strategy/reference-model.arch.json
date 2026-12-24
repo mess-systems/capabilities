@@ -1,0 +1,1111 @@
+{
+  "$schema": "https://mess.systems/schemas/linked-workspace/archjson/1.json",
+  "name": "M-IT-GOV Управление ИТ, стратегия и портфель: типовое решение",
+  "elements": [
+    {
+      "id": "stk-board",
+      "type": "STAKEHOLDER",
+      "name": "Руководство организации"
+    },
+    {
+      "id": "stk-cio",
+      "type": "STAKEHOLDER",
+      "name": "Руководитель ИТ"
+    },
+    {
+      "id": "stk-biz",
+      "type": "STAKEHOLDER",
+      "name": "Владельцы бизнес-направлений"
+    },
+    {
+      "id": "stk-pmo",
+      "type": "STAKEHOLDER",
+      "name": "Портфельный офис"
+    },
+    {
+      "id": "drv-align",
+      "type": "DRIVER",
+      "name": "ИТ-инициативы расходятся с целями бизнеса"
+    },
+    {
+      "id": "drv-scatter",
+      "type": "DRIVER",
+      "name": "Ресурсы распыляются между конкурирующими проектами"
+    },
+    {
+      "id": "drv-value",
+      "type": "DRIVER",
+      "name": "Нет прозрачной оценки реализованной выгоды"
+    },
+    {
+      "id": "asm-gov",
+      "type": "ASSESSMENT",
+      "name": "Текущая зрелость управления ИТ и портфеля"
+    },
+    {
+      "id": "goal-align",
+      "type": "GOAL",
+      "name": "Стратегия и портфель ИТ согласованы с целями организации"
+    },
+    {
+      "id": "goal-value",
+      "type": "GOAL",
+      "name": "Каждая инициатива имеет измеримые выгоды и владельца"
+    },
+    {
+      "id": "goal-res",
+      "type": "GOAL",
+      "name": "Ресурсы распределяются по явным приоритетам"
+    },
+    {
+      "id": "out-mapped",
+      "type": "OUTCOME",
+      "name": "Все активные инициативы привязаны к стратегическим целям"
+    },
+    {
+      "id": "out-review",
+      "type": "OUTCOME",
+      "name": "Регулярный пересмотр портфеля"
+    },
+    {
+      "id": "out-benefit",
+      "type": "OUTCOME",
+      "name": "Пост-внедренческая оценка выгод"
+    },
+    {
+      "id": "prn-single-port",
+      "type": "PRINCIPLE",
+      "name": "Единый портфель инициатив без теневых бюджетов"
+    },
+    {
+      "id": "prn-transparency",
+      "type": "PRINCIPLE",
+      "name": "Критерии приоритизации и решения фиксируются и доступны заинтересованным сторонам"
+    },
+    {
+      "id": "prn-accountability",
+      "type": "PRINCIPLE",
+      "name": "У каждого решения и ресурса есть назначенный владелец"
+    },
+    {
+      "id": "cap-gov",
+      "type": "CAPABILITY",
+      "name": "Управление стратегией и портфелем ИТ"
+    },
+    {
+      "id": "coa-value",
+      "type": "COURSE_OF_ACTION",
+      "name": "Портфельное управление от бизнес-выгод"
+    },
+    {
+      "id": "req-model",
+      "type": "REQUIREMENT",
+      "name": "Модель управления ИТ и полномочия",
+      "properties": {
+        "requirementId": "T-GOV-003"
+      }
+    },
+    {
+      "id": "req-strategy",
+      "type": "REQUIREMENT",
+      "name": "Связь стратегии ИТ с целями организации",
+      "properties": {
+        "requirementId": "T-GOV-004"
+      }
+    },
+    {
+      "id": "req-portfolio",
+      "type": "REQUIREMENT",
+      "name": "Единый реестр портфеля с оценкой выгод",
+      "properties": {
+        "requirementId": "T-GOV-005"
+      }
+    },
+    {
+      "id": "req-comms",
+      "type": "REQUIREMENT",
+      "name": "План коммуникаций для заинтересованных сторон",
+      "properties": {
+        "requirementId": "T-GOV-006"
+      }
+    },
+    {
+      "id": "req-audit",
+      "type": "REQUIREMENT",
+      "name": "Журнал аудита ключевых решений",
+      "properties": {
+        "requirementId": "T-GOV-001"
+      }
+    },
+    {
+      "id": "role-committee",
+      "type": "ROLE",
+      "name": "Комитет по управлению ИТ"
+    },
+    {
+      "id": "role-pmo",
+      "type": "ROLE",
+      "name": "Менеджер портфеля"
+    },
+    {
+      "id": "proc-gov",
+      "type": "PROCESS",
+      "name": "Цикл управления и обзора портфеля"
+    },
+    {
+      "id": "proc-stake",
+      "type": "PROCESS",
+      "name": "Взаимодействие с заинтересованными сторонами"
+    },
+    {
+      "id": "app-ppm",
+      "type": "APPLICATION_COMPONENT",
+      "name": "Система управления портфелем"
+    },
+    {
+      "id": "app-bi",
+      "type": "APPLICATION_COMPONENT",
+      "name": "Платформа управленческой отчётности"
+    },
+    {
+      "id": "do-strategy",
+      "type": "DATA_OBJECT",
+      "name": "Документ стратегии ИТ"
+    },
+    {
+      "id": "do-portfolio",
+      "type": "DATA_OBJECT",
+      "name": "Реестр портфеля и выгод"
+    },
+    {
+      "id": "svc-gov",
+      "type": "SERVICE",
+      "name": "Сервис портфельного управления"
+    },
+    {
+      "id": "sys-strat-prog",
+      "type": "APPLICATION_COMPONENT",
+      "name": "Программа развития платформы"
+    },
+    {
+      "id": "grp-strategic-initiatives",
+      "type": "GROUPING",
+      "name": "Стратегические инициативы",
+      "properties": {
+        "groupingId": "strategic-initiatives"
+      },
+      "memberIds": [
+        "sys-strat-prog"
+      ]
+    },
+    {
+      "id": "sys-gov-board",
+      "type": "APPLICATION_COMPONENT",
+      "name": "Архитектурно-инвестиционный комитет"
+    },
+    {
+      "id": "grp-governance-bodies",
+      "type": "GROUPING",
+      "name": "Органы управления ИТ",
+      "properties": {
+        "groupingId": "governance-bodies"
+      },
+      "memberIds": [
+        "sys-gov-board"
+      ]
+    },
+    {
+      "id": "pl-0",
+      "type": "PLATEAU",
+      "name": "PL-0 «Разрозненные инициативы»"
+    },
+    {
+      "id": "asm-gap-1",
+      "type": "ASSESSMENT",
+      "name": "ASM-1: нет модели полномочий и связи со стратегией"
+    },
+    {
+      "id": "wp-1",
+      "type": "WORK_PACKAGE",
+      "name": "WP-1 Модель управления и стратегия"
+    },
+    {
+      "id": "dl-1",
+      "type": "DELIVERABLE",
+      "name": "DL-1 Утверждённая модель управления ИТ и карта целей"
+    },
+    {
+      "id": "pl-1",
+      "type": "PLATEAU",
+      "name": "PL-1 «Формализованная стратегия»"
+    },
+    {
+      "id": "asm-gap-2",
+      "type": "ASSESSMENT",
+      "name": "ASM-2: нет регулярной балансировки и оценки выгод"
+    },
+    {
+      "id": "wp-2",
+      "type": "WORK_PACKAGE",
+      "name": "WP-2 Реестр портфеля и отчётность"
+    },
+    {
+      "id": "dl-2",
+      "type": "DELIVERABLE",
+      "name": "DL-2 Система портфеля и регламент квартального обзора"
+    },
+    {
+      "id": "pl-2",
+      "type": "PLATEAU",
+      "name": "PL-2 «Управляемый портфель»"
+    },
+    {
+      "id": "asm-gap-3",
+      "type": "ASSESSMENT",
+      "name": "ASM-3: нет замкнутого цикла контроля фактического эффекта"
+    },
+    {
+      "id": "wp-3",
+      "type": "WORK_PACKAGE",
+      "name": "WP-3 Пост-оценка выгод и ресурсов"
+    },
+    {
+      "id": "dl-3",
+      "type": "DELIVERABLE",
+      "name": "DL-3 Дашборды выгод и оптимизации ресурсов"
+    },
+    {
+      "id": "pl-3",
+      "type": "PLATEAU",
+      "name": "PL-3 «Непрерывная оптимизация ценности»"
+    }
+  ],
+  "relations": [
+    {
+      "id": "rel-1",
+      "type": "ASSOCIATION",
+      "source": "stk-board",
+      "target": "drv-align"
+    },
+    {
+      "id": "rel-2",
+      "type": "ASSOCIATION",
+      "source": "stk-cio",
+      "target": "drv-scatter"
+    },
+    {
+      "id": "rel-3",
+      "type": "ASSOCIATION",
+      "source": "stk-biz",
+      "target": "drv-value"
+    },
+    {
+      "id": "rel-4",
+      "type": "ASSOCIATION",
+      "source": "stk-pmo",
+      "target": "drv-align"
+    },
+    {
+      "id": "rel-5",
+      "type": "ASSOCIATION",
+      "source": "drv-align",
+      "target": "asm-gov"
+    },
+    {
+      "id": "rel-6",
+      "type": "ASSOCIATION",
+      "source": "drv-scatter",
+      "target": "asm-gov"
+    },
+    {
+      "id": "rel-7",
+      "type": "ASSOCIATION",
+      "source": "drv-value",
+      "target": "asm-gov"
+    },
+    {
+      "id": "rel-8",
+      "type": "INFLUENCE",
+      "source": "asm-gov",
+      "target": "goal-align"
+    },
+    {
+      "id": "rel-9",
+      "type": "INFLUENCE",
+      "source": "asm-gov",
+      "target": "goal-value"
+    },
+    {
+      "id": "rel-10",
+      "type": "INFLUENCE",
+      "source": "asm-gov",
+      "target": "goal-res"
+    },
+    {
+      "id": "rel-11",
+      "type": "REALIZATION",
+      "source": "out-mapped",
+      "target": "goal-align"
+    },
+    {
+      "id": "rel-12",
+      "type": "REALIZATION",
+      "source": "out-review",
+      "target": "goal-value"
+    },
+    {
+      "id": "rel-13",
+      "type": "REALIZATION",
+      "source": "out-benefit",
+      "target": "goal-res"
+    },
+    {
+      "id": "rel-14",
+      "type": "INFLUENCE",
+      "source": "prn-single-port",
+      "target": "goal-align"
+    },
+    {
+      "id": "rel-15",
+      "type": "INFLUENCE",
+      "source": "prn-transparency",
+      "target": "goal-value"
+    },
+    {
+      "id": "rel-16",
+      "type": "INFLUENCE",
+      "source": "prn-accountability",
+      "target": "goal-res"
+    },
+    {
+      "id": "rel-17",
+      "type": "REALIZATION",
+      "source": "req-model",
+      "target": "goal-align"
+    },
+    {
+      "id": "rel-18",
+      "type": "REALIZATION",
+      "source": "req-strategy",
+      "target": "goal-value"
+    },
+    {
+      "id": "rel-19",
+      "type": "REALIZATION",
+      "source": "req-portfolio",
+      "target": "goal-res"
+    },
+    {
+      "id": "rel-20",
+      "type": "REALIZATION",
+      "source": "req-comms",
+      "target": "goal-align"
+    },
+    {
+      "id": "rel-21",
+      "type": "REALIZATION",
+      "source": "req-audit",
+      "target": "goal-value"
+    },
+    {
+      "id": "rel-22",
+      "type": "REALIZATION",
+      "source": "cap-gov",
+      "target": "goal-align"
+    },
+    {
+      "id": "rel-23",
+      "type": "REALIZATION",
+      "source": "coa-value",
+      "target": "goal-align"
+    },
+    {
+      "id": "rel-24",
+      "type": "ASSIGNMENT",
+      "source": "role-committee",
+      "target": "proc-gov"
+    },
+    {
+      "id": "rel-25",
+      "type": "ASSIGNMENT",
+      "source": "role-pmo",
+      "target": "proc-stake"
+    },
+    {
+      "id": "rel-26",
+      "type": "REALIZATION",
+      "source": "proc-gov",
+      "target": "svc-gov"
+    },
+    {
+      "id": "rel-27",
+      "type": "SERVING",
+      "source": "app-ppm",
+      "target": "proc-gov"
+    },
+    {
+      "id": "rel-28",
+      "type": "SERVING",
+      "source": "app-bi",
+      "target": "proc-stake"
+    },
+    {
+      "id": "rel-29",
+      "type": "ACCESS",
+      "source": "app-ppm",
+      "target": "do-portfolio"
+    },
+    {
+      "id": "rel-30",
+      "type": "ACCESS",
+      "source": "proc-gov",
+      "target": "do-strategy"
+    },
+    {
+      "id": "rel-31",
+      "type": "TRIGGERING",
+      "source": "proc-gov",
+      "target": "proc-stake"
+    },
+    {
+      "id": "rel-32",
+      "type": "REALIZATION",
+      "source": "proc-gov",
+      "target": "req-model"
+    },
+    {
+      "id": "rel-33",
+      "type": "REALIZATION",
+      "source": "do-strategy",
+      "target": "req-strategy"
+    },
+    {
+      "id": "rel-34",
+      "type": "REALIZATION",
+      "source": "app-ppm",
+      "target": "req-portfolio"
+    },
+    {
+      "id": "rel-35",
+      "type": "REALIZATION",
+      "source": "proc-stake",
+      "target": "req-comms"
+    },
+    {
+      "id": "rel-36",
+      "type": "REALIZATION",
+      "source": "app-ppm",
+      "target": "req-audit"
+    },
+    {
+      "id": "rel-37",
+      "type": "AGGREGATION",
+      "source": "grp-strategic-initiatives",
+      "target": "req-strategy",
+      "properties": {
+        "module": "M-IT-GOV"
+      }
+    },
+    {
+      "id": "rel-38",
+      "type": "AGGREGATION",
+      "source": "grp-strategic-initiatives",
+      "target": "req-portfolio",
+      "properties": {
+        "module": "M-IT-GOV"
+      }
+    },
+    {
+      "id": "rel-39",
+      "type": "AGGREGATION",
+      "source": "grp-governance-bodies",
+      "target": "req-model",
+      "properties": {
+        "module": "M-IT-GOV"
+      }
+    },
+    {
+      "id": "rel-40",
+      "type": "AGGREGATION",
+      "source": "grp-governance-bodies",
+      "target": "req-comms",
+      "properties": {
+        "module": "M-IT-GOV"
+      }
+    },
+    {
+      "id": "rel-41",
+      "type": "AGGREGATION",
+      "source": "grp-governance-bodies",
+      "target": "req-audit",
+      "properties": {
+        "module": "M-IT-GOV"
+      }
+    },
+    {
+      "id": "rel-42",
+      "type": "ASSOCIATION",
+      "source": "asm-gap-1",
+      "target": "pl-0"
+    },
+    {
+      "id": "rel-43",
+      "type": "ASSOCIATION",
+      "source": "asm-gap-1",
+      "target": "pl-1"
+    },
+    {
+      "id": "rel-44",
+      "type": "REALIZATION",
+      "source": "wp-1",
+      "target": "dl-1"
+    },
+    {
+      "id": "rel-45",
+      "type": "REALIZATION",
+      "source": "wp-1",
+      "target": "pl-1"
+    },
+    {
+      "id": "rel-46",
+      "type": "ASSOCIATION",
+      "source": "asm-gap-2",
+      "target": "pl-1"
+    },
+    {
+      "id": "rel-47",
+      "type": "ASSOCIATION",
+      "source": "asm-gap-2",
+      "target": "pl-2"
+    },
+    {
+      "id": "rel-48",
+      "type": "REALIZATION",
+      "source": "wp-2",
+      "target": "dl-2"
+    },
+    {
+      "id": "rel-49",
+      "type": "REALIZATION",
+      "source": "wp-2",
+      "target": "pl-2"
+    },
+    {
+      "id": "rel-50",
+      "type": "ASSOCIATION",
+      "source": "asm-gap-3",
+      "target": "pl-2"
+    },
+    {
+      "id": "rel-51",
+      "type": "ASSOCIATION",
+      "source": "asm-gap-3",
+      "target": "pl-3"
+    },
+    {
+      "id": "rel-52",
+      "type": "REALIZATION",
+      "source": "wp-3",
+      "target": "dl-3"
+    },
+    {
+      "id": "rel-53",
+      "type": "REALIZATION",
+      "source": "wp-3",
+      "target": "pl-3"
+    }
+  ],
+  "views": [
+    {
+      "id": "motivation",
+      "name": "Мотивация",
+      "viewNodes": [
+        {
+          "elementId": "stk-board",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "elementId": "stk-cio",
+          "x": 280,
+          "y": 40
+        },
+        {
+          "elementId": "stk-biz",
+          "x": 520,
+          "y": 40
+        },
+        {
+          "elementId": "stk-pmo",
+          "x": 760,
+          "y": 40
+        },
+        {
+          "elementId": "drv-align",
+          "x": 40,
+          "y": 170
+        },
+        {
+          "elementId": "drv-scatter",
+          "x": 280,
+          "y": 170
+        },
+        {
+          "elementId": "drv-value",
+          "x": 520,
+          "y": 170
+        },
+        {
+          "elementId": "asm-gov",
+          "x": 40,
+          "y": 300
+        },
+        {
+          "elementId": "goal-align",
+          "x": 40,
+          "y": 430
+        },
+        {
+          "elementId": "goal-value",
+          "x": 280,
+          "y": 430
+        },
+        {
+          "elementId": "goal-res",
+          "x": 520,
+          "y": 430
+        },
+        {
+          "elementId": "out-mapped",
+          "x": 40,
+          "y": 560
+        },
+        {
+          "elementId": "out-review",
+          "x": 280,
+          "y": 560
+        },
+        {
+          "elementId": "out-benefit",
+          "x": 520,
+          "y": 560
+        },
+        {
+          "elementId": "prn-single-port",
+          "x": 760,
+          "y": 560
+        },
+        {
+          "elementId": "prn-transparency",
+          "x": 1000,
+          "y": 560
+        },
+        {
+          "elementId": "prn-accountability",
+          "x": 1240,
+          "y": 560
+        },
+        {
+          "elementId": "cap-gov",
+          "x": 40,
+          "y": 690
+        },
+        {
+          "elementId": "coa-value",
+          "x": 280,
+          "y": 690
+        },
+        {
+          "elementId": "req-model",
+          "x": 40,
+          "y": 820
+        },
+        {
+          "elementId": "req-strategy",
+          "x": 280,
+          "y": 820
+        },
+        {
+          "elementId": "req-portfolio",
+          "x": 520,
+          "y": 820
+        },
+        {
+          "elementId": "req-comms",
+          "x": 760,
+          "y": 820
+        },
+        {
+          "elementId": "req-audit",
+          "x": 1000,
+          "y": 820
+        }
+      ],
+      "viewEdges": [
+        {
+          "relationId": "rel-1"
+        },
+        {
+          "relationId": "rel-2"
+        },
+        {
+          "relationId": "rel-3"
+        },
+        {
+          "relationId": "rel-4"
+        },
+        {
+          "relationId": "rel-5"
+        },
+        {
+          "relationId": "rel-6"
+        },
+        {
+          "relationId": "rel-7"
+        },
+        {
+          "relationId": "rel-8"
+        },
+        {
+          "relationId": "rel-9"
+        },
+        {
+          "relationId": "rel-10"
+        },
+        {
+          "relationId": "rel-11"
+        },
+        {
+          "relationId": "rel-12"
+        },
+        {
+          "relationId": "rel-13"
+        },
+        {
+          "relationId": "rel-14"
+        },
+        {
+          "relationId": "rel-15"
+        },
+        {
+          "relationId": "rel-16"
+        },
+        {
+          "relationId": "rel-17"
+        },
+        {
+          "relationId": "rel-18"
+        },
+        {
+          "relationId": "rel-19"
+        },
+        {
+          "relationId": "rel-20"
+        },
+        {
+          "relationId": "rel-21"
+        },
+        {
+          "relationId": "rel-22"
+        },
+        {
+          "relationId": "rel-23"
+        }
+      ]
+    },
+    {
+      "id": "solution",
+      "name": "Типовое решение",
+      "viewNodes": [
+        {
+          "elementId": "role-committee",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "elementId": "role-pmo",
+          "x": 280,
+          "y": 40
+        },
+        {
+          "elementId": "proc-gov",
+          "x": 40,
+          "y": 170
+        },
+        {
+          "elementId": "proc-stake",
+          "x": 280,
+          "y": 170
+        },
+        {
+          "elementId": "svc-gov",
+          "x": 520,
+          "y": 170
+        },
+        {
+          "elementId": "app-ppm",
+          "x": 40,
+          "y": 300
+        },
+        {
+          "elementId": "app-bi",
+          "x": 280,
+          "y": 300
+        },
+        {
+          "elementId": "do-strategy",
+          "x": 40,
+          "y": 430
+        },
+        {
+          "elementId": "do-portfolio",
+          "x": 280,
+          "y": 430
+        },
+        {
+          "elementId": "req-model",
+          "x": 40,
+          "y": 560
+        },
+        {
+          "elementId": "req-strategy",
+          "x": 280,
+          "y": 560
+        },
+        {
+          "elementId": "req-portfolio",
+          "x": 520,
+          "y": 560
+        },
+        {
+          "elementId": "req-comms",
+          "x": 760,
+          "y": 560
+        },
+        {
+          "elementId": "req-audit",
+          "x": 1000,
+          "y": 560
+        }
+      ],
+      "viewEdges": [
+        {
+          "relationId": "rel-24"
+        },
+        {
+          "relationId": "rel-25"
+        },
+        {
+          "relationId": "rel-26"
+        },
+        {
+          "relationId": "rel-27"
+        },
+        {
+          "relationId": "rel-28"
+        },
+        {
+          "relationId": "rel-29"
+        },
+        {
+          "relationId": "rel-30"
+        },
+        {
+          "relationId": "rel-31"
+        },
+        {
+          "relationId": "rel-32"
+        },
+        {
+          "relationId": "rel-33"
+        },
+        {
+          "relationId": "rel-34"
+        },
+        {
+          "relationId": "rel-35"
+        },
+        {
+          "relationId": "rel-36"
+        }
+      ]
+    },
+    {
+      "id": "groupings",
+      "name": "Группировки и требования",
+      "viewNodes": [
+        {
+          "elementId": "grp-strategic-initiatives",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "elementId": "grp-governance-bodies",
+          "x": 280,
+          "y": 40
+        },
+        {
+          "elementId": "sys-strat-prog",
+          "x": 40,
+          "y": 170
+        },
+        {
+          "elementId": "sys-gov-board",
+          "x": 280,
+          "y": 170
+        },
+        {
+          "elementId": "req-strategy",
+          "x": 40,
+          "y": 300
+        },
+        {
+          "elementId": "req-portfolio",
+          "x": 280,
+          "y": 300
+        },
+        {
+          "elementId": "req-model",
+          "x": 520,
+          "y": 300
+        },
+        {
+          "elementId": "req-comms",
+          "x": 760,
+          "y": 300
+        },
+        {
+          "elementId": "req-audit",
+          "x": 1000,
+          "y": 300
+        }
+      ],
+      "viewEdges": [
+        {
+          "relationId": "rel-37"
+        },
+        {
+          "relationId": "rel-38"
+        },
+        {
+          "relationId": "rel-39"
+        },
+        {
+          "relationId": "rel-40"
+        },
+        {
+          "relationId": "rel-41"
+        }
+      ]
+    },
+    {
+      "id": "roadmap",
+      "name": "Дорожная карта",
+      "viewNodes": [
+        {
+          "elementId": "pl-0",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "elementId": "pl-1",
+          "x": 280,
+          "y": 40
+        },
+        {
+          "elementId": "pl-2",
+          "x": 520,
+          "y": 40
+        },
+        {
+          "elementId": "pl-3",
+          "x": 760,
+          "y": 40
+        },
+        {
+          "elementId": "asm-gap-1",
+          "x": 40,
+          "y": 170
+        },
+        {
+          "elementId": "asm-gap-2",
+          "x": 280,
+          "y": 170
+        },
+        {
+          "elementId": "asm-gap-3",
+          "x": 520,
+          "y": 170
+        },
+        {
+          "elementId": "wp-1",
+          "x": 40,
+          "y": 300
+        },
+        {
+          "elementId": "wp-2",
+          "x": 280,
+          "y": 300
+        },
+        {
+          "elementId": "wp-3",
+          "x": 520,
+          "y": 300
+        },
+        {
+          "elementId": "dl-1",
+          "x": 40,
+          "y": 430
+        },
+        {
+          "elementId": "dl-2",
+          "x": 280,
+          "y": 430
+        },
+        {
+          "elementId": "dl-3",
+          "x": 520,
+          "y": 430
+        }
+      ],
+      "viewEdges": [
+        {
+          "relationId": "rel-42"
+        },
+        {
+          "relationId": "rel-43"
+        },
+        {
+          "relationId": "rel-44"
+        },
+        {
+          "relationId": "rel-45"
+        },
+        {
+          "relationId": "rel-46"
+        },
+        {
+          "relationId": "rel-47"
+        },
+        {
+          "relationId": "rel-48"
+        },
+        {
+          "relationId": "rel-49"
+        },
+        {
+          "relationId": "rel-50"
+        },
+        {
+          "relationId": "rel-51"
+        },
+        {
+          "relationId": "rel-52"
+        },
+        {
+          "relationId": "rel-53"
+        }
+      ]
+    }
+  ]
+}

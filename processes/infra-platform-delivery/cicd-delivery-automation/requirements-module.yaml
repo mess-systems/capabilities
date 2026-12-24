@@ -1,0 +1,69 @@
+# Манифест модуля M-CICD «CI/CD и автоматизация поставки».
+# Требования описаны в requirements/T-<DOM>-NNN.md в формате каталога mess-systems/requirements.
+# Режимы принятия те же, что в adoption.yaml репозитория requirements: inherit, refine, waive.
+
+id: M-CICD
+title: CI/CD и автоматизация поставки
+domain: infra-platform-delivery
+metamodel: archimate-4
+status: draft
+owner: role-platform-engineering
+
+requirements:
+  catalog: https://github.com/mess-systems/requirements
+  release: 0.1.0
+  reused:
+    - {id: T-IAM-025, title: Краткоживущие токены автоматизации с привязкой к источнику, stage: 2}
+  new:
+    - {id: T-SDLC-005, file: requirements/T-SDLC-005.md, stage: 1}
+    - {id: T-SDLC-006, file: requirements/T-SDLC-006.md, stage: 1}
+    - {id: T-SDLC-007, file: requirements/T-SDLC-007.md, stage: 2}
+    - {id: T-SDLC-008, file: requirements/T-SDLC-008.md, stage: 3}
+
+proposed_set:
+  id: cicd-automation-baseline
+  kind: set
+  title: CI/CD и автоматизация поставки
+  items: [T-IAM-025, T-SDLC-005, T-SDLC-006, T-SDLC-007, T-SDLC-008]
+
+motivation:
+  stakeholders: [stk-dev, stk-qa, stk-ops]
+  drivers: [drv-manual-dep, drv-slow-fb]
+  goals: [goal-ci, goal-cd]
+  requirement_links:
+    req-ci: T-SDLC-005
+    req-test: T-SDLC-006
+    req-promote: T-SDLC-007
+    req-gitops: T-SDLC-008
+    req-token: T-IAM-025
+
+groupings:
+  - id: ci-cd-pipelines
+    title: Конвейеры CI/CD
+    membership: 'автоматизированные конвейеры сборки, проверки и доставки'
+    attach:
+      - {id: T-SDLC-005, mode: inherit}
+      - {id: T-SDLC-006, mode: inherit}
+      - {id: T-IAM-025, mode: inherit}
+
+inheritance_rules:
+  - Требование привязывается к группировке связью Aggregation от группировки к Requirement.
+  - Вложенная группировка наследует требования родительской; циклы запрещены.
+  - Элемент в нескольких группировках получает объединение требований без дублей.
+  - Действующие требования вычисляются, в элемент не копируются; для каждого видно источник (группировка и модуль).
+  - Исключение или уточнение задаётся только через adoption.yaml проекта (waive с причиной, владельцем и сроком пересмотра; refine со ссылкой by).
+  - Изменение членства или привязки, предложенное агентом, применяется только после принятия proposal человеком.
+
+standards:
+  - {standard: ITIL (Version 5) / ITIL 4, ids: [Deployment management]}
+  - {standard: DORA, ids: [Continuous integration, Test automation, Deployment automation, Continuous delivery]}
+
+mappings:
+  - framework: ITIL (Version 5) / ITIL 4
+    url: https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154
+    ids: [Deployment management]
+  - framework: DORA
+    url: https://dora.dev/capabilities/
+    ids: [Continuous integration, Test automation, Deployment automation, Continuous delivery]
+
+reference_model: reference-model.arch.json

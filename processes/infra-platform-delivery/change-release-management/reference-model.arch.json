@@ -1,0 +1,899 @@
+{
+  "$schema": "https://mess.systems/schemas/linked-workspace/archjson/1.json",
+  "name": "M-CHG-REL Управление изменениями и релизами: типовое решение",
+  "elements": [
+    {
+      "id": "stk-cm",
+      "type": "STAKEHOLDER",
+      "name": "Менеджер изменений и релизов"
+    },
+    {
+      "id": "stk-dev",
+      "type": "STAKEHOLDER",
+      "name": "Команды разработки"
+    },
+    {
+      "id": "stk-ops",
+      "type": "STAKEHOLDER",
+      "name": "Эксплуатация"
+    },
+    {
+      "id": "drv-cab",
+      "type": "DRIVER",
+      "name": "Бюрократические согласования тормозят выпуск мелких правок"
+    },
+    {
+      "id": "drv-unplan",
+      "type": "DRIVER",
+      "name": "Несогласованные релизы вызывают конфликты и незапланированные простои"
+    },
+    {
+      "id": "asm-chg",
+      "type": "ASSESSMENT",
+      "name": "Классификация изменений и доля успешных релизов"
+    },
+    {
+      "id": "goal-risk",
+      "type": "GOAL",
+      "name": "Уровень согласования соразмерен риску изменения"
+    },
+    {
+      "id": "goal-accept",
+      "type": "GOAL",
+      "name": "Каждый релиз проходит валидацию и имеет проверенный план отката"
+    },
+    {
+      "id": "out-cfr",
+      "type": "OUTCOME",
+      "name": "Снижение доли неудачных изменений"
+    },
+    {
+      "id": "out-std",
+      "type": "OUTCOME",
+      "name": "Поток стандартных изменений"
+    },
+    {
+      "id": "prn-peer",
+      "type": "PRINCIPLE",
+      "name": "Автопроверки и peer review эффективнее позднего ручного комитета"
+    },
+    {
+      "id": "prn-rollback",
+      "type": "PRINCIPLE",
+      "name": "Изменение без плана отката не допускается в продуктив"
+    },
+    {
+      "id": "req-class",
+      "type": "REQUIREMENT",
+      "name": "Классификация и согласование изменений",
+      "properties": {
+        "requirementId": "T-ITSM-011"
+      }
+    },
+    {
+      "id": "req-rollback",
+      "type": "REQUIREMENT",
+      "name": "План отката и оценка влияния",
+      "properties": {
+        "requirementId": "T-ITSM-012"
+      }
+    },
+    {
+      "id": "req-rel",
+      "type": "REQUIREMENT",
+      "name": "Версионирование и заметки о релизе",
+      "properties": {
+        "requirementId": "T-ITSM-013"
+      }
+    },
+    {
+      "id": "req-val",
+      "type": "REQUIREMENT",
+      "name": "Валидация и приёмка перед продуктивом",
+      "properties": {
+        "requirementId": "T-ITSM-014"
+      }
+    },
+    {
+      "id": "req-audit",
+      "type": "REQUIREMENT",
+      "name": "Журнал аудита изменений",
+      "properties": {
+        "requirementId": "T-GOV-001"
+      }
+    },
+    {
+      "id": "role-cm",
+      "type": "ROLE",
+      "name": "Менеджер изменений"
+    },
+    {
+      "id": "role-rm",
+      "type": "ROLE",
+      "name": "Релиз-инженер"
+    },
+    {
+      "id": "proc-chg",
+      "type": "PROCESS",
+      "name": "Оценка и одобрение изменений"
+    },
+    {
+      "id": "proc-rel",
+      "type": "PROCESS",
+      "name": "Подготовка и приёмка релизов"
+    },
+    {
+      "id": "app-chg",
+      "type": "APPLICATION_COMPONENT",
+      "name": "Журнал изменений и релизов"
+    },
+    {
+      "id": "app-stage",
+      "type": "APPLICATION_COMPONENT",
+      "name": "Предпродуктивная среда"
+    },
+    {
+      "id": "do-relnotes",
+      "type": "DATA_OBJECT",
+      "name": "Релизные заметки и планы отката"
+    },
+    {
+      "id": "svc-chg",
+      "type": "SERVICE",
+      "name": "Сервис управляемых изменений"
+    },
+    {
+      "id": "sys-prod-rel",
+      "type": "APPLICATION_COMPONENT",
+      "name": "Поток релизов основной платформы"
+    },
+    {
+      "id": "grp-production-releases",
+      "type": "GROUPING",
+      "name": "Продуктивные релизы и изменения",
+      "properties": {
+        "groupingId": "production-releases"
+      },
+      "memberIds": [
+        "sys-prod-rel"
+      ]
+    },
+    {
+      "id": "pl-0",
+      "type": "PLATEAU",
+      "name": "PL-0 «Неучтённые правки»"
+    },
+    {
+      "id": "asm-gap-1",
+      "type": "ASSESSMENT",
+      "name": "ASM-1: нет журнала и классификации"
+    },
+    {
+      "id": "wp-1",
+      "type": "WORK_PACKAGE",
+      "name": "WP-1 Классификация и журнал изменений"
+    },
+    {
+      "id": "dl-1",
+      "type": "DELIVERABLE",
+      "name": "DL-1 Правила стандартных/обычных/экстренных изменений"
+    },
+    {
+      "id": "pl-1",
+      "type": "PLATEAU",
+      "name": "PL-1 «Контролируемые изменения»"
+    },
+    {
+      "id": "asm-gap-2",
+      "type": "ASSESSMENT",
+      "name": "ASM-2: медленные ручные согласования"
+    },
+    {
+      "id": "wp-2",
+      "type": "WORK_PACKAGE",
+      "name": "WP-2 Автоодобрение стандартных изменений"
+    },
+    {
+      "id": "dl-2",
+      "type": "DELIVERABLE",
+      "name": "DL-2 Интеграция PR, автопроверок и журнала изменений"
+    },
+    {
+      "id": "pl-2",
+      "type": "PLATEAU",
+      "name": "PL-2 «Валидированные релизы»"
+    },
+    {
+      "id": "asm-gap-3",
+      "type": "ASSESSMENT",
+      "name": "ASM-3: нет замкнутой оценки доли отказов"
+    },
+    {
+      "id": "wp-3",
+      "type": "WORK_PACKAGE",
+      "name": "WP-3 Метрики CFR и ретроспективы"
+    },
+    {
+      "id": "dl-3",
+      "type": "DELIVERABLE",
+      "name": "DL-3 Дашборд надёжности изменений и релизные заметки"
+    },
+    {
+      "id": "pl-3",
+      "type": "PLATEAU",
+      "name": "PL-3 «Быстрые и безопасные релизы»"
+    }
+  ],
+  "relations": [
+    {
+      "id": "rel-1",
+      "type": "ASSOCIATION",
+      "source": "stk-cm",
+      "target": "drv-cab"
+    },
+    {
+      "id": "rel-2",
+      "type": "ASSOCIATION",
+      "source": "stk-dev",
+      "target": "drv-unplan"
+    },
+    {
+      "id": "rel-3",
+      "type": "ASSOCIATION",
+      "source": "stk-ops",
+      "target": "drv-cab"
+    },
+    {
+      "id": "rel-4",
+      "type": "ASSOCIATION",
+      "source": "drv-cab",
+      "target": "asm-chg"
+    },
+    {
+      "id": "rel-5",
+      "type": "ASSOCIATION",
+      "source": "drv-unplan",
+      "target": "asm-chg"
+    },
+    {
+      "id": "rel-6",
+      "type": "INFLUENCE",
+      "source": "asm-chg",
+      "target": "goal-risk"
+    },
+    {
+      "id": "rel-7",
+      "type": "INFLUENCE",
+      "source": "asm-chg",
+      "target": "goal-accept"
+    },
+    {
+      "id": "rel-8",
+      "type": "REALIZATION",
+      "source": "out-cfr",
+      "target": "goal-risk"
+    },
+    {
+      "id": "rel-9",
+      "type": "REALIZATION",
+      "source": "out-std",
+      "target": "goal-accept"
+    },
+    {
+      "id": "rel-10",
+      "type": "INFLUENCE",
+      "source": "prn-peer",
+      "target": "goal-risk"
+    },
+    {
+      "id": "rel-11",
+      "type": "INFLUENCE",
+      "source": "prn-rollback",
+      "target": "goal-accept"
+    },
+    {
+      "id": "rel-12",
+      "type": "REALIZATION",
+      "source": "req-class",
+      "target": "goal-risk"
+    },
+    {
+      "id": "rel-13",
+      "type": "REALIZATION",
+      "source": "req-rollback",
+      "target": "goal-accept"
+    },
+    {
+      "id": "rel-14",
+      "type": "REALIZATION",
+      "source": "req-rel",
+      "target": "goal-risk"
+    },
+    {
+      "id": "rel-15",
+      "type": "REALIZATION",
+      "source": "req-val",
+      "target": "goal-accept"
+    },
+    {
+      "id": "rel-16",
+      "type": "REALIZATION",
+      "source": "req-audit",
+      "target": "goal-risk"
+    },
+    {
+      "id": "rel-17",
+      "type": "ASSIGNMENT",
+      "source": "role-cm",
+      "target": "proc-chg"
+    },
+    {
+      "id": "rel-18",
+      "type": "ASSIGNMENT",
+      "source": "role-rm",
+      "target": "proc-rel"
+    },
+    {
+      "id": "rel-19",
+      "type": "REALIZATION",
+      "source": "proc-rel",
+      "target": "svc-chg"
+    },
+    {
+      "id": "rel-20",
+      "type": "SERVING",
+      "source": "app-chg",
+      "target": "proc-chg"
+    },
+    {
+      "id": "rel-21",
+      "type": "SERVING",
+      "source": "app-stage",
+      "target": "proc-rel"
+    },
+    {
+      "id": "rel-22",
+      "type": "ACCESS",
+      "source": "proc-rel",
+      "target": "do-relnotes"
+    },
+    {
+      "id": "rel-23",
+      "type": "TRIGGERING",
+      "source": "proc-chg",
+      "target": "proc-rel"
+    },
+    {
+      "id": "rel-24",
+      "type": "REALIZATION",
+      "source": "proc-chg",
+      "target": "req-class"
+    },
+    {
+      "id": "rel-25",
+      "type": "REALIZATION",
+      "source": "do-relnotes",
+      "target": "req-rollback"
+    },
+    {
+      "id": "rel-26",
+      "type": "REALIZATION",
+      "source": "app-chg",
+      "target": "req-rel"
+    },
+    {
+      "id": "rel-27",
+      "type": "REALIZATION",
+      "source": "app-stage",
+      "target": "req-val"
+    },
+    {
+      "id": "rel-28",
+      "type": "REALIZATION",
+      "source": "app-chg",
+      "target": "req-audit"
+    },
+    {
+      "id": "rel-29",
+      "type": "AGGREGATION",
+      "source": "grp-production-releases",
+      "target": "req-class",
+      "properties": {
+        "module": "M-CHG-REL"
+      }
+    },
+    {
+      "id": "rel-30",
+      "type": "AGGREGATION",
+      "source": "grp-production-releases",
+      "target": "req-rollback",
+      "properties": {
+        "module": "M-CHG-REL"
+      }
+    },
+    {
+      "id": "rel-31",
+      "type": "AGGREGATION",
+      "source": "grp-production-releases",
+      "target": "req-val",
+      "properties": {
+        "module": "M-CHG-REL"
+      }
+    },
+    {
+      "id": "rel-32",
+      "type": "ASSOCIATION",
+      "source": "asm-gap-1",
+      "target": "pl-0"
+    },
+    {
+      "id": "rel-33",
+      "type": "ASSOCIATION",
+      "source": "asm-gap-1",
+      "target": "pl-1"
+    },
+    {
+      "id": "rel-34",
+      "type": "REALIZATION",
+      "source": "wp-1",
+      "target": "dl-1"
+    },
+    {
+      "id": "rel-35",
+      "type": "REALIZATION",
+      "source": "wp-1",
+      "target": "pl-1"
+    },
+    {
+      "id": "rel-36",
+      "type": "ASSOCIATION",
+      "source": "asm-gap-2",
+      "target": "pl-1"
+    },
+    {
+      "id": "rel-37",
+      "type": "ASSOCIATION",
+      "source": "asm-gap-2",
+      "target": "pl-2"
+    },
+    {
+      "id": "rel-38",
+      "type": "REALIZATION",
+      "source": "wp-2",
+      "target": "dl-2"
+    },
+    {
+      "id": "rel-39",
+      "type": "REALIZATION",
+      "source": "wp-2",
+      "target": "pl-2"
+    },
+    {
+      "id": "rel-40",
+      "type": "ASSOCIATION",
+      "source": "asm-gap-3",
+      "target": "pl-2"
+    },
+    {
+      "id": "rel-41",
+      "type": "ASSOCIATION",
+      "source": "asm-gap-3",
+      "target": "pl-3"
+    },
+    {
+      "id": "rel-42",
+      "type": "REALIZATION",
+      "source": "wp-3",
+      "target": "dl-3"
+    },
+    {
+      "id": "rel-43",
+      "type": "REALIZATION",
+      "source": "wp-3",
+      "target": "pl-3"
+    }
+  ],
+  "views": [
+    {
+      "id": "motivation",
+      "name": "Мотивация",
+      "viewNodes": [
+        {
+          "elementId": "stk-cm",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "elementId": "stk-dev",
+          "x": 280,
+          "y": 40
+        },
+        {
+          "elementId": "stk-ops",
+          "x": 520,
+          "y": 40
+        },
+        {
+          "elementId": "drv-cab",
+          "x": 40,
+          "y": 170
+        },
+        {
+          "elementId": "drv-unplan",
+          "x": 280,
+          "y": 170
+        },
+        {
+          "elementId": "asm-chg",
+          "x": 40,
+          "y": 300
+        },
+        {
+          "elementId": "goal-risk",
+          "x": 40,
+          "y": 430
+        },
+        {
+          "elementId": "goal-accept",
+          "x": 280,
+          "y": 430
+        },
+        {
+          "elementId": "out-cfr",
+          "x": 40,
+          "y": 560
+        },
+        {
+          "elementId": "out-std",
+          "x": 280,
+          "y": 560
+        },
+        {
+          "elementId": "prn-peer",
+          "x": 520,
+          "y": 560
+        },
+        {
+          "elementId": "prn-rollback",
+          "x": 760,
+          "y": 560
+        },
+        {
+          "elementId": "req-class",
+          "x": 40,
+          "y": 690
+        },
+        {
+          "elementId": "req-rollback",
+          "x": 280,
+          "y": 690
+        },
+        {
+          "elementId": "req-rel",
+          "x": 520,
+          "y": 690
+        },
+        {
+          "elementId": "req-val",
+          "x": 760,
+          "y": 690
+        },
+        {
+          "elementId": "req-audit",
+          "x": 1000,
+          "y": 690
+        }
+      ],
+      "viewEdges": [
+        {
+          "relationId": "rel-1"
+        },
+        {
+          "relationId": "rel-2"
+        },
+        {
+          "relationId": "rel-3"
+        },
+        {
+          "relationId": "rel-4"
+        },
+        {
+          "relationId": "rel-5"
+        },
+        {
+          "relationId": "rel-6"
+        },
+        {
+          "relationId": "rel-7"
+        },
+        {
+          "relationId": "rel-8"
+        },
+        {
+          "relationId": "rel-9"
+        },
+        {
+          "relationId": "rel-10"
+        },
+        {
+          "relationId": "rel-11"
+        },
+        {
+          "relationId": "rel-12"
+        },
+        {
+          "relationId": "rel-13"
+        },
+        {
+          "relationId": "rel-14"
+        },
+        {
+          "relationId": "rel-15"
+        },
+        {
+          "relationId": "rel-16"
+        }
+      ]
+    },
+    {
+      "id": "solution",
+      "name": "Типовое решение",
+      "viewNodes": [
+        {
+          "elementId": "role-cm",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "elementId": "role-rm",
+          "x": 280,
+          "y": 40
+        },
+        {
+          "elementId": "proc-chg",
+          "x": 40,
+          "y": 170
+        },
+        {
+          "elementId": "proc-rel",
+          "x": 280,
+          "y": 170
+        },
+        {
+          "elementId": "svc-chg",
+          "x": 520,
+          "y": 170
+        },
+        {
+          "elementId": "app-chg",
+          "x": 40,
+          "y": 300
+        },
+        {
+          "elementId": "app-stage",
+          "x": 280,
+          "y": 300
+        },
+        {
+          "elementId": "do-relnotes",
+          "x": 40,
+          "y": 430
+        },
+        {
+          "elementId": "req-class",
+          "x": 40,
+          "y": 560
+        },
+        {
+          "elementId": "req-rollback",
+          "x": 280,
+          "y": 560
+        },
+        {
+          "elementId": "req-rel",
+          "x": 520,
+          "y": 560
+        },
+        {
+          "elementId": "req-val",
+          "x": 760,
+          "y": 560
+        },
+        {
+          "elementId": "req-audit",
+          "x": 1000,
+          "y": 560
+        }
+      ],
+      "viewEdges": [
+        {
+          "relationId": "rel-17"
+        },
+        {
+          "relationId": "rel-18"
+        },
+        {
+          "relationId": "rel-19"
+        },
+        {
+          "relationId": "rel-20"
+        },
+        {
+          "relationId": "rel-21"
+        },
+        {
+          "relationId": "rel-22"
+        },
+        {
+          "relationId": "rel-23"
+        },
+        {
+          "relationId": "rel-24"
+        },
+        {
+          "relationId": "rel-25"
+        },
+        {
+          "relationId": "rel-26"
+        },
+        {
+          "relationId": "rel-27"
+        },
+        {
+          "relationId": "rel-28"
+        }
+      ]
+    },
+    {
+      "id": "groupings",
+      "name": "Группировки и требования",
+      "viewNodes": [
+        {
+          "elementId": "grp-production-releases",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "elementId": "sys-prod-rel",
+          "x": 40,
+          "y": 170
+        },
+        {
+          "elementId": "req-class",
+          "x": 40,
+          "y": 300
+        },
+        {
+          "elementId": "req-rollback",
+          "x": 280,
+          "y": 300
+        },
+        {
+          "elementId": "req-val",
+          "x": 520,
+          "y": 300
+        }
+      ],
+      "viewEdges": [
+        {
+          "relationId": "rel-29"
+        },
+        {
+          "relationId": "rel-30"
+        },
+        {
+          "relationId": "rel-31"
+        }
+      ]
+    },
+    {
+      "id": "roadmap",
+      "name": "Дорожная карта",
+      "viewNodes": [
+        {
+          "elementId": "pl-0",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "elementId": "pl-1",
+          "x": 280,
+          "y": 40
+        },
+        {
+          "elementId": "pl-2",
+          "x": 520,
+          "y": 40
+        },
+        {
+          "elementId": "pl-3",
+          "x": 760,
+          "y": 40
+        },
+        {
+          "elementId": "asm-gap-1",
+          "x": 40,
+          "y": 170
+        },
+        {
+          "elementId": "asm-gap-2",
+          "x": 280,
+          "y": 170
+        },
+        {
+          "elementId": "asm-gap-3",
+          "x": 520,
+          "y": 170
+        },
+        {
+          "elementId": "wp-1",
+          "x": 40,
+          "y": 300
+        },
+        {
+          "elementId": "wp-2",
+          "x": 280,
+          "y": 300
+        },
+        {
+          "elementId": "wp-3",
+          "x": 520,
+          "y": 300
+        },
+        {
+          "elementId": "dl-1",
+          "x": 40,
+          "y": 430
+        },
+        {
+          "elementId": "dl-2",
+          "x": 280,
+          "y": 430
+        },
+        {
+          "elementId": "dl-3",
+          "x": 520,
+          "y": 430
+        }
+      ],
+      "viewEdges": [
+        {
+          "relationId": "rel-32"
+        },
+        {
+          "relationId": "rel-33"
+        },
+        {
+          "relationId": "rel-34"
+        },
+        {
+          "relationId": "rel-35"
+        },
+        {
+          "relationId": "rel-36"
+        },
+        {
+          "relationId": "rel-37"
+        },
+        {
+          "relationId": "rel-38"
+        },
+        {
+          "relationId": "rel-39"
+        },
+        {
+          "relationId": "rel-40"
+        },
+        {
+          "relationId": "rel-41"
+        },
+        {
+          "relationId": "rel-42"
+        },
+        {
+          "relationId": "rel-43"
+        }
+      ]
+    }
+  ]
+}

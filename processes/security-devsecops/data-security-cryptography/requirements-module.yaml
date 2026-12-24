@@ -1,0 +1,76 @@
+# Манифест модуля M-DATA-SEC «Безопасность данных и криптография».
+# Требования описаны в requirements/T-<DOM>-NNN.md в формате каталога mess-systems/requirements.
+# Режимы принятия те же, что в adoption.yaml репозитория requirements: inherit, refine, waive.
+
+id: M-DATA-SEC
+title: Безопасность данных и криптография
+domain: security-devsecops
+metamodel: archimate-4
+status: draft
+owner: role-security-engineers
+
+requirements:
+  catalog: https://github.com/mess-systems/requirements
+  release: 0.1.0
+  reused:
+    - {id: T-GOV-002, title: Сроки хранения всех видов данных, stage: 1}
+    - {id: T-IAM-008, title: Секреты из внешнего хранилища секретов, stage: 1}
+  new:
+    - {id: T-SEC-005, file: requirements/T-SEC-005.md, stage: 1}
+    - {id: T-SEC-006, file: requirements/T-SEC-006.md, stage: 1}
+    - {id: T-SEC-007, file: requirements/T-SEC-007.md, stage: 2}
+    - {id: T-SEC-008, file: requirements/T-SEC-008.md, stage: 2}
+
+proposed_set:
+  id: data-security-crypto-baseline
+  kind: set
+  title: Безопасность данных и криптография
+  items: [T-GOV-002, T-IAM-008, T-SEC-005, T-SEC-006, T-SEC-007, T-SEC-008]
+
+motivation:
+  stakeholders: [stk-sec, stk-dpo]
+  drivers: [drv-breach, drv-exp]
+  goals: [goal-class, goal-crypto]
+  requirement_links:
+    req-class: T-SEC-005
+    req-enc: T-SEC-006
+    req-kms: T-SEC-007
+    req-mask: T-SEC-008
+    req-ret: T-GOV-002
+    req-sec: T-IAM-008
+
+groupings:
+  - id: sensitive-data-stores
+    title: Хранилища чувствительных данных
+    membership: 'базы данных, объектные хранилища и архивы с ПДн и конфиденциальными данными'
+    attach:
+      - {id: T-SEC-005, mode: inherit}
+      - {id: T-SEC-006, mode: inherit}
+      - {id: T-SEC-007, mode: inherit}
+      - {id: T-GOV-002, mode: inherit}
+
+inheritance_rules:
+  - Требование привязывается к группировке связью Aggregation от группировки к Requirement.
+  - Вложенная группировка наследует требования родительской; циклы запрещены.
+  - Элемент в нескольких группировках получает объединение требований без дублей.
+  - Действующие требования вычисляются, в элемент не копируются; для каждого видно источник (группировка и модуль).
+  - Исключение или уточнение задаётся только через adoption.yaml проекта (waive с причиной, владельцем и сроком пересмотра; refine со ссылкой by).
+  - Изменение членства или привязки, предложенное агентом, применяется только после принятия proposal человеком.
+
+standards:
+  - {standard: NIST CSF 2.0, ids: [PR.DS]}
+  - {standard: COBIT 7, ids: [DSS05, APO14]}
+  - {standard: ITIL (Version 5) / ITIL 4, ids: [Information security management]}
+
+mappings:
+  - framework: NIST CSF 2.0
+    url: https://www.nist.gov/cyberframework
+    ids: [PR.DS]
+  - framework: COBIT 7
+    url: https://www.isaca.org/resources/cobit
+    ids: [DSS05, APO14]
+  - framework: ITIL (Version 5) / ITIL 4
+    url: https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154
+    ids: [Information security management]
+
+reference_model: reference-model.arch.json

@@ -1,0 +1,76 @@
+# Манифест модуля M-AI-MLSECOPS «Жизненный цикл моделей ИИ, evals и MLSecOps».
+# Требования описаны в requirements/T-<DOM>-NNN.md в формате каталога mess-systems/requirements.
+# Режимы принятия те же, что в adoption.yaml репозитория requirements: inherit, refine, waive.
+
+id: M-AI-MLSECOPS
+title: 'Жизненный цикл моделей ИИ, evals и MLSecOps'
+domain: ai-governance-mlsecops
+metamodel: archimate-4
+status: draft
+owner: role-ml-engineering
+
+requirements:
+  catalog: https://github.com/mess-systems/requirements
+  release: 0.1.0
+  reused:
+    - {id: T-AI-003, title: Экспорт трассировок вызовов моделей по OTLP, stage: 2}
+  new:
+    - {id: T-AI-013, file: requirements/T-AI-013.md, stage: 1}
+    - {id: T-AI-014, file: requirements/T-AI-014.md, stage: 2}
+    - {id: T-AI-015, file: requirements/T-AI-015.md, stage: 3}
+    - {id: T-AI-016, file: requirements/T-AI-016.md, stage: 1}
+    - {id: T-ADLC-004, file: requirements/T-ADLC-004.md, stage: 1}
+
+proposed_set:
+  id: ai-mlsecops-baseline
+  kind: set
+  title: 'Жизненный цикл моделей, evals и MLSecOps'
+  items: [T-AI-003, T-AI-013, T-AI-014, T-AI-015, T-AI-016, T-ADLC-004]
+
+motivation:
+  stakeholders: [stk-ml, stk-sec]
+  drivers: [drv-pickle, drv-regress]
+  goals: [goal-file, goal-eval, goal-rob]
+  requirement_links:
+    req-file: T-AI-013
+    req-vln: T-AI-014
+    req-rob: T-AI-015
+    req-reg: T-AI-016
+    req-evals: T-ADLC-004
+    req-otlp: T-AI-003
+
+groupings:
+  - id: ml-models-and-agents
+    title: Модели и агенты в разработке
+    membership: 'обученные веса, дообученные адаптеры, промпты и агентные сценарии'
+    attach:
+      - {id: T-AI-013, mode: inherit}
+      - {id: T-AI-016, mode: inherit}
+      - {id: T-ADLC-004, mode: inherit}
+
+inheritance_rules:
+  - Требование привязывается к группировке связью Aggregation от группировки к Requirement.
+  - Вложенная группировка наследует требования родительской; циклы запрещены.
+  - Элемент в нескольких группировках получает объединение требований без дублей.
+  - Действующие требования вычисляются, в элемент не копируются; для каждого видно источник (группировка и модуль).
+  - Исключение или уточнение задаётся только через adoption.yaml проекта (waive с причиной, владельцем и сроком пересмотра; refine со ссылкой by).
+  - Изменение членства или привязки, предложенное агентом, применяется только после принятия proposal человеком.
+
+standards:
+  - {standard: NIST AI RMF 1.0, ids: [MEASURE]}
+  - {standard: 'ISO/IEC 42001:2023', ids: [A.6]}
+  - {standard: DevSecOps Assessment Framework, ids: [T-MLMODEL-FILE, T-MLMODEL-VLN, T-MLMODEL-ROB]}
+
+mappings:
+  - framework: NIST AI RMF 1.0
+    url: https://www.nist.gov/itl/ai-risk-management-framework
+    ids: [MEASURE]
+  - framework: 'ISO/IEC 42001:2023'
+    url: https://www.iso.org/standard/81230.html
+    ids: [A.6]
+  - framework: DevSecOps Assessment Framework
+    url: https://github.com/Jet-Security-Team/DevSecOps-Assessment-Framework
+    license: Beer-Ware Revision 42
+    ids: [T-MLMODEL-FILE, T-MLMODEL-VLN, T-MLMODEL-ROB]
+
+reference_model: reference-model.arch.json

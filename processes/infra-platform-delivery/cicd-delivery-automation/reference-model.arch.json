@@ -1,0 +1,927 @@
+{
+  "$schema": "https://mess.systems/schemas/linked-workspace/archjson/1.json",
+  "name": "M-CICD CI/CD и автоматизация поставки: типовое решение",
+  "elements": [
+    {
+      "id": "stk-dev",
+      "type": "STAKEHOLDER",
+      "name": "Разработчики"
+    },
+    {
+      "id": "stk-qa",
+      "type": "STAKEHOLDER",
+      "name": "Инженеры качества"
+    },
+    {
+      "id": "stk-ops",
+      "type": "STAKEHOLDER",
+      "name": "Эксплуатация"
+    },
+    {
+      "id": "drv-manual-dep",
+      "type": "DRIVER",
+      "name": "Ручное развёртывание приводит к простоям и ошибкам"
+    },
+    {
+      "id": "drv-slow-fb",
+      "type": "DRIVER",
+      "name": "Долгие ручные проверки задерживают выпуски"
+    },
+    {
+      "id": "asm-cicd",
+      "type": "ASSESSMENT",
+      "name": "Показатели поставки (lead time, частота, доля отказов)"
+    },
+    {
+      "id": "goal-ci",
+      "type": "GOAL",
+      "name": "Каждое изменение собирается и проверяется автоматически"
+    },
+    {
+      "id": "goal-cd",
+      "type": "GOAL",
+      "name": "Артефакт продвигается между средами без пересборки"
+    },
+    {
+      "id": "out-auto",
+      "type": "OUTCOME",
+      "name": "Автоматизированная доставка"
+    },
+    {
+      "id": "out-green",
+      "type": "OUTCOME",
+      "name": "Надёжность сборок"
+    },
+    {
+      "id": "prn-once",
+      "type": "PRINCIPLE",
+      "name": "Артефакт собирается один раз и продвигается по средам с разными конфигурациями"
+    },
+    {
+      "id": "prn-fast",
+      "type": "PRINCIPLE",
+      "name": "Поломка основной ветки чинится в первую очередь"
+    },
+    {
+      "id": "req-ci",
+      "type": "REQUIREMENT",
+      "name": "Воспроизводимый конвейер CI",
+      "properties": {
+        "requirementId": "T-SDLC-005"
+      }
+    },
+    {
+      "id": "req-test",
+      "type": "REQUIREMENT",
+      "name": "Автотесты как барьер конвейера",
+      "properties": {
+        "requirementId": "T-SDLC-006"
+      }
+    },
+    {
+      "id": "req-promote",
+      "type": "REQUIREMENT",
+      "name": "Продвижение неизменяемого артефакта",
+      "properties": {
+        "requirementId": "T-SDLC-007"
+      }
+    },
+    {
+      "id": "req-gitops",
+      "type": "REQUIREMENT",
+      "name": "Декларативный выкат и откат",
+      "properties": {
+        "requirementId": "T-SDLC-008"
+      }
+    },
+    {
+      "id": "req-token",
+      "type": "REQUIREMENT",
+      "name": "Краткоживущие токены задания CI",
+      "properties": {
+        "requirementId": "T-IAM-025"
+      }
+    },
+    {
+      "id": "role-devops",
+      "type": "ROLE",
+      "name": "Инженер поставки / DevOps"
+    },
+    {
+      "id": "role-qa",
+      "type": "ROLE",
+      "name": "Инженер по автоматизации тестирования"
+    },
+    {
+      "id": "proc-ci",
+      "type": "PROCESS",
+      "name": "Непрерывная интеграция и сборка"
+    },
+    {
+      "id": "proc-cd",
+      "type": "PROCESS",
+      "name": "Непрерывная доставка"
+    },
+    {
+      "id": "app-ci",
+      "type": "APPLICATION_COMPONENT",
+      "name": "Платформа CI"
+    },
+    {
+      "id": "app-cd",
+      "type": "APPLICATION_COMPONENT",
+      "name": "Контроллер GitOps / CD"
+    },
+    {
+      "id": "app-reg",
+      "type": "APPLICATION_COMPONENT",
+      "name": "Реестр артефактов и образов"
+    },
+    {
+      "id": "do-pipe",
+      "type": "DATA_OBJECT",
+      "name": "Определения конвейеров"
+    },
+    {
+      "id": "svc-cicd",
+      "type": "SERVICE",
+      "name": "Сервис автоматической поставки"
+    },
+    {
+      "id": "sys-ci-runner",
+      "type": "APPLICATION_COMPONENT",
+      "name": "Ферма эфемерных раннеров CI"
+    },
+    {
+      "id": "grp-ci-cd-pipelines",
+      "type": "GROUPING",
+      "name": "Конвейеры CI/CD",
+      "properties": {
+        "groupingId": "ci-cd-pipelines"
+      },
+      "memberIds": [
+        "sys-ci-runner"
+      ]
+    },
+    {
+      "id": "pl-0",
+      "type": "PLATEAU",
+      "name": "PL-0 «Ручные сборки»"
+    },
+    {
+      "id": "asm-gap-1",
+      "type": "ASSESSMENT",
+      "name": "ASM-1: нет CI и автотестов"
+    },
+    {
+      "id": "wp-1",
+      "type": "WORK_PACKAGE",
+      "name": "WP-1 Конвейер CI и автотесты"
+    },
+    {
+      "id": "dl-1",
+      "type": "DELIVERABLE",
+      "name": "DL-1 CI-конфигурации и блокирующие тесты"
+    },
+    {
+      "id": "pl-1",
+      "type": "PLATEAU",
+      "name": "PL-1 «Автоматический CI»"
+    },
+    {
+      "id": "asm-gap-2",
+      "type": "ASSESSMENT",
+      "name": "ASM-2: доставка в среды выполняется скриптами"
+    },
+    {
+      "id": "wp-2",
+      "type": "WORK_PACKAGE",
+      "name": "WP-2 Реестр артефактов и CD"
+    },
+    {
+      "id": "dl-2",
+      "type": "DELIVERABLE",
+      "name": "DL-2 Продвижение неизменяемых артефактов"
+    },
+    {
+      "id": "pl-2",
+      "type": "PLATEAU",
+      "name": "PL-2 «Непрерывная доставка»"
+    },
+    {
+      "id": "asm-gap-3",
+      "type": "ASSESSMENT",
+      "name": "ASM-3: нет GitOps и canary-выкатов"
+    },
+    {
+      "id": "wp-3",
+      "type": "WORK_PACKAGE",
+      "name": "WP-3 GitOps и безопасные стратегии выката"
+    },
+    {
+      "id": "dl-3",
+      "type": "DELIVERABLE",
+      "name": "DL-3 Декларативное развёртывание и проверенный откат"
+    },
+    {
+      "id": "pl-3",
+      "type": "PLATEAU",
+      "name": "PL-3 «Зрелая поставка»"
+    }
+  ],
+  "relations": [
+    {
+      "id": "rel-1",
+      "type": "ASSOCIATION",
+      "source": "stk-dev",
+      "target": "drv-manual-dep"
+    },
+    {
+      "id": "rel-2",
+      "type": "ASSOCIATION",
+      "source": "stk-qa",
+      "target": "drv-slow-fb"
+    },
+    {
+      "id": "rel-3",
+      "type": "ASSOCIATION",
+      "source": "stk-ops",
+      "target": "drv-manual-dep"
+    },
+    {
+      "id": "rel-4",
+      "type": "ASSOCIATION",
+      "source": "drv-manual-dep",
+      "target": "asm-cicd"
+    },
+    {
+      "id": "rel-5",
+      "type": "ASSOCIATION",
+      "source": "drv-slow-fb",
+      "target": "asm-cicd"
+    },
+    {
+      "id": "rel-6",
+      "type": "INFLUENCE",
+      "source": "asm-cicd",
+      "target": "goal-ci"
+    },
+    {
+      "id": "rel-7",
+      "type": "INFLUENCE",
+      "source": "asm-cicd",
+      "target": "goal-cd"
+    },
+    {
+      "id": "rel-8",
+      "type": "REALIZATION",
+      "source": "out-auto",
+      "target": "goal-ci"
+    },
+    {
+      "id": "rel-9",
+      "type": "REALIZATION",
+      "source": "out-green",
+      "target": "goal-cd"
+    },
+    {
+      "id": "rel-10",
+      "type": "INFLUENCE",
+      "source": "prn-once",
+      "target": "goal-ci"
+    },
+    {
+      "id": "rel-11",
+      "type": "INFLUENCE",
+      "source": "prn-fast",
+      "target": "goal-cd"
+    },
+    {
+      "id": "rel-12",
+      "type": "REALIZATION",
+      "source": "req-ci",
+      "target": "goal-ci"
+    },
+    {
+      "id": "rel-13",
+      "type": "REALIZATION",
+      "source": "req-test",
+      "target": "goal-cd"
+    },
+    {
+      "id": "rel-14",
+      "type": "REALIZATION",
+      "source": "req-promote",
+      "target": "goal-ci"
+    },
+    {
+      "id": "rel-15",
+      "type": "REALIZATION",
+      "source": "req-gitops",
+      "target": "goal-cd"
+    },
+    {
+      "id": "rel-16",
+      "type": "REALIZATION",
+      "source": "req-token",
+      "target": "goal-ci"
+    },
+    {
+      "id": "rel-17",
+      "type": "ASSIGNMENT",
+      "source": "role-devops",
+      "target": "proc-cd"
+    },
+    {
+      "id": "rel-18",
+      "type": "ASSIGNMENT",
+      "source": "role-qa",
+      "target": "proc-ci"
+    },
+    {
+      "id": "rel-19",
+      "type": "REALIZATION",
+      "source": "proc-cd",
+      "target": "svc-cicd"
+    },
+    {
+      "id": "rel-20",
+      "type": "SERVING",
+      "source": "app-ci",
+      "target": "proc-ci"
+    },
+    {
+      "id": "rel-21",
+      "type": "SERVING",
+      "source": "app-cd",
+      "target": "proc-cd"
+    },
+    {
+      "id": "rel-22",
+      "type": "FLOW",
+      "source": "app-ci",
+      "target": "app-reg"
+    },
+    {
+      "id": "rel-23",
+      "type": "FLOW",
+      "source": "app-reg",
+      "target": "app-cd"
+    },
+    {
+      "id": "rel-24",
+      "type": "ACCESS",
+      "source": "app-ci",
+      "target": "do-pipe"
+    },
+    {
+      "id": "rel-25",
+      "type": "TRIGGERING",
+      "source": "proc-ci",
+      "target": "proc-cd"
+    },
+    {
+      "id": "rel-26",
+      "type": "REALIZATION",
+      "source": "app-ci",
+      "target": "req-ci"
+    },
+    {
+      "id": "rel-27",
+      "type": "REALIZATION",
+      "source": "proc-ci",
+      "target": "req-test"
+    },
+    {
+      "id": "rel-28",
+      "type": "REALIZATION",
+      "source": "app-reg",
+      "target": "req-promote"
+    },
+    {
+      "id": "rel-29",
+      "type": "REALIZATION",
+      "source": "app-cd",
+      "target": "req-gitops"
+    },
+    {
+      "id": "rel-30",
+      "type": "REALIZATION",
+      "source": "app-ci",
+      "target": "req-token"
+    },
+    {
+      "id": "rel-31",
+      "type": "AGGREGATION",
+      "source": "grp-ci-cd-pipelines",
+      "target": "req-ci",
+      "properties": {
+        "module": "M-CICD"
+      }
+    },
+    {
+      "id": "rel-32",
+      "type": "AGGREGATION",
+      "source": "grp-ci-cd-pipelines",
+      "target": "req-test",
+      "properties": {
+        "module": "M-CICD"
+      }
+    },
+    {
+      "id": "rel-33",
+      "type": "AGGREGATION",
+      "source": "grp-ci-cd-pipelines",
+      "target": "req-token",
+      "properties": {
+        "module": "M-CICD"
+      }
+    },
+    {
+      "id": "rel-34",
+      "type": "ASSOCIATION",
+      "source": "asm-gap-1",
+      "target": "pl-0"
+    },
+    {
+      "id": "rel-35",
+      "type": "ASSOCIATION",
+      "source": "asm-gap-1",
+      "target": "pl-1"
+    },
+    {
+      "id": "rel-36",
+      "type": "REALIZATION",
+      "source": "wp-1",
+      "target": "dl-1"
+    },
+    {
+      "id": "rel-37",
+      "type": "REALIZATION",
+      "source": "wp-1",
+      "target": "pl-1"
+    },
+    {
+      "id": "rel-38",
+      "type": "ASSOCIATION",
+      "source": "asm-gap-2",
+      "target": "pl-1"
+    },
+    {
+      "id": "rel-39",
+      "type": "ASSOCIATION",
+      "source": "asm-gap-2",
+      "target": "pl-2"
+    },
+    {
+      "id": "rel-40",
+      "type": "REALIZATION",
+      "source": "wp-2",
+      "target": "dl-2"
+    },
+    {
+      "id": "rel-41",
+      "type": "REALIZATION",
+      "source": "wp-2",
+      "target": "pl-2"
+    },
+    {
+      "id": "rel-42",
+      "type": "ASSOCIATION",
+      "source": "asm-gap-3",
+      "target": "pl-2"
+    },
+    {
+      "id": "rel-43",
+      "type": "ASSOCIATION",
+      "source": "asm-gap-3",
+      "target": "pl-3"
+    },
+    {
+      "id": "rel-44",
+      "type": "REALIZATION",
+      "source": "wp-3",
+      "target": "dl-3"
+    },
+    {
+      "id": "rel-45",
+      "type": "REALIZATION",
+      "source": "wp-3",
+      "target": "pl-3"
+    }
+  ],
+  "views": [
+    {
+      "id": "motivation",
+      "name": "Мотивация",
+      "viewNodes": [
+        {
+          "elementId": "stk-dev",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "elementId": "stk-qa",
+          "x": 280,
+          "y": 40
+        },
+        {
+          "elementId": "stk-ops",
+          "x": 520,
+          "y": 40
+        },
+        {
+          "elementId": "drv-manual-dep",
+          "x": 40,
+          "y": 170
+        },
+        {
+          "elementId": "drv-slow-fb",
+          "x": 280,
+          "y": 170
+        },
+        {
+          "elementId": "asm-cicd",
+          "x": 40,
+          "y": 300
+        },
+        {
+          "elementId": "goal-ci",
+          "x": 40,
+          "y": 430
+        },
+        {
+          "elementId": "goal-cd",
+          "x": 280,
+          "y": 430
+        },
+        {
+          "elementId": "out-auto",
+          "x": 40,
+          "y": 560
+        },
+        {
+          "elementId": "out-green",
+          "x": 280,
+          "y": 560
+        },
+        {
+          "elementId": "prn-once",
+          "x": 520,
+          "y": 560
+        },
+        {
+          "elementId": "prn-fast",
+          "x": 760,
+          "y": 560
+        },
+        {
+          "elementId": "req-ci",
+          "x": 40,
+          "y": 690
+        },
+        {
+          "elementId": "req-test",
+          "x": 280,
+          "y": 690
+        },
+        {
+          "elementId": "req-promote",
+          "x": 520,
+          "y": 690
+        },
+        {
+          "elementId": "req-gitops",
+          "x": 760,
+          "y": 690
+        },
+        {
+          "elementId": "req-token",
+          "x": 1000,
+          "y": 690
+        }
+      ],
+      "viewEdges": [
+        {
+          "relationId": "rel-1"
+        },
+        {
+          "relationId": "rel-2"
+        },
+        {
+          "relationId": "rel-3"
+        },
+        {
+          "relationId": "rel-4"
+        },
+        {
+          "relationId": "rel-5"
+        },
+        {
+          "relationId": "rel-6"
+        },
+        {
+          "relationId": "rel-7"
+        },
+        {
+          "relationId": "rel-8"
+        },
+        {
+          "relationId": "rel-9"
+        },
+        {
+          "relationId": "rel-10"
+        },
+        {
+          "relationId": "rel-11"
+        },
+        {
+          "relationId": "rel-12"
+        },
+        {
+          "relationId": "rel-13"
+        },
+        {
+          "relationId": "rel-14"
+        },
+        {
+          "relationId": "rel-15"
+        },
+        {
+          "relationId": "rel-16"
+        }
+      ]
+    },
+    {
+      "id": "solution",
+      "name": "Типовое решение",
+      "viewNodes": [
+        {
+          "elementId": "role-devops",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "elementId": "role-qa",
+          "x": 280,
+          "y": 40
+        },
+        {
+          "elementId": "proc-ci",
+          "x": 40,
+          "y": 170
+        },
+        {
+          "elementId": "proc-cd",
+          "x": 280,
+          "y": 170
+        },
+        {
+          "elementId": "svc-cicd",
+          "x": 520,
+          "y": 170
+        },
+        {
+          "elementId": "app-ci",
+          "x": 40,
+          "y": 300
+        },
+        {
+          "elementId": "app-cd",
+          "x": 280,
+          "y": 300
+        },
+        {
+          "elementId": "app-reg",
+          "x": 520,
+          "y": 300
+        },
+        {
+          "elementId": "do-pipe",
+          "x": 40,
+          "y": 430
+        },
+        {
+          "elementId": "req-ci",
+          "x": 40,
+          "y": 560
+        },
+        {
+          "elementId": "req-test",
+          "x": 280,
+          "y": 560
+        },
+        {
+          "elementId": "req-promote",
+          "x": 520,
+          "y": 560
+        },
+        {
+          "elementId": "req-gitops",
+          "x": 760,
+          "y": 560
+        },
+        {
+          "elementId": "req-token",
+          "x": 1000,
+          "y": 560
+        }
+      ],
+      "viewEdges": [
+        {
+          "relationId": "rel-17"
+        },
+        {
+          "relationId": "rel-18"
+        },
+        {
+          "relationId": "rel-19"
+        },
+        {
+          "relationId": "rel-20"
+        },
+        {
+          "relationId": "rel-21"
+        },
+        {
+          "relationId": "rel-22"
+        },
+        {
+          "relationId": "rel-23"
+        },
+        {
+          "relationId": "rel-24"
+        },
+        {
+          "relationId": "rel-25"
+        },
+        {
+          "relationId": "rel-26"
+        },
+        {
+          "relationId": "rel-27"
+        },
+        {
+          "relationId": "rel-28"
+        },
+        {
+          "relationId": "rel-29"
+        },
+        {
+          "relationId": "rel-30"
+        }
+      ]
+    },
+    {
+      "id": "groupings",
+      "name": "Группировки и требования",
+      "viewNodes": [
+        {
+          "elementId": "grp-ci-cd-pipelines",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "elementId": "sys-ci-runner",
+          "x": 40,
+          "y": 170
+        },
+        {
+          "elementId": "req-ci",
+          "x": 40,
+          "y": 300
+        },
+        {
+          "elementId": "req-test",
+          "x": 280,
+          "y": 300
+        },
+        {
+          "elementId": "req-token",
+          "x": 520,
+          "y": 300
+        }
+      ],
+      "viewEdges": [
+        {
+          "relationId": "rel-31"
+        },
+        {
+          "relationId": "rel-32"
+        },
+        {
+          "relationId": "rel-33"
+        }
+      ]
+    },
+    {
+      "id": "roadmap",
+      "name": "Дорожная карта",
+      "viewNodes": [
+        {
+          "elementId": "pl-0",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "elementId": "pl-1",
+          "x": 280,
+          "y": 40
+        },
+        {
+          "elementId": "pl-2",
+          "x": 520,
+          "y": 40
+        },
+        {
+          "elementId": "pl-3",
+          "x": 760,
+          "y": 40
+        },
+        {
+          "elementId": "asm-gap-1",
+          "x": 40,
+          "y": 170
+        },
+        {
+          "elementId": "asm-gap-2",
+          "x": 280,
+          "y": 170
+        },
+        {
+          "elementId": "asm-gap-3",
+          "x": 520,
+          "y": 170
+        },
+        {
+          "elementId": "wp-1",
+          "x": 40,
+          "y": 300
+        },
+        {
+          "elementId": "wp-2",
+          "x": 280,
+          "y": 300
+        },
+        {
+          "elementId": "wp-3",
+          "x": 520,
+          "y": 300
+        },
+        {
+          "elementId": "dl-1",
+          "x": 40,
+          "y": 430
+        },
+        {
+          "elementId": "dl-2",
+          "x": 280,
+          "y": 430
+        },
+        {
+          "elementId": "dl-3",
+          "x": 520,
+          "y": 430
+        }
+      ],
+      "viewEdges": [
+        {
+          "relationId": "rel-34"
+        },
+        {
+          "relationId": "rel-35"
+        },
+        {
+          "relationId": "rel-36"
+        },
+        {
+          "relationId": "rel-37"
+        },
+        {
+          "relationId": "rel-38"
+        },
+        {
+          "relationId": "rel-39"
+        },
+        {
+          "relationId": "rel-40"
+        },
+        {
+          "relationId": "rel-41"
+        },
+        {
+          "relationId": "rel-42"
+        },
+        {
+          "relationId": "rel-43"
+        },
+        {
+          "relationId": "rel-44"
+        },
+        {
+          "relationId": "rel-45"
+        }
+      ]
+    }
+  ]
+}
