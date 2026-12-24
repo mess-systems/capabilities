@@ -1,0 +1,1572 @@
+{
+  "$schema": "https://mess.systems/schemas/linked-workspace/archjson/1.json",
+  "name": "M-SECRETS Управление секретами: типовое решение",
+  "elements": [
+    {
+      "id": "stk-owner",
+      "type": "STAKEHOLDER",
+      "name": "Владелец процесса управления секретами"
+    },
+    {
+      "id": "stk-dev",
+      "type": "STAKEHOLDER",
+      "name": "Разработка"
+    },
+    {
+      "id": "stk-ops",
+      "type": "STAKEHOLDER",
+      "name": "Эксплуатация"
+    },
+    {
+      "id": "stk-sec",
+      "type": "STAKEHOLDER",
+      "name": "Безопасность"
+    },
+    {
+      "id": "stk-sysowner",
+      "type": "STAKEHOLDER",
+      "name": "Владельцы систем"
+    },
+    {
+      "id": "drv-leak",
+      "type": "DRIVER",
+      "name": "Секреты попадают в репозитории, журналы и переписку"
+    },
+    {
+      "id": "drv-static",
+      "type": "DRIVER",
+      "name": "Долгоживущие статические секреты"
+    },
+    {
+      "id": "drv-assurance",
+      "type": "DRIVER",
+      "name": "Внешние и внутренние проверки спрашивают о хранении, ротации и отзыве"
+    },
+    {
+      "id": "drv-agents",
+      "type": "DRIVER",
+      "name": "Автоматизация и агенты тоже нуждаются в учётных данных"
+    },
+    {
+      "id": "asm-current",
+      "type": "ASSESSMENT",
+      "name": "Текущее состояние управления секретами"
+    },
+    {
+      "id": "goal-store",
+      "type": "GOAL",
+      "name": "Все секреты в центральном хранилище"
+    },
+    {
+      "id": "goal-nocode",
+      "type": "GOAL",
+      "name": "Нет секретов в коде, конфигурации, образах и журналах"
+    },
+    {
+      "id": "goal-rotate",
+      "type": "GOAL",
+      "name": "Ротация по расписанию и по событию"
+    },
+    {
+      "id": "goal-identity",
+      "type": "GOAL",
+      "name": "Доступ нагрузок по идентичности"
+    },
+    {
+      "id": "out-inventory",
+      "type": "OUTCOME",
+      "name": "Реестр секретов с владельцами"
+    },
+    {
+      "id": "out-findings",
+      "type": "OUTCOME",
+      "name": "Сканирование не находит действующих секретов"
+    },
+    {
+      "id": "out-rotation",
+      "type": "OUTCOME",
+      "name": "Ротация выполняется автоматически"
+    },
+    {
+      "id": "prn-single",
+      "type": "PRINCIPLE",
+      "name": "Один источник секретов"
+    },
+    {
+      "id": "prn-least",
+      "type": "PRINCIPLE",
+      "name": "Минимальные права"
+    },
+    {
+      "id": "prn-short",
+      "type": "PRINCIPLE",
+      "name": "Чем короче живёт секрет, тем лучше"
+    },
+    {
+      "id": "req-store",
+      "type": "REQUIREMENT",
+      "name": "Секреты из внешнего хранилища секретов",
+      "properties": {
+        "requirementId": "T-IAM-008"
+      }
+    },
+    {
+      "id": "req-registry",
+      "type": "REQUIREMENT",
+      "name": "Реестр секретов с владельцем",
+      "properties": {
+        "requirementId": "T-IAM-036"
+      }
+    },
+    {
+      "id": "req-workload",
+      "type": "REQUIREMENT",
+      "name": "Идентичность нагрузки вместо статического пароля",
+      "properties": {
+        "requirementId": "T-IAM-024"
+      }
+    },
+    {
+      "id": "req-jobtoken",
+      "type": "REQUIREMENT",
+      "name": "Краткоживущие токены автоматизации",
+      "properties": {
+        "requirementId": "T-IAM-025"
+      }
+    },
+    {
+      "id": "req-rotate",
+      "type": "REQUIREMENT",
+      "name": "Ротация секретов по расписанию и при уходе владельца",
+      "properties": {
+        "requirementId": "T-IAM-026"
+      }
+    },
+    {
+      "id": "req-block",
+      "type": "REQUIREMENT",
+      "name": "Блокировка слияния изменений с секретом",
+      "properties": {
+        "requirementId": "T-IAM-027"
+      }
+    },
+    {
+      "id": "req-deliver",
+      "type": "REQUIREMENT",
+      "name": "Автоматическая доставка секретов потребителям",
+      "properties": {
+        "requirementId": "T-IAM-037"
+      }
+    },
+    {
+      "id": "req-dynamic",
+      "type": "REQUIREMENT",
+      "name": "Динамические секреты для поддерживающих систем",
+      "properties": {
+        "requirementId": "T-IAM-038"
+      }
+    },
+    {
+      "id": "req-revoke",
+      "type": "REQUIREMENT",
+      "name": "Отзыв и замена найденного секрета в заданный срок",
+      "properties": {
+        "requirementId": "T-IAM-039"
+      }
+    },
+    {
+      "id": "req-audit",
+      "type": "REQUIREMENT",
+      "name": "Журнал аудита доступа к секретам",
+      "properties": {
+        "requirementId": "T-IAM-040"
+      }
+    },
+    {
+      "id": "req-human",
+      "type": "REQUIREMENT",
+      "name": "Передача секретов между людьми только через хранилище",
+      "properties": {
+        "requirementId": "T-IAM-041"
+      }
+    },
+    {
+      "id": "req-scan",
+      "type": "REQUIREMENT",
+      "name": "Сканирование секретов по истории, IaC, образам и журналам сборок",
+      "properties": {
+        "requirementId": "T-SEC-004"
+      }
+    },
+    {
+      "id": "req-nohardcode",
+      "type": "REQUIREMENT",
+      "name": "Запрет хранения секретов в коде, конфигурации и образах",
+      "properties": {
+        "requirementId": "T-IAM-027",
+        "requirementKind": "constraint"
+      }
+    },
+    {
+      "id": "proc-secrets",
+      "type": "PROCESS",
+      "name": "Управление секретами"
+    },
+    {
+      "id": "proc-scan",
+      "type": "PROCESS",
+      "name": "Сканирование секретов в CI и pre-commit"
+    },
+    {
+      "id": "role-dev",
+      "type": "ROLE",
+      "name": "Разработчик"
+    },
+    {
+      "id": "role-ops",
+      "type": "ROLE",
+      "name": "Инженер эксплуатации"
+    },
+    {
+      "id": "app-vault",
+      "type": "APPLICATION_COMPONENT",
+      "name": "Хранилище секретов",
+      "properties": {
+        "product": "OpenBao"
+      }
+    },
+    {
+      "id": "app-idp",
+      "type": "APPLICATION_COMPONENT",
+      "name": "Поставщик идентичностей (OIDC)"
+    },
+    {
+      "id": "app-eso",
+      "type": "APPLICATION_COMPONENT",
+      "name": "Оператор доставки секретов",
+      "properties": {
+        "product": "External Secrets Operator"
+      }
+    },
+    {
+      "id": "app-ci",
+      "type": "APPLICATION_COMPONENT",
+      "name": "CI/CD"
+    },
+    {
+      "id": "app-consumer",
+      "type": "APPLICATION_COMPONENT",
+      "name": "Потребитель секретов"
+    },
+    {
+      "id": "if-auth",
+      "type": "APPLICATION_INTERFACE",
+      "name": "Аутентификация хранилища: OIDC для людей, JWT для нагрузок и CI"
+    },
+    {
+      "id": "node-k8s",
+      "type": "NODE",
+      "name": "Платформа исполнения (Kubernetes)"
+    },
+    {
+      "id": "do-registry",
+      "type": "DATA_OBJECT",
+      "name": "Реестр секретов"
+    },
+    {
+      "id": "do-audit",
+      "type": "DATA_OBJECT",
+      "name": "Журнал аудита хранилища"
+    },
+    {
+      "id": "svc-secrets",
+      "type": "SERVICE",
+      "name": "Выдача секретов"
+    },
+    {
+      "id": "grp-external",
+      "type": "GROUPING",
+      "name": "Внешние системы",
+      "properties": {
+        "groupingId": "external-systems"
+      }
+    },
+    {
+      "id": "grp-pdn",
+      "type": "GROUPING",
+      "name": "Системы с персональными данными",
+      "properties": {
+        "groupingId": "personal-data-systems"
+      }
+    },
+    {
+      "id": "grp-cicd",
+      "type": "GROUPING",
+      "name": "Конвейеры CI/CD",
+      "properties": {
+        "groupingId": "ci-cd-pipelines"
+      }
+    },
+    {
+      "id": "sys-ext",
+      "type": "APPLICATION_COMPONENT",
+      "name": "Внешняя система-партнёр (пример)"
+    },
+    {
+      "id": "sys-pdn",
+      "type": "APPLICATION_COMPONENT",
+      "name": "Система обработки персональных данных (пример)"
+    },
+    {
+      "id": "pl-0",
+      "type": "PLATEAU",
+      "name": "Plateau 0: как есть"
+    },
+    {
+      "id": "pl-1",
+      "type": "PLATEAU",
+      "name": "Plateau 1: центральное хранилище"
+    },
+    {
+      "id": "pl-2",
+      "type": "PLATEAU",
+      "name": "Plateau 2: все среды"
+    },
+    {
+      "id": "pl-3",
+      "type": "PLATEAU",
+      "name": "Plateau 3: динамические секреты"
+    },
+    {
+      "id": "asm-gap-1",
+      "type": "ASSESSMENT",
+      "name": "Разница между Plateau 0 и Plateau 1",
+      "properties": {
+        "assessmentKind": "plateau-difference"
+      }
+    },
+    {
+      "id": "asm-gap-2",
+      "type": "ASSESSMENT",
+      "name": "Разница между Plateau 1 и Plateau 2",
+      "properties": {
+        "assessmentKind": "plateau-difference"
+      }
+    },
+    {
+      "id": "asm-gap-3",
+      "type": "ASSESSMENT",
+      "name": "Разница между Plateau 2 и Plateau 3",
+      "properties": {
+        "assessmentKind": "plateau-difference"
+      }
+    },
+    {
+      "id": "wp-1",
+      "type": "WORK_PACKAGE",
+      "name": "WP-1 Инвентаризация и хранилище"
+    },
+    {
+      "id": "wp-2",
+      "type": "WORK_PACKAGE",
+      "name": "WP-2 Доставка и сканирование"
+    },
+    {
+      "id": "wp-3",
+      "type": "WORK_PACKAGE",
+      "name": "WP-3 Ротация и идентичность нагрузок"
+    },
+    {
+      "id": "dl-1",
+      "type": "DELIVERABLE",
+      "name": "DL-1 Реестр секретов и хранилище с входом через OIDC"
+    },
+    {
+      "id": "dl-2",
+      "type": "DELIVERABLE",
+      "name": "DL-2 Оператор доставки и блокирующее сканирование"
+    },
+    {
+      "id": "dl-3",
+      "type": "DELIVERABLE",
+      "name": "DL-3 Политика ротации и вход нагрузок по идентичности"
+    }
+  ],
+  "relations": [
+    {
+      "id": "rel-1",
+      "type": "ASSOCIATION",
+      "source": "stk-owner",
+      "target": "drv-leak"
+    },
+    {
+      "id": "rel-2",
+      "type": "ASSOCIATION",
+      "source": "stk-dev",
+      "target": "drv-leak"
+    },
+    {
+      "id": "rel-3",
+      "type": "ASSOCIATION",
+      "source": "stk-ops",
+      "target": "drv-leak"
+    },
+    {
+      "id": "rel-4",
+      "type": "ASSOCIATION",
+      "source": "stk-sec",
+      "target": "drv-leak"
+    },
+    {
+      "id": "rel-5",
+      "type": "ASSOCIATION",
+      "source": "stk-sysowner",
+      "target": "drv-leak"
+    },
+    {
+      "id": "rel-6",
+      "type": "ASSOCIATION",
+      "source": "stk-sec",
+      "target": "drv-assurance"
+    },
+    {
+      "id": "rel-7",
+      "type": "ASSOCIATION",
+      "source": "stk-ops",
+      "target": "drv-static"
+    },
+    {
+      "id": "rel-8",
+      "type": "ASSOCIATION",
+      "source": "stk-dev",
+      "target": "drv-agents"
+    },
+    {
+      "id": "rel-9",
+      "type": "ASSOCIATION",
+      "source": "drv-leak",
+      "target": "asm-current"
+    },
+    {
+      "id": "rel-10",
+      "type": "ASSOCIATION",
+      "source": "drv-static",
+      "target": "asm-current"
+    },
+    {
+      "id": "rel-11",
+      "type": "ASSOCIATION",
+      "source": "drv-assurance",
+      "target": "asm-current"
+    },
+    {
+      "id": "rel-12",
+      "type": "ASSOCIATION",
+      "source": "drv-agents",
+      "target": "asm-current"
+    },
+    {
+      "id": "rel-13",
+      "type": "INFLUENCE",
+      "source": "asm-current",
+      "target": "goal-store"
+    },
+    {
+      "id": "rel-14",
+      "type": "INFLUENCE",
+      "source": "asm-current",
+      "target": "goal-nocode"
+    },
+    {
+      "id": "rel-15",
+      "type": "INFLUENCE",
+      "source": "asm-current",
+      "target": "goal-rotate"
+    },
+    {
+      "id": "rel-16",
+      "type": "INFLUENCE",
+      "source": "asm-current",
+      "target": "goal-identity"
+    },
+    {
+      "id": "rel-17",
+      "type": "REALIZATION",
+      "source": "out-inventory",
+      "target": "goal-store"
+    },
+    {
+      "id": "rel-18",
+      "type": "REALIZATION",
+      "source": "out-findings",
+      "target": "goal-nocode"
+    },
+    {
+      "id": "rel-19",
+      "type": "REALIZATION",
+      "source": "out-rotation",
+      "target": "goal-rotate"
+    },
+    {
+      "id": "rel-20",
+      "type": "REALIZATION",
+      "source": "req-store",
+      "target": "goal-store"
+    },
+    {
+      "id": "rel-21",
+      "type": "REALIZATION",
+      "source": "req-registry",
+      "target": "goal-store"
+    },
+    {
+      "id": "rel-22",
+      "type": "REALIZATION",
+      "source": "req-human",
+      "target": "goal-store"
+    },
+    {
+      "id": "rel-23",
+      "type": "REALIZATION",
+      "source": "req-block",
+      "target": "goal-nocode"
+    },
+    {
+      "id": "rel-24",
+      "type": "REALIZATION",
+      "source": "req-scan",
+      "target": "goal-nocode"
+    },
+    {
+      "id": "rel-25",
+      "type": "REALIZATION",
+      "source": "req-nohardcode",
+      "target": "goal-nocode"
+    },
+    {
+      "id": "rel-26",
+      "type": "REALIZATION",
+      "source": "req-revoke",
+      "target": "goal-nocode"
+    },
+    {
+      "id": "rel-27",
+      "type": "REALIZATION",
+      "source": "req-rotate",
+      "target": "goal-rotate"
+    },
+    {
+      "id": "rel-28",
+      "type": "REALIZATION",
+      "source": "req-audit",
+      "target": "goal-rotate"
+    },
+    {
+      "id": "rel-29",
+      "type": "REALIZATION",
+      "source": "req-deliver",
+      "target": "goal-rotate"
+    },
+    {
+      "id": "rel-30",
+      "type": "REALIZATION",
+      "source": "req-workload",
+      "target": "goal-identity"
+    },
+    {
+      "id": "rel-31",
+      "type": "REALIZATION",
+      "source": "req-jobtoken",
+      "target": "goal-identity"
+    },
+    {
+      "id": "rel-32",
+      "type": "REALIZATION",
+      "source": "req-dynamic",
+      "target": "goal-identity"
+    },
+    {
+      "id": "rel-33",
+      "type": "REALIZATION",
+      "source": "prn-single",
+      "target": "goal-store"
+    },
+    {
+      "id": "rel-34",
+      "type": "INFLUENCE",
+      "source": "prn-least",
+      "target": "goal-identity"
+    },
+    {
+      "id": "rel-35",
+      "type": "INFLUENCE",
+      "source": "prn-short",
+      "target": "goal-rotate"
+    },
+    {
+      "id": "rel-36",
+      "type": "ASSIGNMENT",
+      "source": "role-dev",
+      "target": "proc-secrets"
+    },
+    {
+      "id": "rel-37",
+      "type": "ASSIGNMENT",
+      "source": "role-ops",
+      "target": "proc-secrets"
+    },
+    {
+      "id": "rel-38",
+      "type": "REALIZATION",
+      "source": "app-vault",
+      "target": "svc-secrets"
+    },
+    {
+      "id": "rel-39",
+      "type": "SERVING",
+      "source": "svc-secrets",
+      "target": "proc-secrets"
+    },
+    {
+      "id": "rel-40",
+      "type": "COMPOSITION",
+      "source": "app-vault",
+      "target": "if-auth"
+    },
+    {
+      "id": "rel-41",
+      "type": "SERVING",
+      "source": "app-idp",
+      "target": "app-vault"
+    },
+    {
+      "id": "rel-42",
+      "type": "SERVING",
+      "source": "app-vault",
+      "target": "app-eso"
+    },
+    {
+      "id": "rel-43",
+      "type": "SERVING",
+      "source": "app-eso",
+      "target": "app-consumer"
+    },
+    {
+      "id": "rel-44",
+      "type": "ACCESS",
+      "source": "app-vault",
+      "target": "do-registry",
+      "label": "запись"
+    },
+    {
+      "id": "rel-45",
+      "type": "ACCESS",
+      "source": "app-vault",
+      "target": "do-audit",
+      "label": "запись"
+    },
+    {
+      "id": "rel-46",
+      "type": "ASSIGNMENT",
+      "source": "node-k8s",
+      "target": "app-vault"
+    },
+    {
+      "id": "rel-47",
+      "type": "ASSIGNMENT",
+      "source": "node-k8s",
+      "target": "app-eso"
+    },
+    {
+      "id": "rel-48",
+      "type": "ASSIGNMENT",
+      "source": "node-k8s",
+      "target": "app-consumer"
+    },
+    {
+      "id": "rel-49",
+      "type": "SERVING",
+      "source": "app-idp",
+      "target": "app-ci"
+    },
+    {
+      "id": "rel-50",
+      "type": "TRIGGERING",
+      "source": "app-ci",
+      "target": "proc-scan"
+    },
+    {
+      "id": "rel-51",
+      "type": "REALIZATION",
+      "source": "app-vault",
+      "target": "req-store"
+    },
+    {
+      "id": "rel-52",
+      "type": "REALIZATION",
+      "source": "app-vault",
+      "target": "req-audit"
+    },
+    {
+      "id": "rel-53",
+      "type": "REALIZATION",
+      "source": "app-vault",
+      "target": "req-dynamic"
+    },
+    {
+      "id": "rel-54",
+      "type": "REALIZATION",
+      "source": "app-eso",
+      "target": "req-deliver"
+    },
+    {
+      "id": "rel-55",
+      "type": "REALIZATION",
+      "source": "app-idp",
+      "target": "req-workload"
+    },
+    {
+      "id": "rel-56",
+      "type": "REALIZATION",
+      "source": "app-ci",
+      "target": "req-jobtoken"
+    },
+    {
+      "id": "rel-57",
+      "type": "REALIZATION",
+      "source": "proc-scan",
+      "target": "req-scan"
+    },
+    {
+      "id": "rel-58",
+      "type": "REALIZATION",
+      "source": "proc-scan",
+      "target": "req-block"
+    },
+    {
+      "id": "rel-59",
+      "type": "REALIZATION",
+      "source": "do-registry",
+      "target": "req-registry"
+    },
+    {
+      "id": "rel-60",
+      "type": "REALIZATION",
+      "source": "proc-secrets",
+      "target": "req-rotate"
+    },
+    {
+      "id": "rel-61",
+      "type": "REALIZATION",
+      "source": "proc-secrets",
+      "target": "req-revoke"
+    },
+    {
+      "id": "rel-62",
+      "type": "REALIZATION",
+      "source": "proc-secrets",
+      "target": "req-human"
+    },
+    {
+      "id": "rel-63",
+      "type": "COMPOSITION",
+      "source": "grp-external",
+      "target": "sys-ext"
+    },
+    {
+      "id": "rel-64",
+      "type": "COMPOSITION",
+      "source": "grp-pdn",
+      "target": "sys-pdn"
+    },
+    {
+      "id": "rel-65",
+      "type": "COMPOSITION",
+      "source": "grp-cicd",
+      "target": "app-ci"
+    },
+    {
+      "id": "rel-66",
+      "type": "AGGREGATION",
+      "source": "grp-external",
+      "target": "req-store"
+    },
+    {
+      "id": "rel-67",
+      "type": "AGGREGATION",
+      "source": "grp-external",
+      "target": "req-deliver"
+    },
+    {
+      "id": "rel-68",
+      "type": "AGGREGATION",
+      "source": "grp-pdn",
+      "target": "req-store"
+    },
+    {
+      "id": "rel-69",
+      "type": "AGGREGATION",
+      "source": "grp-pdn",
+      "target": "req-rotate"
+    },
+    {
+      "id": "rel-70",
+      "type": "AGGREGATION",
+      "source": "grp-pdn",
+      "target": "req-registry"
+    },
+    {
+      "id": "rel-71",
+      "type": "AGGREGATION",
+      "source": "grp-pdn",
+      "target": "req-audit"
+    },
+    {
+      "id": "rel-72",
+      "type": "AGGREGATION",
+      "source": "grp-cicd",
+      "target": "req-jobtoken"
+    },
+    {
+      "id": "rel-73",
+      "type": "AGGREGATION",
+      "source": "grp-cicd",
+      "target": "req-block"
+    },
+    {
+      "id": "rel-74",
+      "type": "AGGREGATION",
+      "source": "grp-cicd",
+      "target": "req-scan"
+    },
+    {
+      "id": "rel-75",
+      "type": "ASSOCIATION",
+      "source": "asm-gap-1",
+      "target": "pl-0"
+    },
+    {
+      "id": "rel-76",
+      "type": "ASSOCIATION",
+      "source": "asm-gap-1",
+      "target": "pl-1"
+    },
+    {
+      "id": "rel-77",
+      "type": "ASSOCIATION",
+      "source": "asm-gap-2",
+      "target": "pl-1"
+    },
+    {
+      "id": "rel-78",
+      "type": "ASSOCIATION",
+      "source": "asm-gap-2",
+      "target": "pl-2"
+    },
+    {
+      "id": "rel-79",
+      "type": "ASSOCIATION",
+      "source": "asm-gap-3",
+      "target": "pl-2"
+    },
+    {
+      "id": "rel-80",
+      "type": "ASSOCIATION",
+      "source": "asm-gap-3",
+      "target": "pl-3"
+    },
+    {
+      "id": "rel-81",
+      "type": "REALIZATION",
+      "source": "wp-1",
+      "target": "dl-1"
+    },
+    {
+      "id": "rel-82",
+      "type": "REALIZATION",
+      "source": "wp-2",
+      "target": "dl-2"
+    },
+    {
+      "id": "rel-83",
+      "type": "REALIZATION",
+      "source": "wp-3",
+      "target": "dl-3"
+    },
+    {
+      "id": "rel-84",
+      "type": "REALIZATION",
+      "source": "wp-1",
+      "target": "pl-1"
+    },
+    {
+      "id": "rel-85",
+      "type": "REALIZATION",
+      "source": "wp-2",
+      "target": "pl-2"
+    },
+    {
+      "id": "rel-86",
+      "type": "REALIZATION",
+      "source": "wp-3",
+      "target": "pl-3"
+    },
+    {
+      "id": "rel-87",
+      "type": "TRIGGERING",
+      "source": "pl-0",
+      "target": "wp-1"
+    },
+    {
+      "id": "rel-88",
+      "type": "TRIGGERING",
+      "source": "wp-1",
+      "target": "wp-2"
+    },
+    {
+      "id": "rel-89",
+      "type": "TRIGGERING",
+      "source": "wp-2",
+      "target": "wp-3"
+    }
+  ],
+  "views": [
+    {
+      "id": "motivation",
+      "name": "Мотивация",
+      "viewNodes": [
+        {
+          "elementId": "stk-owner",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "elementId": "stk-dev",
+          "x": 280,
+          "y": 40
+        },
+        {
+          "elementId": "stk-ops",
+          "x": 520,
+          "y": 40
+        },
+        {
+          "elementId": "stk-sec",
+          "x": 760,
+          "y": 40
+        },
+        {
+          "elementId": "stk-sysowner",
+          "x": 1000,
+          "y": 40
+        },
+        {
+          "elementId": "drv-leak",
+          "x": 1240,
+          "y": 40
+        },
+        {
+          "elementId": "drv-static",
+          "x": 40,
+          "y": 170
+        },
+        {
+          "elementId": "drv-assurance",
+          "x": 280,
+          "y": 170
+        },
+        {
+          "elementId": "drv-agents",
+          "x": 520,
+          "y": 170
+        },
+        {
+          "elementId": "asm-current",
+          "x": 760,
+          "y": 170
+        },
+        {
+          "elementId": "goal-store",
+          "x": 1000,
+          "y": 170
+        },
+        {
+          "elementId": "goal-nocode",
+          "x": 1240,
+          "y": 170
+        },
+        {
+          "elementId": "goal-rotate",
+          "x": 40,
+          "y": 300
+        },
+        {
+          "elementId": "goal-identity",
+          "x": 280,
+          "y": 300
+        },
+        {
+          "elementId": "out-inventory",
+          "x": 520,
+          "y": 300
+        },
+        {
+          "elementId": "out-findings",
+          "x": 760,
+          "y": 300
+        },
+        {
+          "elementId": "out-rotation",
+          "x": 1000,
+          "y": 300
+        },
+        {
+          "elementId": "prn-single",
+          "x": 1240,
+          "y": 300
+        },
+        {
+          "elementId": "prn-least",
+          "x": 40,
+          "y": 430
+        },
+        {
+          "elementId": "prn-short",
+          "x": 280,
+          "y": 430
+        },
+        {
+          "elementId": "req-store",
+          "x": 520,
+          "y": 430
+        },
+        {
+          "elementId": "req-registry",
+          "x": 760,
+          "y": 430
+        },
+        {
+          "elementId": "req-workload",
+          "x": 1000,
+          "y": 430
+        },
+        {
+          "elementId": "req-jobtoken",
+          "x": 1240,
+          "y": 430
+        },
+        {
+          "elementId": "req-rotate",
+          "x": 40,
+          "y": 560
+        },
+        {
+          "elementId": "req-block",
+          "x": 280,
+          "y": 560
+        },
+        {
+          "elementId": "req-deliver",
+          "x": 520,
+          "y": 560
+        },
+        {
+          "elementId": "req-dynamic",
+          "x": 760,
+          "y": 560
+        },
+        {
+          "elementId": "req-revoke",
+          "x": 1000,
+          "y": 560
+        },
+        {
+          "elementId": "req-audit",
+          "x": 1240,
+          "y": 560
+        },
+        {
+          "elementId": "req-human",
+          "x": 40,
+          "y": 690
+        },
+        {
+          "elementId": "req-scan",
+          "x": 280,
+          "y": 690
+        },
+        {
+          "elementId": "req-nohardcode",
+          "x": 520,
+          "y": 690
+        }
+      ],
+      "viewEdges": [
+        {
+          "relationId": "rel-1"
+        },
+        {
+          "relationId": "rel-2"
+        },
+        {
+          "relationId": "rel-3"
+        },
+        {
+          "relationId": "rel-4"
+        },
+        {
+          "relationId": "rel-5"
+        },
+        {
+          "relationId": "rel-6"
+        },
+        {
+          "relationId": "rel-7"
+        },
+        {
+          "relationId": "rel-8"
+        },
+        {
+          "relationId": "rel-9"
+        },
+        {
+          "relationId": "rel-10"
+        },
+        {
+          "relationId": "rel-11"
+        },
+        {
+          "relationId": "rel-12"
+        },
+        {
+          "relationId": "rel-13"
+        },
+        {
+          "relationId": "rel-14"
+        },
+        {
+          "relationId": "rel-15"
+        },
+        {
+          "relationId": "rel-16"
+        },
+        {
+          "relationId": "rel-17"
+        },
+        {
+          "relationId": "rel-18"
+        },
+        {
+          "relationId": "rel-19"
+        },
+        {
+          "relationId": "rel-20"
+        },
+        {
+          "relationId": "rel-21"
+        },
+        {
+          "relationId": "rel-22"
+        },
+        {
+          "relationId": "rel-23"
+        },
+        {
+          "relationId": "rel-24"
+        },
+        {
+          "relationId": "rel-25"
+        },
+        {
+          "relationId": "rel-26"
+        },
+        {
+          "relationId": "rel-27"
+        },
+        {
+          "relationId": "rel-28"
+        },
+        {
+          "relationId": "rel-29"
+        },
+        {
+          "relationId": "rel-30"
+        },
+        {
+          "relationId": "rel-31"
+        },
+        {
+          "relationId": "rel-32"
+        },
+        {
+          "relationId": "rel-33"
+        },
+        {
+          "relationId": "rel-34"
+        },
+        {
+          "relationId": "rel-35"
+        }
+      ]
+    },
+    {
+      "id": "solution",
+      "name": "Типовое решение",
+      "viewNodes": [
+        {
+          "elementId": "proc-secrets",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "elementId": "proc-scan",
+          "x": 280,
+          "y": 40
+        },
+        {
+          "elementId": "role-dev",
+          "x": 520,
+          "y": 40
+        },
+        {
+          "elementId": "role-ops",
+          "x": 760,
+          "y": 40
+        },
+        {
+          "elementId": "app-vault",
+          "x": 1000,
+          "y": 40
+        },
+        {
+          "elementId": "app-idp",
+          "x": 40,
+          "y": 170
+        },
+        {
+          "elementId": "app-eso",
+          "x": 280,
+          "y": 170
+        },
+        {
+          "elementId": "app-ci",
+          "x": 520,
+          "y": 170
+        },
+        {
+          "elementId": "app-consumer",
+          "x": 760,
+          "y": 170
+        },
+        {
+          "elementId": "if-auth",
+          "x": 1000,
+          "y": 170
+        },
+        {
+          "elementId": "node-k8s",
+          "x": 40,
+          "y": 300
+        },
+        {
+          "elementId": "do-registry",
+          "x": 280,
+          "y": 300
+        },
+        {
+          "elementId": "do-audit",
+          "x": 520,
+          "y": 300
+        },
+        {
+          "elementId": "svc-secrets",
+          "x": 760,
+          "y": 300
+        }
+      ],
+      "viewEdges": [
+        {
+          "relationId": "rel-36"
+        },
+        {
+          "relationId": "rel-37"
+        },
+        {
+          "relationId": "rel-38"
+        },
+        {
+          "relationId": "rel-39"
+        },
+        {
+          "relationId": "rel-40"
+        },
+        {
+          "relationId": "rel-41"
+        },
+        {
+          "relationId": "rel-42"
+        },
+        {
+          "relationId": "rel-43"
+        },
+        {
+          "relationId": "rel-44"
+        },
+        {
+          "relationId": "rel-45"
+        },
+        {
+          "relationId": "rel-46"
+        },
+        {
+          "relationId": "rel-47"
+        },
+        {
+          "relationId": "rel-48"
+        },
+        {
+          "relationId": "rel-49"
+        },
+        {
+          "relationId": "rel-50"
+        }
+      ]
+    },
+    {
+      "id": "groupings",
+      "name": "Группировки и требования",
+      "viewNodes": [
+        {
+          "elementId": "grp-external",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "elementId": "grp-pdn",
+          "x": 280,
+          "y": 40
+        },
+        {
+          "elementId": "grp-cicd",
+          "x": 520,
+          "y": 40
+        },
+        {
+          "elementId": "sys-ext",
+          "x": 760,
+          "y": 40
+        },
+        {
+          "elementId": "sys-pdn",
+          "x": 1000,
+          "y": 40
+        },
+        {
+          "elementId": "app-ci",
+          "x": 40,
+          "y": 170
+        },
+        {
+          "elementId": "req-store",
+          "x": 280,
+          "y": 170
+        },
+        {
+          "elementId": "req-deliver",
+          "x": 520,
+          "y": 170
+        },
+        {
+          "elementId": "req-rotate",
+          "x": 760,
+          "y": 170
+        },
+        {
+          "elementId": "req-registry",
+          "x": 1000,
+          "y": 170
+        },
+        {
+          "elementId": "req-audit",
+          "x": 40,
+          "y": 300
+        },
+        {
+          "elementId": "req-jobtoken",
+          "x": 280,
+          "y": 300
+        },
+        {
+          "elementId": "req-block",
+          "x": 520,
+          "y": 300
+        },
+        {
+          "elementId": "req-scan",
+          "x": 760,
+          "y": 300
+        }
+      ],
+      "viewEdges": [
+        {
+          "relationId": "rel-56"
+        },
+        {
+          "relationId": "rel-63"
+        },
+        {
+          "relationId": "rel-64"
+        },
+        {
+          "relationId": "rel-65"
+        },
+        {
+          "relationId": "rel-66"
+        },
+        {
+          "relationId": "rel-67"
+        },
+        {
+          "relationId": "rel-68"
+        },
+        {
+          "relationId": "rel-69"
+        },
+        {
+          "relationId": "rel-70"
+        },
+        {
+          "relationId": "rel-71"
+        },
+        {
+          "relationId": "rel-72"
+        },
+        {
+          "relationId": "rel-73"
+        },
+        {
+          "relationId": "rel-74"
+        }
+      ],
+      "description": "Членство в группировке показано связью COMPOSITION; после перехода GROUPING в элемент модели linked-workspace хранит членство у самой группировки."
+    },
+    {
+      "id": "roadmap",
+      "name": "Дорожная карта",
+      "viewNodes": [
+        {
+          "elementId": "pl-0",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "elementId": "pl-1",
+          "x": 280,
+          "y": 40
+        },
+        {
+          "elementId": "pl-2",
+          "x": 520,
+          "y": 40
+        },
+        {
+          "elementId": "pl-3",
+          "x": 760,
+          "y": 40
+        },
+        {
+          "elementId": "asm-gap-1",
+          "x": 40,
+          "y": 170
+        },
+        {
+          "elementId": "asm-gap-2",
+          "x": 280,
+          "y": 170
+        },
+        {
+          "elementId": "asm-gap-3",
+          "x": 520,
+          "y": 170
+        },
+        {
+          "elementId": "wp-1",
+          "x": 760,
+          "y": 170
+        },
+        {
+          "elementId": "wp-2",
+          "x": 40,
+          "y": 300
+        },
+        {
+          "elementId": "wp-3",
+          "x": 280,
+          "y": 300
+        },
+        {
+          "elementId": "dl-1",
+          "x": 520,
+          "y": 300
+        },
+        {
+          "elementId": "dl-2",
+          "x": 760,
+          "y": 300
+        },
+        {
+          "elementId": "dl-3",
+          "x": 40,
+          "y": 430
+        }
+      ],
+      "viewEdges": [
+        {
+          "relationId": "rel-75"
+        },
+        {
+          "relationId": "rel-76"
+        },
+        {
+          "relationId": "rel-77"
+        },
+        {
+          "relationId": "rel-78"
+        },
+        {
+          "relationId": "rel-79"
+        },
+        {
+          "relationId": "rel-80"
+        },
+        {
+          "relationId": "rel-81"
+        },
+        {
+          "relationId": "rel-82"
+        },
+        {
+          "relationId": "rel-83"
+        },
+        {
+          "relationId": "rel-84"
+        },
+        {
+          "relationId": "rel-85"
+        },
+        {
+          "relationId": "rel-86"
+        },
+        {
+          "relationId": "rel-87"
+        },
+        {
+          "relationId": "rel-88"
+        },
+        {
+          "relationId": "rel-89"
+        }
+      ]
+    }
+  ]
+}

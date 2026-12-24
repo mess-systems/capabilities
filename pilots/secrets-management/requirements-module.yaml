@@ -1,0 +1,120 @@
+# Манифест модуля M-SECRETS «Управление секретами».
+# Требования описаны в requirements/T-<DOM>-NNN.md в формате каталога mess-systems/requirements.
+# Режимы принятия те же, что в adoption.yaml репозитория requirements: inherit, refine, waive.
+
+id: M-SECRETS
+title: Управление секретами
+domain: security-devsecops
+metamodel: archimate-4
+status: draft
+owner: role-security-engineers
+
+requirements:
+  catalog: https://github.com/mess-systems/requirements
+  release: 0.1.0
+  # Существующие типовые требования каталога, модуль их переиспользует.
+  reused:
+    - {id: T-IAM-008, title: Секреты из внешнего хранилища секретов, stage: 1}
+    - {id: T-IAM-024, title: Идентичность нагрузки вместо статического пароля, stage: 3}
+    - {id: T-IAM-025, title: Краткоживущие токены автоматизации с привязкой к источнику, stage: 3}
+    - {id: T-IAM-026, title: Ротация секретов при уходе владельца и по расписанию, stage: 2}
+    - {id: T-IAM-027, title: Секреты не попадают в репозитории и образы, stage: 2}
+    - {id: T-GOV-001, title: Журнал аудита действий пользователей и агентов, stage: 2}
+  # Новые типовые требования пилота (номера свободны по catalog/ids.lock на 24.12.2026).
+  new:
+    - {id: T-IAM-036, file: requirements/T-IAM-036.md, stage: 1}
+    - {id: T-IAM-037, file: requirements/T-IAM-037.md, stage: 2}
+    - {id: T-IAM-038, file: requirements/T-IAM-038.md, stage: 3}
+    - {id: T-IAM-039, file: requirements/T-IAM-039.md, stage: 2}
+    - {id: T-IAM-040, file: requirements/T-IAM-040.md, stage: 1}
+    - {id: T-IAM-041, file: requirements/T-IAM-041.md, stage: 1}
+    - {id: T-SEC-004, file: requirements/T-SEC-004.md, stage: 2}
+
+# Предлагаемый набор для profiles/sets/ в requirements.
+proposed_set:
+  id: secrets-management-baseline
+  kind: set
+  title: Управление секретами
+  includes: [ent-baseline@0.1]
+  items: [T-IAM-008, T-IAM-024, T-IAM-025, T-IAM-026, T-IAM-027, T-IAM-036, T-IAM-037, T-IAM-038, T-IAM-039, T-IAM-040, T-IAM-041, T-SEC-004]
+
+# Мотивация модуля: соответствие элементов Motivation требованиям каталога.
+motivation:
+  stakeholders: [stk-owner, stk-dev, stk-ops, stk-sec, stk-sysowner]
+  drivers: [drv-leak, drv-static, drv-assurance, drv-agents]
+  goals: [goal-store, goal-nocode, goal-rotate, goal-identity]
+  requirement_links:
+    req-store: T-IAM-008
+    req-registry: T-IAM-036
+    req-workload: T-IAM-024
+    req-jobtoken: T-IAM-025
+    req-rotate: T-IAM-026
+    req-block: T-IAM-027
+    req-deliver: T-IAM-037
+    req-dynamic: T-IAM-038
+    req-revoke: T-IAM-039
+    req-audit: T-IAM-040
+    req-human: T-IAM-041
+    req-scan: T-SEC-004
+    req-nohardcode: {requirement: T-IAM-027, requirementKind: constraint}
+
+# Правила привязки к семантическим группировкам.
+# Требование, привязанное к группировке, действует на все её элементы-члены и на вложенные группировки.
+groupings:
+  - id: external-systems
+    title: Внешние системы
+    membership: системы вне организации и компоненты интеграции с ними
+    attach:
+      - {id: T-IAM-008, mode: inherit}
+      - {id: T-IAM-037, mode: inherit}
+      - {id: T-IAM-028, mode: inherit, note: именная внешняя учётная запись с датой окончания}
+  - id: personal-data-systems
+    title: Системы с персональными данными
+    membership: системы, которые хранят или обрабатывают персональные данные
+    attach:
+      - {id: T-IAM-008, mode: inherit}
+      - {id: T-IAM-026, mode: inherit}
+      - {id: T-IAM-036, mode: inherit}
+      - {id: T-IAM-040, mode: inherit}
+  - id: ci-cd-pipelines
+    title: Конвейеры CI/CD
+    membership: конвейеры сборки, тестирования и развёртывания
+    attach:
+      - {id: T-IAM-025, mode: inherit}
+      - {id: T-IAM-027, mode: inherit}
+      - {id: T-SEC-004, mode: inherit}
+  - id: production-systems
+    title: Продуктивные системы
+    membership: системы в продуктивной среде
+    nested: [personal-data-systems]
+    attach:
+      - {id: T-IAM-008, mode: inherit}
+      - {id: T-IAM-024, mode: inherit}
+
+inheritance_rules:
+  - Требование привязывается к группировке связью Aggregation от группировки к Requirement.
+  - Вложенная группировка наследует требования родительской; циклы запрещены.
+  - Элемент в нескольких группировках получает объединение требований без дублей.
+  - Действующие требования вычисляются, в элемент не копируются; для каждого видно источник (группировка и модуль).
+  - Исключение или уточнение задаётся только через adoption.yaml проекта (waive с причиной, владельцем и сроком пересмотра; refine со ссылкой by).
+  - Изменение членства или привязки, предложенное агентом, применяется только после принятия proposal человеком.
+
+standards:
+  - {standard: COBIT 7, ids: [APO13, DSS05]}
+  - {standard: ITIL (Version 5) / ITIL 4, ids: [Information security management]}
+  - {standard: NIST CSF 2.0, ids: [PR.AA, PR.DS]}
+  - {standard: NIST SSDF 1.1, ids: [PO.5, PS.1, RV.1]}
+  - {standard: DevSecOps Assessment Framework, ids: [T-DEV-SM, T-PROD-SM, T-CODE-SECDN]}
+
+mappings:
+  - framework: DevSecOps Assessment Framework
+    url: https://github.com/Jet-Security-Team/DevSecOps-Assessment-Framework
+    license: Beer-Ware Revision 42
+    ids: [T-DEV-SM, T-PROD-SM, T-CODE-SECDN]
+  - framework: OWASP Secrets Management Cheat Sheet
+    url: https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html
+  - framework: NIST SP 800-53 Rev. 5
+    url: https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+    ids: [IA-5]
+
+reference_model: reference-model.arch.json
