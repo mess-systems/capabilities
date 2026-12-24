@@ -1,0 +1,807 @@
+{
+  "$schema": "https://mess.systems/schemas/linked-workspace/archjson/1.json",
+  "name": "M-DB-CHANGE Управление изменениями баз данных: типовое решение",
+  "elements": [
+    {
+      "id": "stk-dba",
+      "type": "STAKEHOLDER",
+      "name": "Администраторы БД"
+    },
+    {
+      "id": "stk-dev",
+      "type": "STAKEHOLDER",
+      "name": "Разработчики"
+    },
+    {
+      "id": "drv-lock",
+      "type": "DRIVER",
+      "name": "Непроверенная миграция блокирует продуктивную таблицу и вызывает простой"
+    },
+    {
+      "id": "drv-drift",
+      "type": "DRIVER",
+      "name": "Схема в продуктиве расходится с кодом и тестовыми стендами"
+    },
+    {
+      "id": "asm-db",
+      "type": "ASSESSMENT",
+      "name": "Автоматизация и безопасность миграций"
+    },
+    {
+      "id": "goal-ver",
+      "type": "GOAL",
+      "name": "Каждое изменение схемы БД версионируется вместе с кодом"
+    },
+    {
+      "id": "goal-safe",
+      "type": "GOAL",
+      "name": "Миграции выполняются безопасно и совместимы с текущей версией приложения"
+    },
+    {
+      "id": "out-auto-mig",
+      "type": "OUTCOME",
+      "name": "Автоматизированные миграции"
+    },
+    {
+      "id": "out-zero-dt",
+      "type": "OUTCOME",
+      "name": "Миграции без простоя"
+    },
+    {
+      "id": "prn-expand",
+      "type": "PRINCIPLE",
+      "name": "Несовместимые изменения схемы разделяются по схеме expand-and-contract"
+    },
+    {
+      "id": "prn-nosql",
+      "type": "PRINCIPLE",
+      "name": "Ручные правки схемы в продуктиве запрещены"
+    },
+    {
+      "id": "req-ver",
+      "type": "REQUIREMENT",
+      "name": "Версионируемые миграции в git",
+      "properties": {
+        "requirementId": "T-DATA-004"
+      }
+    },
+    {
+      "id": "req-check",
+      "type": "REQUIREMENT",
+      "name": "Проверка совместимости и блокировок",
+      "properties": {
+        "requirementId": "T-DATA-005"
+      }
+    },
+    {
+      "id": "req-noddl",
+      "type": "REQUIREMENT",
+      "name": "Запрет ручных правок схемы в продуктиве",
+      "properties": {
+        "requirementId": "T-DATA-006",
+        "requirementKind": "constraint"
+      }
+    },
+    {
+      "id": "req-audit",
+      "type": "REQUIREMENT",
+      "name": "Журнал аудита миграций",
+      "properties": {
+        "requirementId": "T-GOV-001"
+      }
+    },
+    {
+      "id": "role-dba",
+      "type": "ROLE",
+      "name": "Инженер баз данных"
+    },
+    {
+      "id": "proc-mig",
+      "type": "PROCESS",
+      "name": "Подготовка и накат миграций"
+    },
+    {
+      "id": "app-mig",
+      "type": "APPLICATION_COMPONENT",
+      "name": "Инструмент миграций БД"
+    },
+    {
+      "id": "app-db",
+      "type": "APPLICATION_COMPONENT",
+      "name": "СУБД (тест и продуктив)"
+    },
+    {
+      "id": "do-mig",
+      "type": "DATA_OBJECT",
+      "name": "Файлы миграций"
+    },
+    {
+      "id": "svc-dbchg",
+      "type": "SERVICE",
+      "name": "Сервис безопасных изменений БД"
+    },
+    {
+      "id": "sys-prod-pg",
+      "type": "APPLICATION_COMPONENT",
+      "name": "Основная реляционная СУБД"
+    },
+    {
+      "id": "grp-production-databases",
+      "type": "GROUPING",
+      "name": "Продуктивные базы данных",
+      "properties": {
+        "groupingId": "production-databases"
+      },
+      "memberIds": [
+        "sys-prod-pg"
+      ]
+    },
+    {
+      "id": "pl-0",
+      "type": "PLATEAU",
+      "name": "PL-0 «Ручные SQL-скрипты»"
+    },
+    {
+      "id": "asm-gap-1",
+      "type": "ASSESSMENT",
+      "name": "ASM-1: нет версионирования и запрета DDL"
+    },
+    {
+      "id": "wp-1",
+      "type": "WORK_PACKAGE",
+      "name": "WP-1 Миграции в git и разграничение прав"
+    },
+    {
+      "id": "dl-1",
+      "type": "DELIVERABLE",
+      "name": "DL-1 Инструмент миграций и отзыв ручного DDL"
+    },
+    {
+      "id": "pl-1",
+      "type": "PLATEAU",
+      "name": "PL-1 «Версионируемые схемы»"
+    },
+    {
+      "id": "asm-gap-2",
+      "type": "ASSESSMENT",
+      "name": "ASM-2: миграции не проверяются на объёме"
+    },
+    {
+      "id": "wp-2",
+      "type": "WORK_PACKAGE",
+      "name": "WP-2 Тестовый прогон и линтеры SQL"
+    },
+    {
+      "id": "dl-2",
+      "type": "DELIVERABLE",
+      "name": "DL-2 Проверки блокировок и совместимости в CI"
+    },
+    {
+      "id": "pl-2",
+      "type": "PLATEAU",
+      "name": "PL-2 «Совместимые миграции»"
+    },
+    {
+      "id": "asm-gap-3",
+      "type": "ASSESSMENT",
+      "name": "ASM-3: нет автоматического шаблона expand-contract"
+    },
+    {
+      "id": "wp-3",
+      "type": "WORK_PACKAGE",
+      "name": "WP-3 Нулевой простой и дрейф-контроль"
+    },
+    {
+      "id": "dl-3",
+      "type": "DELIVERABLE",
+      "name": "DL-3 Контроль расхождений схем и гайд zero-downtime"
+    },
+    {
+      "id": "pl-3",
+      "type": "PLATEAU",
+      "name": "PL-3 «Непрерывная эволюция схем»"
+    }
+  ],
+  "relations": [
+    {
+      "id": "rel-1",
+      "type": "ASSOCIATION",
+      "source": "stk-dba",
+      "target": "drv-lock"
+    },
+    {
+      "id": "rel-2",
+      "type": "ASSOCIATION",
+      "source": "stk-dev",
+      "target": "drv-drift"
+    },
+    {
+      "id": "rel-3",
+      "type": "ASSOCIATION",
+      "source": "drv-lock",
+      "target": "asm-db"
+    },
+    {
+      "id": "rel-4",
+      "type": "ASSOCIATION",
+      "source": "drv-drift",
+      "target": "asm-db"
+    },
+    {
+      "id": "rel-5",
+      "type": "INFLUENCE",
+      "source": "asm-db",
+      "target": "goal-ver"
+    },
+    {
+      "id": "rel-6",
+      "type": "INFLUENCE",
+      "source": "asm-db",
+      "target": "goal-safe"
+    },
+    {
+      "id": "rel-7",
+      "type": "REALIZATION",
+      "source": "out-auto-mig",
+      "target": "goal-ver"
+    },
+    {
+      "id": "rel-8",
+      "type": "REALIZATION",
+      "source": "out-zero-dt",
+      "target": "goal-safe"
+    },
+    {
+      "id": "rel-9",
+      "type": "INFLUENCE",
+      "source": "prn-expand",
+      "target": "goal-ver"
+    },
+    {
+      "id": "rel-10",
+      "type": "INFLUENCE",
+      "source": "prn-nosql",
+      "target": "goal-safe"
+    },
+    {
+      "id": "rel-11",
+      "type": "REALIZATION",
+      "source": "req-ver",
+      "target": "goal-ver"
+    },
+    {
+      "id": "rel-12",
+      "type": "REALIZATION",
+      "source": "req-check",
+      "target": "goal-safe"
+    },
+    {
+      "id": "rel-13",
+      "type": "REALIZATION",
+      "source": "req-noddl",
+      "target": "goal-ver"
+    },
+    {
+      "id": "rel-14",
+      "type": "REALIZATION",
+      "source": "req-audit",
+      "target": "goal-safe"
+    },
+    {
+      "id": "rel-15",
+      "type": "ASSIGNMENT",
+      "source": "role-dba",
+      "target": "proc-mig"
+    },
+    {
+      "id": "rel-16",
+      "type": "REALIZATION",
+      "source": "proc-mig",
+      "target": "svc-dbchg"
+    },
+    {
+      "id": "rel-17",
+      "type": "SERVING",
+      "source": "app-mig",
+      "target": "proc-mig"
+    },
+    {
+      "id": "rel-18",
+      "type": "FLOW",
+      "source": "app-mig",
+      "target": "app-db"
+    },
+    {
+      "id": "rel-19",
+      "type": "ACCESS",
+      "source": "app-mig",
+      "target": "do-mig"
+    },
+    {
+      "id": "rel-20",
+      "type": "REALIZATION",
+      "source": "do-mig",
+      "target": "req-ver"
+    },
+    {
+      "id": "rel-21",
+      "type": "REALIZATION",
+      "source": "proc-mig",
+      "target": "req-check"
+    },
+    {
+      "id": "rel-22",
+      "type": "REALIZATION",
+      "source": "app-db",
+      "target": "req-noddl"
+    },
+    {
+      "id": "rel-23",
+      "type": "REALIZATION",
+      "source": "app-db",
+      "target": "req-audit"
+    },
+    {
+      "id": "rel-24",
+      "type": "AGGREGATION",
+      "source": "grp-production-databases",
+      "target": "req-ver",
+      "properties": {
+        "module": "M-DB-CHANGE"
+      }
+    },
+    {
+      "id": "rel-25",
+      "type": "AGGREGATION",
+      "source": "grp-production-databases",
+      "target": "req-check",
+      "properties": {
+        "module": "M-DB-CHANGE"
+      }
+    },
+    {
+      "id": "rel-26",
+      "type": "AGGREGATION",
+      "source": "grp-production-databases",
+      "target": "req-noddl",
+      "properties": {
+        "module": "M-DB-CHANGE"
+      }
+    },
+    {
+      "id": "rel-27",
+      "type": "ASSOCIATION",
+      "source": "asm-gap-1",
+      "target": "pl-0"
+    },
+    {
+      "id": "rel-28",
+      "type": "ASSOCIATION",
+      "source": "asm-gap-1",
+      "target": "pl-1"
+    },
+    {
+      "id": "rel-29",
+      "type": "REALIZATION",
+      "source": "wp-1",
+      "target": "dl-1"
+    },
+    {
+      "id": "rel-30",
+      "type": "REALIZATION",
+      "source": "wp-1",
+      "target": "pl-1"
+    },
+    {
+      "id": "rel-31",
+      "type": "ASSOCIATION",
+      "source": "asm-gap-2",
+      "target": "pl-1"
+    },
+    {
+      "id": "rel-32",
+      "type": "ASSOCIATION",
+      "source": "asm-gap-2",
+      "target": "pl-2"
+    },
+    {
+      "id": "rel-33",
+      "type": "REALIZATION",
+      "source": "wp-2",
+      "target": "dl-2"
+    },
+    {
+      "id": "rel-34",
+      "type": "REALIZATION",
+      "source": "wp-2",
+      "target": "pl-2"
+    },
+    {
+      "id": "rel-35",
+      "type": "ASSOCIATION",
+      "source": "asm-gap-3",
+      "target": "pl-2"
+    },
+    {
+      "id": "rel-36",
+      "type": "ASSOCIATION",
+      "source": "asm-gap-3",
+      "target": "pl-3"
+    },
+    {
+      "id": "rel-37",
+      "type": "REALIZATION",
+      "source": "wp-3",
+      "target": "dl-3"
+    },
+    {
+      "id": "rel-38",
+      "type": "REALIZATION",
+      "source": "wp-3",
+      "target": "pl-3"
+    }
+  ],
+  "views": [
+    {
+      "id": "motivation",
+      "name": "Мотивация",
+      "viewNodes": [
+        {
+          "elementId": "stk-dba",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "elementId": "stk-dev",
+          "x": 280,
+          "y": 40
+        },
+        {
+          "elementId": "drv-lock",
+          "x": 40,
+          "y": 170
+        },
+        {
+          "elementId": "drv-drift",
+          "x": 280,
+          "y": 170
+        },
+        {
+          "elementId": "asm-db",
+          "x": 40,
+          "y": 300
+        },
+        {
+          "elementId": "goal-ver",
+          "x": 40,
+          "y": 430
+        },
+        {
+          "elementId": "goal-safe",
+          "x": 280,
+          "y": 430
+        },
+        {
+          "elementId": "out-auto-mig",
+          "x": 40,
+          "y": 560
+        },
+        {
+          "elementId": "out-zero-dt",
+          "x": 280,
+          "y": 560
+        },
+        {
+          "elementId": "prn-expand",
+          "x": 520,
+          "y": 560
+        },
+        {
+          "elementId": "prn-nosql",
+          "x": 760,
+          "y": 560
+        },
+        {
+          "elementId": "req-ver",
+          "x": 40,
+          "y": 690
+        },
+        {
+          "elementId": "req-check",
+          "x": 280,
+          "y": 690
+        },
+        {
+          "elementId": "req-noddl",
+          "x": 520,
+          "y": 690
+        },
+        {
+          "elementId": "req-audit",
+          "x": 760,
+          "y": 690
+        }
+      ],
+      "viewEdges": [
+        {
+          "relationId": "rel-1"
+        },
+        {
+          "relationId": "rel-2"
+        },
+        {
+          "relationId": "rel-3"
+        },
+        {
+          "relationId": "rel-4"
+        },
+        {
+          "relationId": "rel-5"
+        },
+        {
+          "relationId": "rel-6"
+        },
+        {
+          "relationId": "rel-7"
+        },
+        {
+          "relationId": "rel-8"
+        },
+        {
+          "relationId": "rel-9"
+        },
+        {
+          "relationId": "rel-10"
+        },
+        {
+          "relationId": "rel-11"
+        },
+        {
+          "relationId": "rel-12"
+        },
+        {
+          "relationId": "rel-13"
+        },
+        {
+          "relationId": "rel-14"
+        }
+      ]
+    },
+    {
+      "id": "solution",
+      "name": "Типовое решение",
+      "viewNodes": [
+        {
+          "elementId": "role-dba",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "elementId": "proc-mig",
+          "x": 40,
+          "y": 170
+        },
+        {
+          "elementId": "svc-dbchg",
+          "x": 280,
+          "y": 170
+        },
+        {
+          "elementId": "app-mig",
+          "x": 40,
+          "y": 300
+        },
+        {
+          "elementId": "app-db",
+          "x": 280,
+          "y": 300
+        },
+        {
+          "elementId": "do-mig",
+          "x": 40,
+          "y": 430
+        },
+        {
+          "elementId": "req-ver",
+          "x": 40,
+          "y": 560
+        },
+        {
+          "elementId": "req-check",
+          "x": 280,
+          "y": 560
+        },
+        {
+          "elementId": "req-noddl",
+          "x": 520,
+          "y": 560
+        },
+        {
+          "elementId": "req-audit",
+          "x": 760,
+          "y": 560
+        }
+      ],
+      "viewEdges": [
+        {
+          "relationId": "rel-15"
+        },
+        {
+          "relationId": "rel-16"
+        },
+        {
+          "relationId": "rel-17"
+        },
+        {
+          "relationId": "rel-18"
+        },
+        {
+          "relationId": "rel-19"
+        },
+        {
+          "relationId": "rel-20"
+        },
+        {
+          "relationId": "rel-21"
+        },
+        {
+          "relationId": "rel-22"
+        },
+        {
+          "relationId": "rel-23"
+        }
+      ]
+    },
+    {
+      "id": "groupings",
+      "name": "Группировки и требования",
+      "viewNodes": [
+        {
+          "elementId": "grp-production-databases",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "elementId": "sys-prod-pg",
+          "x": 40,
+          "y": 170
+        },
+        {
+          "elementId": "req-ver",
+          "x": 40,
+          "y": 300
+        },
+        {
+          "elementId": "req-check",
+          "x": 280,
+          "y": 300
+        },
+        {
+          "elementId": "req-noddl",
+          "x": 520,
+          "y": 300
+        }
+      ],
+      "viewEdges": [
+        {
+          "relationId": "rel-24"
+        },
+        {
+          "relationId": "rel-25"
+        },
+        {
+          "relationId": "rel-26"
+        }
+      ]
+    },
+    {
+      "id": "roadmap",
+      "name": "Дорожная карта",
+      "viewNodes": [
+        {
+          "elementId": "pl-0",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "elementId": "pl-1",
+          "x": 280,
+          "y": 40
+        },
+        {
+          "elementId": "pl-2",
+          "x": 520,
+          "y": 40
+        },
+        {
+          "elementId": "pl-3",
+          "x": 760,
+          "y": 40
+        },
+        {
+          "elementId": "asm-gap-1",
+          "x": 40,
+          "y": 170
+        },
+        {
+          "elementId": "asm-gap-2",
+          "x": 280,
+          "y": 170
+        },
+        {
+          "elementId": "asm-gap-3",
+          "x": 520,
+          "y": 170
+        },
+        {
+          "elementId": "wp-1",
+          "x": 40,
+          "y": 300
+        },
+        {
+          "elementId": "wp-2",
+          "x": 280,
+          "y": 300
+        },
+        {
+          "elementId": "wp-3",
+          "x": 520,
+          "y": 300
+        },
+        {
+          "elementId": "dl-1",
+          "x": 40,
+          "y": 430
+        },
+        {
+          "elementId": "dl-2",
+          "x": 280,
+          "y": 430
+        },
+        {
+          "elementId": "dl-3",
+          "x": 520,
+          "y": 430
+        }
+      ],
+      "viewEdges": [
+        {
+          "relationId": "rel-27"
+        },
+        {
+          "relationId": "rel-28"
+        },
+        {
+          "relationId": "rel-29"
+        },
+        {
+          "relationId": "rel-30"
+        },
+        {
+          "relationId": "rel-31"
+        },
+        {
+          "relationId": "rel-32"
+        },
+        {
+          "relationId": "rel-33"
+        },
+        {
+          "relationId": "rel-34"
+        },
+        {
+          "relationId": "rel-35"
+        },
+        {
+          "relationId": "rel-36"
+        },
+        {
+          "relationId": "rel-37"
+        },
+        {
+          "relationId": "rel-38"
+        }
+      ]
+    }
+  ]
+}

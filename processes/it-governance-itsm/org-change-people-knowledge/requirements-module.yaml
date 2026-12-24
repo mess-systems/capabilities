@@ -1,0 +1,71 @@
+# Манифест модуля M-ORG-KM «Организационные изменения, кадры и знания».
+# Требования описаны в requirements/T-<DOM>-NNN.md в формате каталога mess-systems/requirements.
+# Режимы принятия те же, что в adoption.yaml репозитория requirements: inherit, refine, waive.
+
+id: M-ORG-KM
+title: 'Организационные изменения, кадры и знания'
+domain: it-governance-itsm
+metamodel: archimate-4
+status: draft
+owner: role-knowledge-manager
+
+requirements:
+  catalog: https://github.com/mess-systems/requirements
+  release: 0.1.0
+  reused:
+    - {id: T-IAM-015, title: Отзыв прежних ролей при переводе сотрудника, stage: 2}
+    - {id: T-IAM-016, title: Блокировка доступа при увольнении и окончании договора, stage: 1}
+  new:
+    - {id: T-GOV-014, file: requirements/T-GOV-014.md, stage: 2}
+    - {id: T-GOV-015, file: requirements/T-GOV-015.md, stage: 2}
+    - {id: T-COLLAB-001, file: requirements/T-COLLAB-001.md, stage: 1}
+    - {id: T-COLLAB-002, file: requirements/T-COLLAB-002.md, stage: 2}
+
+proposed_set:
+  id: org-change-knowledge-baseline
+  kind: set
+  title: 'Организационные изменения, кадры и знания'
+  items: [T-IAM-015, T-IAM-016, T-GOV-014, T-GOV-015, T-COLLAB-001, T-COLLAB-002]
+
+motivation:
+  stakeholders: [stk-hr, stk-users, stk-ops]
+  drivers: [drv-busfactor, drv-resist]
+  goals: [goal-skills, goal-adopt, goal-kb]
+  requirement_links:
+    req-ocm: T-GOV-014
+    req-skills: T-GOV-015
+    req-kb: T-COLLAB-001
+    req-handover: T-COLLAB-002
+    req-transfer: T-IAM-015
+    req-offboard: T-IAM-016
+
+groupings:
+  - id: operational-teams
+    title: Операционные и продуктовые команды
+    membership: 'команды, сопровождающие информационные системы и услуги'
+    attach:
+      - {id: T-COLLAB-001, mode: inherit}
+      - {id: T-COLLAB-002, mode: inherit}
+      - {id: T-GOV-015, mode: inherit}
+
+inheritance_rules:
+  - Требование привязывается к группировке связью Aggregation от группировки к Requirement.
+  - Вложенная группировка наследует требования родительской; циклы запрещены.
+  - Элемент в нескольких группировках получает объединение требований без дублей.
+  - Действующие требования вычисляются, в элемент не копируются; для каждого видно источник (группировка и модуль).
+  - Исключение или уточнение задаётся только через adoption.yaml проекта (waive с причиной, владельцем и сроком пересмотра; refine со ссылкой by).
+  - Изменение членства или привязки, предложенное агентом, применяется только после принятия proposal человеком.
+
+standards:
+  - {standard: COBIT 7, ids: [APO07, BAI05, BAI08]}
+  - {standard: ITIL (Version 5) / ITIL 4, ids: [Workforce and talent management, Organizational change management, Knowledge management]}
+
+mappings:
+  - framework: COBIT 7
+    url: https://www.isaca.org/resources/cobit
+    ids: [APO07, BAI05, BAI08]
+  - framework: ITIL (Version 5) / ITIL 4
+    url: https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154
+    ids: [Workforce and talent management, Organizational change management, Knowledge management]
+
+reference_model: reference-model.arch.json

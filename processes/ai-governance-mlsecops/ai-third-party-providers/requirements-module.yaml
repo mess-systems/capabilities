@@ -1,0 +1,72 @@
+# Манифест модуля M-AI-VENDOR «Внешние ИИ-провайдеры и третьи стороны».
+# Требования описаны в requirements/T-<DOM>-NNN.md в формате каталога mess-systems/requirements.
+# Режимы принятия те же, что в adoption.yaml репозитория requirements: inherit, refine, waive.
+
+id: M-AI-VENDOR
+title: Внешние ИИ-провайдеры и третьи стороны
+domain: ai-governance-mlsecops
+metamodel: archimate-4
+status: draft
+owner: role-procurement
+
+requirements:
+  catalog: https://github.com/mess-systems/requirements
+  release: 0.1.0
+  reused:
+    - {id: T-AI-001, title: Вызовы моделей только через корпоративный AI-шлюз, stage: 1}
+    - {id: T-AI-004, title: Бюджеты расходов на модели с блокировкой, stage: 1}
+    - {id: T-AI-005, title: Собственный прайс моделей и валюта расчётов, stage: 2}
+  new:
+    - {id: T-AI-020, file: requirements/T-AI-020.md, stage: 1}
+    - {id: T-AI-021, file: requirements/T-AI-021.md, stage: 1}
+    - {id: T-AI-022, file: requirements/T-AI-022.md, stage: 2}
+
+proposed_set:
+  id: ai-third-party-baseline
+  kind: set
+  title: Внешние ИИ-провайдеры
+  items: [T-AI-001, T-AI-004, T-AI-005, T-AI-020, T-AI-021, T-AI-022]
+
+motivation:
+  stakeholders: [stk-proc, stk-sec, stk-eng]
+  drivers: [drv-train, drv-deprec]
+  goals: [goal-vet, goal-route]
+  requirement_links:
+    req-vet: T-AI-020
+    req-route: T-AI-021
+    req-sla: T-AI-022
+    req-gw: T-AI-001
+    req-bgt: T-AI-004
+    req-price: T-AI-005
+
+groupings:
+  - id: external-ai-providers
+    title: Внешние ИИ-провайдеры и API
+    membership: облачные LLM/ML-сервисы и сторонние ИИ-инструменты
+    attach:
+      - {id: T-AI-001, mode: inherit}
+      - {id: T-AI-020, mode: inherit}
+      - {id: T-AI-021, mode: inherit}
+      - {id: T-AI-022, mode: inherit}
+
+inheritance_rules:
+  - Требование привязывается к группировке связью Aggregation от группировки к Requirement.
+  - Вложенная группировка наследует требования родительской; циклы запрещены.
+  - Элемент в нескольких группировках получает объединение требований без дублей.
+  - Действующие требования вычисляются, в элемент не копируются; для каждого видно источник (группировка и модуль).
+  - Исключение или уточнение задаётся только через adoption.yaml проекта (waive с причиной, владельцем и сроком пересмотра; refine со ссылкой by).
+  - Изменение членства или привязки, предложенное агентом, применяется только после принятия proposal человеком.
+
+standards:
+  - {standard: 'ISO/IEC 42001:2023', ids: [A.10]}
+  - {standard: NIST AI RMF 1.0, ids: [GOVERN, MANAGE]}
+
+mappings:
+  - framework: 'ISO/IEC 42001:2023'
+    url: https://www.iso.org/standard/81230.html
+    ids: [A.10]
+  - framework: NIST AI RMF 1.0
+    url: https://www.nist.gov/itl/ai-risk-management-framework
+    ids: [GOVERN, MANAGE]
+
+reference_model: reference-model.arch.json

@@ -1,0 +1,75 @@
+# Манифест модуля M-APPSEC «Безопасная разработка (AppSec)».
+# Требования описаны в requirements/T-<DOM>-NNN.md в формате каталога mess-systems/requirements.
+# Режимы принятия те же, что в adoption.yaml репозитория requirements: inherit, refine, waive.
+
+id: M-APPSEC
+title: Безопасная разработка (AppSec)
+domain: security-devsecops
+metamodel: archimate-4
+status: draft
+owner: role-appsec
+
+requirements:
+  catalog: https://github.com/mess-systems/requirements
+  release: 0.1.0
+  reused:
+    - {id: T-IAM-027, title: Секреты не попадают в репозитории и образы, stage: 1}
+  new:
+    - {id: T-SEC-009, file: requirements/T-SEC-009.md, stage: 1}
+    - {id: T-SEC-010, file: requirements/T-SEC-010.md, stage: 1}
+    - {id: T-SEC-011, file: requirements/T-SEC-011.md, stage: 2}
+    - {id: T-SEC-012, file: requirements/T-SEC-012.md, stage: 3}
+
+proposed_set:
+  id: appsec-baseline
+  kind: set
+  title: Безопасная разработка (AppSec)
+  items: [T-IAM-027, T-SEC-009, T-SEC-010, T-SEC-011, T-SEC-012]
+
+motivation:
+  stakeholders: [stk-appsec, stk-dev, stk-qa]
+  drivers: [drv-late, drv-gaps]
+  goals: [goal-design, goal-auto, goal-verify]
+  requirement_links:
+    req-tm: T-SEC-009
+    req-sast: T-SEC-010
+    req-dast: T-SEC-011
+    req-manual: T-SEC-012
+    req-nosec: {requirement: T-IAM-027, requirementKind: constraint}
+
+groupings:
+  - id: externally-exposed-apps
+    title: Внешне доступные приложения и API
+    membership: сервисы с публичными точками входа или критичными данными
+    attach:
+      - {id: T-SEC-009, mode: inherit}
+      - {id: T-SEC-010, mode: inherit}
+      - {id: T-SEC-011, mode: inherit}
+      - {id: T-SEC-012, mode: inherit}
+
+inheritance_rules:
+  - Требование привязывается к группировке связью Aggregation от группировки к Requirement.
+  - Вложенная группировка наследует требования родительской; циклы запрещены.
+  - Элемент в нескольких группировках получает объединение требований без дублей.
+  - Действующие требования вычисляются, в элемент не копируются; для каждого видно источник (группировка и модуль).
+  - Исключение или уточнение задаётся только через adoption.yaml проекта (waive с причиной, владельцем и сроком пересмотра; refine со ссылкой by).
+  - Изменение членства или привязки, предложенное агентом, применяется только после принятия proposal человеком.
+
+standards:
+  - {standard: NIST SSDF 1.1, ids: [PO.4, PW.1, PW.2, PW.4, PW.5, PW.6, PW.7, PW.8, PW.9]}
+  - {standard: OWASP SAMM v2.2.0, ids: [Threat Assessment, Security Requirements, Secure Architecture, Secure Build, Secure Deployment, Architecture Assessment, Requirements-driven Testing, Security Testing]}
+  - {standard: DevSecOps Assessment Framework, ids: [T-DEV-COMP, T-DEV-SRC, T-CODE-SPC, T-CODE-SST, T-CODE-SC, T-PREPROD-DAST, T-PREPROD-PENTEST, T-PREPROD-SECTEST, T-PREPROD-MANSEC, P-REQ-TM, P-REQ-RD, P-REQ-CR, P-REQ-STDR-App, P-REQ-STDR-Infr]}
+
+mappings:
+  - framework: NIST SSDF 1.1
+    url: https://csrc.nist.gov/projects/ssdf
+    ids: [PO.4, PW.1, PW.2, PW.4, PW.5, PW.6, PW.7, PW.8, PW.9]
+  - framework: OWASP SAMM v2.2.0
+    url: https://owaspsamm.org/model/
+    ids: [Threat Assessment, Security Requirements, Secure Architecture, Secure Build, Secure Deployment, Architecture Assessment, Requirements-driven Testing, Security Testing]
+  - framework: DevSecOps Assessment Framework
+    url: https://github.com/Jet-Security-Team/DevSecOps-Assessment-Framework
+    license: Beer-Ware Revision 42
+    ids: [T-DEV-COMP, T-DEV-SRC, T-CODE-SPC, T-CODE-SST, T-CODE-SC, T-PREPROD-DAST, T-PREPROD-PENTEST, T-PREPROD-SECTEST, T-PREPROD-MANSEC, P-REQ-TM, P-REQ-RD, P-REQ-CR, P-REQ-STDR-App, P-REQ-STDR-Infr]
+
+reference_model: reference-model.arch.json

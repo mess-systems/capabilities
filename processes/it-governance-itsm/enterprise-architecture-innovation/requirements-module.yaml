@@ -1,0 +1,76 @@
+# Манифест модуля M-EA-INNOV «Корпоративная архитектура и инновации».
+# Требования описаны в requirements/T-<DOM>-NNN.md в формате каталога mess-systems/requirements.
+# Режимы принятия те же, что в adoption.yaml репозитория requirements: inherit, refine, waive.
+
+id: M-EA-INNOV
+title: Корпоративная архитектура и инновации
+domain: it-governance-itsm
+metamodel: archimate-4
+status: draft
+owner: role-enterprise-architect
+
+requirements:
+  catalog: https://github.com/mess-systems/requirements
+  release: 0.1.0
+  reused:
+    - {id: T-GOV-001, title: Журнал аудита действий пользователей и агентов, stage: 2}
+  new:
+    - {id: T-GOV-007, file: requirements/T-GOV-007.md, stage: 1}
+    - {id: T-GOV-008, file: requirements/T-GOV-008.md, stage: 1}
+    - {id: T-GOV-009, file: requirements/T-GOV-009.md, stage: 2}
+
+proposed_set:
+  id: enterprise-architecture-baseline
+  kind: set
+  title: Корпоративная архитектура и инновации
+  includes: [ent-baseline@0.1]
+  items: [T-GOV-001, T-GOV-007, T-GOV-008, T-GOV-009]
+
+motivation:
+  stakeholders: [stk-ea, stk-eng, stk-prod]
+  drivers: [drv-spaghetti, drv-shadow, drv-innov]
+  goals: [goal-target, goal-decouple, goal-exp]
+  requirement_links:
+    req-archrepo: T-GOV-007
+    req-adr: T-GOV-008
+    req-innov: T-GOV-009
+    req-audit: T-GOV-001
+
+groupings:
+  - id: core-architecture-systems
+    title: Ключевые архитектурные системы
+    membership: системы с межкомандными интеграциями и высокой критичностью
+    attach:
+      - {id: T-GOV-007, mode: inherit}
+      - {id: T-GOV-008, mode: inherit}
+  - id: pilot-solutions
+    title: Экспериментальные решения
+    membership: пилоты новых технологий до перевода в стандарт
+    attach:
+      - {id: T-GOV-009, mode: inherit}
+
+inheritance_rules:
+  - Требование привязывается к группировке связью Aggregation от группировки к Requirement.
+  - Вложенная группировка наследует требования родительской; циклы запрещены.
+  - Элемент в нескольких группировках получает объединение требований без дублей.
+  - Действующие требования вычисляются, в элемент не копируются; для каждого видно источник (группировка и модуль).
+  - Исключение или уточнение задаётся только через adoption.yaml проекта (waive с причиной, владельцем и сроком пересмотра; refine со ссылкой by).
+  - Изменение членства или привязки, предложенное агентом, применяется только после принятия proposal человеком.
+
+standards:
+  - {standard: COBIT 7, ids: [APO03, APO04]}
+  - {standard: ITIL (Version 5) / ITIL 4, ids: [Architecture management]}
+  - {standard: DORA, ids: [Loosely coupled teams]}
+
+mappings:
+  - framework: COBIT 7
+    url: https://www.isaca.org/resources/cobit
+    ids: [APO03, APO04]
+  - framework: ITIL (Version 5) / ITIL 4
+    url: https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154
+    ids: [Architecture management]
+  - framework: DORA
+    url: https://dora.dev/capabilities/
+    ids: [Loosely coupled teams]
+
+reference_model: reference-model.arch.json

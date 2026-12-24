@@ -1,0 +1,67 @@
+# Манифест модуля M-AI-MAP «Картирование и оценка воздействия систем ИИ».
+# Требования описаны в requirements/T-<DOM>-NNN.md в формате каталога mess-systems/requirements.
+# Режимы принятия те же, что в adoption.yaml репозитория requirements: inherit, refine, waive.
+
+id: M-AI-MAP
+title: Картирование и оценка воздействия систем ИИ
+domain: ai-governance-mlsecops
+metamodel: archimate-4
+status: draft
+owner: role-ai-governance
+
+requirements:
+  catalog: https://github.com/mess-systems/requirements
+  release: 0.1.0
+  reused:
+    - {id: T-GOV-002, title: Сроки хранения всех видов данных, stage: 2}
+  new:
+    - {id: T-AI-010, file: requirements/T-AI-010.md, stage: 1}
+    - {id: T-AI-011, file: requirements/T-AI-011.md, stage: 2}
+    - {id: T-AI-012, file: requirements/T-AI-012.md, stage: 2}
+
+proposed_set:
+  id: ai-impact-mapping-baseline
+  kind: set
+  title: Картирование и оценка воздействия ИИ
+  items: [T-GOV-002, T-AI-010, T-AI-011, T-AI-012]
+
+motivation:
+  stakeholders: [stk-po, stk-legal, stk-end]
+  drivers: [drv-harm, drv-reg]
+  goals: [goal-ctx, goal-imp]
+  requirement_links:
+    req-ctx: T-AI-010
+    req-aia: T-AI-011
+    req-fail: T-AI-012
+    req-ret: T-GOV-002
+
+groupings:
+  - id: high-impact-ai
+    title: Системы ИИ повышенного воздействия
+    membership: 'системы ИИ, влияющие на решения о людях, финансах или безопасности'
+    attach:
+      - {id: T-AI-010, mode: inherit}
+      - {id: T-AI-011, mode: inherit}
+      - {id: T-AI-012, mode: inherit}
+
+inheritance_rules:
+  - Требование привязывается к группировке связью Aggregation от группировки к Requirement.
+  - Вложенная группировка наследует требования родительской; циклы запрещены.
+  - Элемент в нескольких группировках получает объединение требований без дублей.
+  - Действующие требования вычисляются, в элемент не копируются; для каждого видно источник (группировка и модуль).
+  - Исключение или уточнение задаётся только через adoption.yaml проекта (waive с причиной, владельцем и сроком пересмотра; refine со ссылкой by).
+  - Изменение членства или привязки, предложенное агентом, применяется только после принятия proposal человеком.
+
+standards:
+  - {standard: NIST AI RMF 1.0, ids: [MAP]}
+  - {standard: 'ISO/IEC 42001:2023', ids: [A.5]}
+
+mappings:
+  - framework: NIST AI RMF 1.0
+    url: https://www.nist.gov/itl/ai-risk-management-framework
+    ids: [MAP]
+  - framework: 'ISO/IEC 42001:2023'
+    url: https://www.iso.org/standard/81230.html
+    ids: [A.5]
+
+reference_model: reference-model.arch.json

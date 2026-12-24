@@ -1,0 +1,73 @@
+# Манифест модуля M-SW-ENG «Разработка ПО и инженерные практики».
+# Требования описаны в requirements/T-<DOM>-NNN.md в формате каталога mess-systems/requirements.
+# Режимы принятия те же, что в adoption.yaml репозитория requirements: inherit, refine, waive.
+
+id: M-SW-ENG
+title: Разработка ПО и инженерные практики
+domain: infra-platform-delivery
+metamodel: archimate-4
+status: draft
+owner: role-engineering-lead
+
+requirements:
+  catalog: https://github.com/mess-systems/requirements
+  release: 0.1.0
+  reused:
+    - {id: T-ADLC-003, title: Конфигурация и хуки из репозитория в прогонах без человека, stage: 2}
+  new:
+    - {id: T-SDLC-001, file: requirements/T-SDLC-001.md, stage: 1}
+    - {id: T-SDLC-002, file: requirements/T-SDLC-002.md, stage: 1}
+    - {id: T-SDLC-003, file: requirements/T-SDLC-003.md, stage: 2}
+    - {id: T-SDLC-004, file: requirements/T-SDLC-004.md, stage: 2}
+
+proposed_set:
+  id: software-engineering-baseline
+  kind: set
+  title: Разработка ПО и инженерные практики
+  items: [T-ADLC-003, T-SDLC-001, T-SDLC-002, T-SDLC-003, T-SDLC-004]
+
+motivation:
+  stakeholders: [stk-dev, stk-lead]
+  drivers: [drv-merge, drv-debt]
+  goals: [goal-vc, goal-qual]
+  requirement_links:
+    req-vc: T-SDLC-001
+    req-review: T-SDLC-002
+    req-tbd: T-SDLC-003
+    req-maint: T-SDLC-004
+    req-hooks: T-ADLC-003
+
+groupings:
+  - id: application-repos
+    title: Репозитории приложений и библиотек
+    membership: исходные репозитории продуктивных сервисов и общих библиотек
+    attach:
+      - {id: T-SDLC-001, mode: inherit}
+      - {id: T-SDLC-002, mode: inherit}
+      - {id: T-SDLC-004, mode: inherit}
+
+inheritance_rules:
+  - Требование привязывается к группировке связью Aggregation от группировки к Requirement.
+  - Вложенная группировка наследует требования родительской; циклы запрещены.
+  - Элемент в нескольких группировках получает объединение требований без дублей.
+  - Действующие требования вычисляются, в элемент не копируются; для каждого видно источник (группировка и модуль).
+  - Исключение или уточнение задаётся только через adoption.yaml проекта (waive с причиной, владельцем и сроком пересмотра; refine со ссылкой by).
+  - Изменение членства или привязки, предложенное агентом, применяется только после принятия proposal человеком.
+
+standards:
+  - {standard: COBIT 7, ids: [BAI03]}
+  - {standard: ITIL (Version 5) / ITIL 4, ids: [Software development and management]}
+  - {standard: DORA, ids: [Code maintainability, Version control, Trunk-based development]}
+
+mappings:
+  - framework: COBIT 7
+    url: https://www.isaca.org/resources/cobit
+    ids: [BAI03]
+  - framework: ITIL (Version 5) / ITIL 4
+    url: https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154
+    ids: [Software development and management]
+  - framework: DORA
+    url: https://dora.dev/capabilities/
+    ids: [Code maintainability, Version control, Trunk-based development]
+
+reference_model: reference-model.arch.json

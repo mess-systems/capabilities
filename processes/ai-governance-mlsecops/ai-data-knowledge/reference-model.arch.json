@@ -1,0 +1,842 @@
+{
+  "$schema": "https://mess.systems/schemas/linked-workspace/archjson/1.json",
+  "name": "M-AI-DATA Данные и базы знаний для систем ИИ: типовое решение",
+  "elements": [
+    {
+      "id": "stk-ds",
+      "type": "STAKEHOLDER",
+      "name": "Data Science и инженеры RAG"
+    },
+    {
+      "id": "stk-sec",
+      "type": "STAKEHOLDER",
+      "name": "Безопасность и приватность"
+    },
+    {
+      "id": "drv-poison",
+      "type": "DRIVER",
+      "name": "Отравление данных или враждебные документы в RAG искажают ответы"
+    },
+    {
+      "id": "drv-leak",
+      "type": "DRIVER",
+      "name": "ПДн и секреты из корпоративных документов попадают в векторный индекс"
+    },
+    {
+      "id": "asm-aidata",
+      "type": "ASSESSMENT",
+      "name": "Контроль происхождения и безопасности ИИ-данных"
+    },
+    {
+      "id": "goal-prov",
+      "type": "GOAL",
+      "name": "Происхождение и правомерность каждого датасета подтверждены"
+    },
+    {
+      "id": "goal-rag",
+      "type": "GOAL",
+      "name": "Базы знаний RAG уважают права доступа и очищены от секретов"
+    },
+    {
+      "id": "out-clean",
+      "type": "OUTCOME",
+      "name": "Очищенные выборки"
+    },
+    {
+      "id": "out-acl",
+      "type": "OUTCOME",
+      "name": "Разграничение в RAG"
+    },
+    {
+      "id": "prn-acl",
+      "type": "PRINCIPLE",
+      "name": "RAG не может возвращать фрагменты документов, недоступных пользователю"
+    },
+    {
+      "id": "prn-ver",
+      "type": "PRINCIPLE",
+      "name": "Версия данных фиксируется вместе с версией обученной модели"
+    },
+    {
+      "id": "req-prov",
+      "type": "REQUIREMENT",
+      "name": "Паспорт и версионирование датасетов",
+      "properties": {
+        "requirementId": "T-DATA-007"
+      }
+    },
+    {
+      "id": "req-rag",
+      "type": "REQUIREMENT",
+      "name": "ACL, очистка и актуальность RAG",
+      "properties": {
+        "requirementId": "T-DATA-008"
+      }
+    },
+    {
+      "id": "req-poison",
+      "type": "REQUIREMENT",
+      "name": "Защита от отравления и инъекций",
+      "properties": {
+        "requirementId": "T-DATA-009"
+      }
+    },
+    {
+      "id": "req-guard",
+      "type": "REQUIREMENT",
+      "name": "Фильтры защиты данных для моделей",
+      "properties": {
+        "requirementId": "T-AI-006"
+      }
+    },
+    {
+      "id": "req-ret",
+      "type": "REQUIREMENT",
+      "name": "Сроки хранения данных и индексов",
+      "properties": {
+        "requirementId": "T-GOV-002"
+      }
+    },
+    {
+      "id": "role-dsci",
+      "type": "ROLE",
+      "name": "Data Scientist / инженер RAG"
+    },
+    {
+      "id": "proc-aidata",
+      "type": "PROCESS",
+      "name": "Подготовка и защита данных ИИ"
+    },
+    {
+      "id": "app-ingest",
+      "type": "APPLICATION_COMPONENT",
+      "name": "Конвейер индексации и очистки"
+    },
+    {
+      "id": "app-vec",
+      "type": "APPLICATION_COMPONENT",
+      "name": "Векторное и документное хранилище"
+    },
+    {
+      "id": "do-ds",
+      "type": "DATA_OBJECT",
+      "name": "Версионируемые датасеты и паспорта"
+    },
+    {
+      "id": "svc-aidata",
+      "type": "SERVICE",
+      "name": "Сервис доверенных данных и RAG"
+    },
+    {
+      "id": "sys-rag-kb",
+      "type": "APPLICATION_COMPONENT",
+      "name": "Индекс корпоративной базы знаний"
+    },
+    {
+      "id": "grp-ai-knowledge-bases",
+      "type": "GROUPING",
+      "name": "Датасеты и базы знаний ИИ",
+      "properties": {
+        "groupingId": "ai-knowledge-bases"
+      },
+      "memberIds": [
+        "sys-rag-kb"
+      ]
+    },
+    {
+      "id": "pl-0",
+      "type": "PLATEAU",
+      "name": "PL-0 «Сырые выборки»"
+    },
+    {
+      "id": "asm-gap-1",
+      "type": "ASSESSMENT",
+      "name": "ASM-1: нет паспортов, очистки и ACL"
+    },
+    {
+      "id": "wp-1",
+      "type": "WORK_PACKAGE",
+      "name": "WP-1 Паспорта датасетов и очистка"
+    },
+    {
+      "id": "dl-1",
+      "type": "DELIVERABLE",
+      "name": "DL-1 Версионирование данных и сканирование секретов/ПДн"
+    },
+    {
+      "id": "pl-1",
+      "type": "PLATEAU",
+      "name": "PL-1 «Контролируемый корпус»"
+    },
+    {
+      "id": "asm-gap-2",
+      "type": "ASSESSMENT",
+      "name": "ASM-2: RAG не учитывает права пользователей"
+    },
+    {
+      "id": "wp-2",
+      "type": "WORK_PACKAGE",
+      "name": "WP-2 Синхронизация ACL и удаление устаревшего"
+    },
+    {
+      "id": "dl-2",
+      "type": "DELIVERABLE",
+      "name": "DL-2 Проверка прав при поиске и регламент синхронизации"
+    },
+    {
+      "id": "pl-2",
+      "type": "PLATEAU",
+      "name": "PL-2 «Защищённый конвейер данных»"
+    },
+    {
+      "id": "asm-gap-3",
+      "type": "ASSESSMENT",
+      "name": "ASM-3: нет детекта отравления и скрытых инструкций"
+    },
+    {
+      "id": "wp-3",
+      "type": "WORK_PACKAGE",
+      "name": "WP-3 Проверки на инъекции и отравление"
+    },
+    {
+      "id": "dl-3",
+      "type": "DELIVERABLE",
+      "name": "DL-3 Карантин ненадёжных источников и автотесты RAG"
+    },
+    {
+      "id": "pl-3",
+      "type": "PLATEAU",
+      "name": "PL-3 «Доверенная основа ИИ»"
+    }
+  ],
+  "relations": [
+    {
+      "id": "rel-1",
+      "type": "ASSOCIATION",
+      "source": "stk-ds",
+      "target": "drv-poison"
+    },
+    {
+      "id": "rel-2",
+      "type": "ASSOCIATION",
+      "source": "stk-sec",
+      "target": "drv-leak"
+    },
+    {
+      "id": "rel-3",
+      "type": "ASSOCIATION",
+      "source": "drv-poison",
+      "target": "asm-aidata"
+    },
+    {
+      "id": "rel-4",
+      "type": "ASSOCIATION",
+      "source": "drv-leak",
+      "target": "asm-aidata"
+    },
+    {
+      "id": "rel-5",
+      "type": "INFLUENCE",
+      "source": "asm-aidata",
+      "target": "goal-prov"
+    },
+    {
+      "id": "rel-6",
+      "type": "INFLUENCE",
+      "source": "asm-aidata",
+      "target": "goal-rag"
+    },
+    {
+      "id": "rel-7",
+      "type": "REALIZATION",
+      "source": "out-clean",
+      "target": "goal-prov"
+    },
+    {
+      "id": "rel-8",
+      "type": "REALIZATION",
+      "source": "out-acl",
+      "target": "goal-rag"
+    },
+    {
+      "id": "rel-9",
+      "type": "INFLUENCE",
+      "source": "prn-acl",
+      "target": "goal-prov"
+    },
+    {
+      "id": "rel-10",
+      "type": "INFLUENCE",
+      "source": "prn-ver",
+      "target": "goal-rag"
+    },
+    {
+      "id": "rel-11",
+      "type": "REALIZATION",
+      "source": "req-prov",
+      "target": "goal-prov"
+    },
+    {
+      "id": "rel-12",
+      "type": "REALIZATION",
+      "source": "req-rag",
+      "target": "goal-rag"
+    },
+    {
+      "id": "rel-13",
+      "type": "REALIZATION",
+      "source": "req-poison",
+      "target": "goal-prov"
+    },
+    {
+      "id": "rel-14",
+      "type": "REALIZATION",
+      "source": "req-guard",
+      "target": "goal-rag"
+    },
+    {
+      "id": "rel-15",
+      "type": "REALIZATION",
+      "source": "req-ret",
+      "target": "goal-prov"
+    },
+    {
+      "id": "rel-16",
+      "type": "ASSIGNMENT",
+      "source": "role-dsci",
+      "target": "proc-aidata"
+    },
+    {
+      "id": "rel-17",
+      "type": "REALIZATION",
+      "source": "proc-aidata",
+      "target": "svc-aidata"
+    },
+    {
+      "id": "rel-18",
+      "type": "FLOW",
+      "source": "app-ingest",
+      "target": "app-vec"
+    },
+    {
+      "id": "rel-19",
+      "type": "SERVING",
+      "source": "app-ingest",
+      "target": "proc-aidata"
+    },
+    {
+      "id": "rel-20",
+      "type": "ACCESS",
+      "source": "proc-aidata",
+      "target": "do-ds"
+    },
+    {
+      "id": "rel-21",
+      "type": "REALIZATION",
+      "source": "do-ds",
+      "target": "req-prov"
+    },
+    {
+      "id": "rel-22",
+      "type": "REALIZATION",
+      "source": "app-vec",
+      "target": "req-rag"
+    },
+    {
+      "id": "rel-23",
+      "type": "REALIZATION",
+      "source": "app-ingest",
+      "target": "req-poison"
+    },
+    {
+      "id": "rel-24",
+      "type": "REALIZATION",
+      "source": "app-ingest",
+      "target": "req-guard"
+    },
+    {
+      "id": "rel-25",
+      "type": "REALIZATION",
+      "source": "app-vec",
+      "target": "req-ret"
+    },
+    {
+      "id": "rel-26",
+      "type": "AGGREGATION",
+      "source": "grp-ai-knowledge-bases",
+      "target": "req-prov",
+      "properties": {
+        "module": "M-AI-DATA"
+      }
+    },
+    {
+      "id": "rel-27",
+      "type": "AGGREGATION",
+      "source": "grp-ai-knowledge-bases",
+      "target": "req-rag",
+      "properties": {
+        "module": "M-AI-DATA"
+      }
+    },
+    {
+      "id": "rel-28",
+      "type": "AGGREGATION",
+      "source": "grp-ai-knowledge-bases",
+      "target": "req-poison",
+      "properties": {
+        "module": "M-AI-DATA"
+      }
+    },
+    {
+      "id": "rel-29",
+      "type": "ASSOCIATION",
+      "source": "asm-gap-1",
+      "target": "pl-0"
+    },
+    {
+      "id": "rel-30",
+      "type": "ASSOCIATION",
+      "source": "asm-gap-1",
+      "target": "pl-1"
+    },
+    {
+      "id": "rel-31",
+      "type": "REALIZATION",
+      "source": "wp-1",
+      "target": "dl-1"
+    },
+    {
+      "id": "rel-32",
+      "type": "REALIZATION",
+      "source": "wp-1",
+      "target": "pl-1"
+    },
+    {
+      "id": "rel-33",
+      "type": "ASSOCIATION",
+      "source": "asm-gap-2",
+      "target": "pl-1"
+    },
+    {
+      "id": "rel-34",
+      "type": "ASSOCIATION",
+      "source": "asm-gap-2",
+      "target": "pl-2"
+    },
+    {
+      "id": "rel-35",
+      "type": "REALIZATION",
+      "source": "wp-2",
+      "target": "dl-2"
+    },
+    {
+      "id": "rel-36",
+      "type": "REALIZATION",
+      "source": "wp-2",
+      "target": "pl-2"
+    },
+    {
+      "id": "rel-37",
+      "type": "ASSOCIATION",
+      "source": "asm-gap-3",
+      "target": "pl-2"
+    },
+    {
+      "id": "rel-38",
+      "type": "ASSOCIATION",
+      "source": "asm-gap-3",
+      "target": "pl-3"
+    },
+    {
+      "id": "rel-39",
+      "type": "REALIZATION",
+      "source": "wp-3",
+      "target": "dl-3"
+    },
+    {
+      "id": "rel-40",
+      "type": "REALIZATION",
+      "source": "wp-3",
+      "target": "pl-3"
+    }
+  ],
+  "views": [
+    {
+      "id": "motivation",
+      "name": "Мотивация",
+      "viewNodes": [
+        {
+          "elementId": "stk-ds",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "elementId": "stk-sec",
+          "x": 280,
+          "y": 40
+        },
+        {
+          "elementId": "drv-poison",
+          "x": 40,
+          "y": 170
+        },
+        {
+          "elementId": "drv-leak",
+          "x": 280,
+          "y": 170
+        },
+        {
+          "elementId": "asm-aidata",
+          "x": 40,
+          "y": 300
+        },
+        {
+          "elementId": "goal-prov",
+          "x": 40,
+          "y": 430
+        },
+        {
+          "elementId": "goal-rag",
+          "x": 280,
+          "y": 430
+        },
+        {
+          "elementId": "out-clean",
+          "x": 40,
+          "y": 560
+        },
+        {
+          "elementId": "out-acl",
+          "x": 280,
+          "y": 560
+        },
+        {
+          "elementId": "prn-acl",
+          "x": 520,
+          "y": 560
+        },
+        {
+          "elementId": "prn-ver",
+          "x": 760,
+          "y": 560
+        },
+        {
+          "elementId": "req-prov",
+          "x": 40,
+          "y": 690
+        },
+        {
+          "elementId": "req-rag",
+          "x": 280,
+          "y": 690
+        },
+        {
+          "elementId": "req-poison",
+          "x": 520,
+          "y": 690
+        },
+        {
+          "elementId": "req-guard",
+          "x": 760,
+          "y": 690
+        },
+        {
+          "elementId": "req-ret",
+          "x": 1000,
+          "y": 690
+        }
+      ],
+      "viewEdges": [
+        {
+          "relationId": "rel-1"
+        },
+        {
+          "relationId": "rel-2"
+        },
+        {
+          "relationId": "rel-3"
+        },
+        {
+          "relationId": "rel-4"
+        },
+        {
+          "relationId": "rel-5"
+        },
+        {
+          "relationId": "rel-6"
+        },
+        {
+          "relationId": "rel-7"
+        },
+        {
+          "relationId": "rel-8"
+        },
+        {
+          "relationId": "rel-9"
+        },
+        {
+          "relationId": "rel-10"
+        },
+        {
+          "relationId": "rel-11"
+        },
+        {
+          "relationId": "rel-12"
+        },
+        {
+          "relationId": "rel-13"
+        },
+        {
+          "relationId": "rel-14"
+        },
+        {
+          "relationId": "rel-15"
+        }
+      ]
+    },
+    {
+      "id": "solution",
+      "name": "Типовое решение",
+      "viewNodes": [
+        {
+          "elementId": "role-dsci",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "elementId": "proc-aidata",
+          "x": 40,
+          "y": 170
+        },
+        {
+          "elementId": "svc-aidata",
+          "x": 280,
+          "y": 170
+        },
+        {
+          "elementId": "app-ingest",
+          "x": 40,
+          "y": 300
+        },
+        {
+          "elementId": "app-vec",
+          "x": 280,
+          "y": 300
+        },
+        {
+          "elementId": "do-ds",
+          "x": 40,
+          "y": 430
+        },
+        {
+          "elementId": "req-prov",
+          "x": 40,
+          "y": 560
+        },
+        {
+          "elementId": "req-rag",
+          "x": 280,
+          "y": 560
+        },
+        {
+          "elementId": "req-poison",
+          "x": 520,
+          "y": 560
+        },
+        {
+          "elementId": "req-guard",
+          "x": 760,
+          "y": 560
+        },
+        {
+          "elementId": "req-ret",
+          "x": 1000,
+          "y": 560
+        }
+      ],
+      "viewEdges": [
+        {
+          "relationId": "rel-16"
+        },
+        {
+          "relationId": "rel-17"
+        },
+        {
+          "relationId": "rel-18"
+        },
+        {
+          "relationId": "rel-19"
+        },
+        {
+          "relationId": "rel-20"
+        },
+        {
+          "relationId": "rel-21"
+        },
+        {
+          "relationId": "rel-22"
+        },
+        {
+          "relationId": "rel-23"
+        },
+        {
+          "relationId": "rel-24"
+        },
+        {
+          "relationId": "rel-25"
+        }
+      ]
+    },
+    {
+      "id": "groupings",
+      "name": "Группировки и требования",
+      "viewNodes": [
+        {
+          "elementId": "grp-ai-knowledge-bases",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "elementId": "sys-rag-kb",
+          "x": 40,
+          "y": 170
+        },
+        {
+          "elementId": "req-prov",
+          "x": 40,
+          "y": 300
+        },
+        {
+          "elementId": "req-rag",
+          "x": 280,
+          "y": 300
+        },
+        {
+          "elementId": "req-poison",
+          "x": 520,
+          "y": 300
+        }
+      ],
+      "viewEdges": [
+        {
+          "relationId": "rel-26"
+        },
+        {
+          "relationId": "rel-27"
+        },
+        {
+          "relationId": "rel-28"
+        }
+      ]
+    },
+    {
+      "id": "roadmap",
+      "name": "Дорожная карта",
+      "viewNodes": [
+        {
+          "elementId": "pl-0",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "elementId": "pl-1",
+          "x": 280,
+          "y": 40
+        },
+        {
+          "elementId": "pl-2",
+          "x": 520,
+          "y": 40
+        },
+        {
+          "elementId": "pl-3",
+          "x": 760,
+          "y": 40
+        },
+        {
+          "elementId": "asm-gap-1",
+          "x": 40,
+          "y": 170
+        },
+        {
+          "elementId": "asm-gap-2",
+          "x": 280,
+          "y": 170
+        },
+        {
+          "elementId": "asm-gap-3",
+          "x": 520,
+          "y": 170
+        },
+        {
+          "elementId": "wp-1",
+          "x": 40,
+          "y": 300
+        },
+        {
+          "elementId": "wp-2",
+          "x": 280,
+          "y": 300
+        },
+        {
+          "elementId": "wp-3",
+          "x": 520,
+          "y": 300
+        },
+        {
+          "elementId": "dl-1",
+          "x": 40,
+          "y": 430
+        },
+        {
+          "elementId": "dl-2",
+          "x": 280,
+          "y": 430
+        },
+        {
+          "elementId": "dl-3",
+          "x": 520,
+          "y": 430
+        }
+      ],
+      "viewEdges": [
+        {
+          "relationId": "rel-29"
+        },
+        {
+          "relationId": "rel-30"
+        },
+        {
+          "relationId": "rel-31"
+        },
+        {
+          "relationId": "rel-32"
+        },
+        {
+          "relationId": "rel-33"
+        },
+        {
+          "relationId": "rel-34"
+        },
+        {
+          "relationId": "rel-35"
+        },
+        {
+          "relationId": "rel-36"
+        },
+        {
+          "relationId": "rel-37"
+        },
+        {
+          "relationId": "rel-38"
+        },
+        {
+          "relationId": "rel-39"
+        },
+        {
+          "relationId": "rel-40"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,916 @@
+{
+  "$schema": "https://mess.systems/schemas/linked-workspace/archjson/1.json",
+  "name": "M-DATA-MGT Управление данными: типовое решение",
+  "elements": [
+    {
+      "id": "stk-dgo",
+      "type": "STAKEHOLDER",
+      "name": "Офис управления данными"
+    },
+    {
+      "id": "stk-de",
+      "type": "STAKEHOLDER",
+      "name": "Инженеры данных и аналитики"
+    },
+    {
+      "id": "stk-biz",
+      "type": "STAKEHOLDER",
+      "name": "Владельцы бизнес-доменов"
+    },
+    {
+      "id": "drv-dup",
+      "type": "DRIVER",
+      "name": "Разные системы дают противоречивые значения одних показателей"
+    },
+    {
+      "id": "drv-unknown",
+      "type": "DRIVER",
+      "name": "Непонятно, откуда взялись данные и кто отвечает за их качество"
+    },
+    {
+      "id": "asm-dm",
+      "type": "ASSESSMENT",
+      "name": "Охват каталога данных и правил качества"
+    },
+    {
+      "id": "goal-cat",
+      "type": "GOAL",
+      "name": "Критичные данные описаны в каталоге с владельцами и сроками хранения"
+    },
+    {
+      "id": "goal-qual",
+      "type": "GOAL",
+      "name": "Качество данных проверяется автоматически при приёме и преобразовании"
+    },
+    {
+      "id": "out-owned",
+      "type": "OUTCOME",
+      "name": "Назначенное владение"
+    },
+    {
+      "id": "out-dq",
+      "type": "OUTCOME",
+      "name": "Контроль качества"
+    },
+    {
+      "id": "prn-source",
+      "type": "PRINCIPLE",
+      "name": "Для каждого мастер-объекта определён единый эталонный источник"
+    },
+    {
+      "id": "prn-contract",
+      "type": "PRINCIPLE",
+      "name": "Изменения схем данных оформляются через явные контракты"
+    },
+    {
+      "id": "req-policy",
+      "type": "REQUIREMENT",
+      "name": "Политика владения и жизненного цикла",
+      "properties": {
+        "requirementId": "T-GOV-021"
+      }
+    },
+    {
+      "id": "req-catalog",
+      "type": "REQUIREMENT",
+      "name": "Каталог наборов данных и метаданных",
+      "properties": {
+        "requirementId": "T-DATA-001"
+      }
+    },
+    {
+      "id": "req-dq",
+      "type": "REQUIREMENT",
+      "name": "Проверки качества в пайплайнах",
+      "properties": {
+        "requirementId": "T-DATA-002"
+      }
+    },
+    {
+      "id": "req-lineage",
+      "type": "REQUIREMENT",
+      "name": "Прослеживаемость происхождения (lineage)",
+      "properties": {
+        "requirementId": "T-DATA-003"
+      }
+    },
+    {
+      "id": "req-ret",
+      "type": "REQUIREMENT",
+      "name": "Сроки хранения данных",
+      "properties": {
+        "requirementId": "T-GOV-002"
+      }
+    },
+    {
+      "id": "role-steward",
+      "type": "ROLE",
+      "name": "Стюард данных"
+    },
+    {
+      "id": "role-de",
+      "type": "ROLE",
+      "name": "Инженер данных"
+    },
+    {
+      "id": "proc-dg",
+      "type": "PROCESS",
+      "name": "Управление метаданными и качеством"
+    },
+    {
+      "id": "app-dcat",
+      "type": "APPLICATION_COMPONENT",
+      "name": "Каталог данных и lineage"
+    },
+    {
+      "id": "app-etl",
+      "type": "APPLICATION_COMPONENT",
+      "name": "Платформа обработки данных"
+    },
+    {
+      "id": "do-meta",
+      "type": "DATA_OBJECT",
+      "name": "Реестр метаданных и словари"
+    },
+    {
+      "id": "do-dq",
+      "type": "DATA_OBJECT",
+      "name": "Правила и отчёты качества"
+    },
+    {
+      "id": "svc-data",
+      "type": "SERVICE",
+      "name": "Сервис доверенных данных"
+    },
+    {
+      "id": "sys-dwh",
+      "type": "APPLICATION_COMPONENT",
+      "name": "Аналитическое хранилище"
+    },
+    {
+      "id": "grp-analytical-datasets",
+      "type": "GROUPING",
+      "name": "Аналитические витрины и мастер-данные",
+      "properties": {
+        "groupingId": "analytical-datasets"
+      },
+      "memberIds": [
+        "sys-dwh"
+      ]
+    },
+    {
+      "id": "pl-0",
+      "type": "PLATEAU",
+      "name": "PL-0 «Неуправляемые таблицы»"
+    },
+    {
+      "id": "asm-gap-1",
+      "type": "ASSESSMENT",
+      "name": "ASM-1: нет политики и каталога данных"
+    },
+    {
+      "id": "wp-1",
+      "type": "WORK_PACKAGE",
+      "name": "WP-1 Политика и каталог данных"
+    },
+    {
+      "id": "dl-1",
+      "type": "DELIVERABLE",
+      "name": "DL-1 Политика доменов и развёрнутый каталог"
+    },
+    {
+      "id": "pl-1",
+      "type": "PLATEAU",
+      "name": "PL-1 «Инвентаризация данных»"
+    },
+    {
+      "id": "asm-gap-2",
+      "type": "ASSESSMENT",
+      "name": "ASM-2: качество проверяется постфактум"
+    },
+    {
+      "id": "wp-2",
+      "type": "WORK_PACKAGE",
+      "name": "WP-2 Проверки качества в пайплайнах"
+    },
+    {
+      "id": "dl-2",
+      "type": "DELIVERABLE",
+      "name": "DL-2 Автоматические тесты качества и карантин"
+    },
+    {
+      "id": "pl-2",
+      "type": "PLATEAU",
+      "name": "PL-2 «Контролируемое качество»"
+    },
+    {
+      "id": "asm-gap-3",
+      "type": "ASSESSMENT",
+      "name": "ASM-3: нет сквозного lineage"
+    },
+    {
+      "id": "wp-3",
+      "type": "WORK_PACKAGE",
+      "name": "WP-3 Публикация lineage и контракты"
+    },
+    {
+      "id": "dl-3",
+      "type": "DELIVERABLE",
+      "name": "DL-3 Граф происхождения и оповещения об изменениях"
+    },
+    {
+      "id": "pl-3",
+      "type": "PLATEAU",
+      "name": "PL-3 «Зрелое управление данными»"
+    }
+  ],
+  "relations": [
+    {
+      "id": "rel-1",
+      "type": "ASSOCIATION",
+      "source": "stk-dgo",
+      "target": "drv-dup"
+    },
+    {
+      "id": "rel-2",
+      "type": "ASSOCIATION",
+      "source": "stk-de",
+      "target": "drv-unknown"
+    },
+    {
+      "id": "rel-3",
+      "type": "ASSOCIATION",
+      "source": "stk-biz",
+      "target": "drv-dup"
+    },
+    {
+      "id": "rel-4",
+      "type": "ASSOCIATION",
+      "source": "drv-dup",
+      "target": "asm-dm"
+    },
+    {
+      "id": "rel-5",
+      "type": "ASSOCIATION",
+      "source": "drv-unknown",
+      "target": "asm-dm"
+    },
+    {
+      "id": "rel-6",
+      "type": "INFLUENCE",
+      "source": "asm-dm",
+      "target": "goal-cat"
+    },
+    {
+      "id": "rel-7",
+      "type": "INFLUENCE",
+      "source": "asm-dm",
+      "target": "goal-qual"
+    },
+    {
+      "id": "rel-8",
+      "type": "REALIZATION",
+      "source": "out-owned",
+      "target": "goal-cat"
+    },
+    {
+      "id": "rel-9",
+      "type": "REALIZATION",
+      "source": "out-dq",
+      "target": "goal-qual"
+    },
+    {
+      "id": "rel-10",
+      "type": "INFLUENCE",
+      "source": "prn-source",
+      "target": "goal-cat"
+    },
+    {
+      "id": "rel-11",
+      "type": "INFLUENCE",
+      "source": "prn-contract",
+      "target": "goal-qual"
+    },
+    {
+      "id": "rel-12",
+      "type": "REALIZATION",
+      "source": "req-policy",
+      "target": "goal-cat"
+    },
+    {
+      "id": "rel-13",
+      "type": "REALIZATION",
+      "source": "req-catalog",
+      "target": "goal-qual"
+    },
+    {
+      "id": "rel-14",
+      "type": "REALIZATION",
+      "source": "req-dq",
+      "target": "goal-cat"
+    },
+    {
+      "id": "rel-15",
+      "type": "REALIZATION",
+      "source": "req-lineage",
+      "target": "goal-qual"
+    },
+    {
+      "id": "rel-16",
+      "type": "REALIZATION",
+      "source": "req-ret",
+      "target": "goal-cat"
+    },
+    {
+      "id": "rel-17",
+      "type": "ASSIGNMENT",
+      "source": "role-steward",
+      "target": "proc-dg"
+    },
+    {
+      "id": "rel-18",
+      "type": "ASSIGNMENT",
+      "source": "role-de",
+      "target": "app-etl"
+    },
+    {
+      "id": "rel-19",
+      "type": "REALIZATION",
+      "source": "proc-dg",
+      "target": "svc-data"
+    },
+    {
+      "id": "rel-20",
+      "type": "SERVING",
+      "source": "app-dcat",
+      "target": "proc-dg"
+    },
+    {
+      "id": "rel-21",
+      "type": "FLOW",
+      "source": "app-etl",
+      "target": "app-dcat"
+    },
+    {
+      "id": "rel-22",
+      "type": "ACCESS",
+      "source": "app-dcat",
+      "target": "do-meta"
+    },
+    {
+      "id": "rel-23",
+      "type": "ACCESS",
+      "source": "app-etl",
+      "target": "do-dq"
+    },
+    {
+      "id": "rel-24",
+      "type": "REALIZATION",
+      "source": "proc-dg",
+      "target": "req-policy"
+    },
+    {
+      "id": "rel-25",
+      "type": "REALIZATION",
+      "source": "app-dcat",
+      "target": "req-catalog"
+    },
+    {
+      "id": "rel-26",
+      "type": "REALIZATION",
+      "source": "app-etl",
+      "target": "req-dq"
+    },
+    {
+      "id": "rel-27",
+      "type": "REALIZATION",
+      "source": "app-dcat",
+      "target": "req-lineage"
+    },
+    {
+      "id": "rel-28",
+      "type": "REALIZATION",
+      "source": "proc-dg",
+      "target": "req-ret"
+    },
+    {
+      "id": "rel-29",
+      "type": "AGGREGATION",
+      "source": "grp-analytical-datasets",
+      "target": "req-catalog",
+      "properties": {
+        "module": "M-DATA-MGT"
+      }
+    },
+    {
+      "id": "rel-30",
+      "type": "AGGREGATION",
+      "source": "grp-analytical-datasets",
+      "target": "req-dq",
+      "properties": {
+        "module": "M-DATA-MGT"
+      }
+    },
+    {
+      "id": "rel-31",
+      "type": "AGGREGATION",
+      "source": "grp-analytical-datasets",
+      "target": "req-lineage",
+      "properties": {
+        "module": "M-DATA-MGT"
+      }
+    },
+    {
+      "id": "rel-32",
+      "type": "AGGREGATION",
+      "source": "grp-analytical-datasets",
+      "target": "req-ret",
+      "properties": {
+        "module": "M-DATA-MGT"
+      }
+    },
+    {
+      "id": "rel-33",
+      "type": "ASSOCIATION",
+      "source": "asm-gap-1",
+      "target": "pl-0"
+    },
+    {
+      "id": "rel-34",
+      "type": "ASSOCIATION",
+      "source": "asm-gap-1",
+      "target": "pl-1"
+    },
+    {
+      "id": "rel-35",
+      "type": "REALIZATION",
+      "source": "wp-1",
+      "target": "dl-1"
+    },
+    {
+      "id": "rel-36",
+      "type": "REALIZATION",
+      "source": "wp-1",
+      "target": "pl-1"
+    },
+    {
+      "id": "rel-37",
+      "type": "ASSOCIATION",
+      "source": "asm-gap-2",
+      "target": "pl-1"
+    },
+    {
+      "id": "rel-38",
+      "type": "ASSOCIATION",
+      "source": "asm-gap-2",
+      "target": "pl-2"
+    },
+    {
+      "id": "rel-39",
+      "type": "REALIZATION",
+      "source": "wp-2",
+      "target": "dl-2"
+    },
+    {
+      "id": "rel-40",
+      "type": "REALIZATION",
+      "source": "wp-2",
+      "target": "pl-2"
+    },
+    {
+      "id": "rel-41",
+      "type": "ASSOCIATION",
+      "source": "asm-gap-3",
+      "target": "pl-2"
+    },
+    {
+      "id": "rel-42",
+      "type": "ASSOCIATION",
+      "source": "asm-gap-3",
+      "target": "pl-3"
+    },
+    {
+      "id": "rel-43",
+      "type": "REALIZATION",
+      "source": "wp-3",
+      "target": "dl-3"
+    },
+    {
+      "id": "rel-44",
+      "type": "REALIZATION",
+      "source": "wp-3",
+      "target": "pl-3"
+    }
+  ],
+  "views": [
+    {
+      "id": "motivation",
+      "name": "Мотивация",
+      "viewNodes": [
+        {
+          "elementId": "stk-dgo",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "elementId": "stk-de",
+          "x": 280,
+          "y": 40
+        },
+        {
+          "elementId": "stk-biz",
+          "x": 520,
+          "y": 40
+        },
+        {
+          "elementId": "drv-dup",
+          "x": 40,
+          "y": 170
+        },
+        {
+          "elementId": "drv-unknown",
+          "x": 280,
+          "y": 170
+        },
+        {
+          "elementId": "asm-dm",
+          "x": 40,
+          "y": 300
+        },
+        {
+          "elementId": "goal-cat",
+          "x": 40,
+          "y": 430
+        },
+        {
+          "elementId": "goal-qual",
+          "x": 280,
+          "y": 430
+        },
+        {
+          "elementId": "out-owned",
+          "x": 40,
+          "y": 560
+        },
+        {
+          "elementId": "out-dq",
+          "x": 280,
+          "y": 560
+        },
+        {
+          "elementId": "prn-source",
+          "x": 520,
+          "y": 560
+        },
+        {
+          "elementId": "prn-contract",
+          "x": 760,
+          "y": 560
+        },
+        {
+          "elementId": "req-policy",
+          "x": 40,
+          "y": 690
+        },
+        {
+          "elementId": "req-catalog",
+          "x": 280,
+          "y": 690
+        },
+        {
+          "elementId": "req-dq",
+          "x": 520,
+          "y": 690
+        },
+        {
+          "elementId": "req-lineage",
+          "x": 760,
+          "y": 690
+        },
+        {
+          "elementId": "req-ret",
+          "x": 1000,
+          "y": 690
+        }
+      ],
+      "viewEdges": [
+        {
+          "relationId": "rel-1"
+        },
+        {
+          "relationId": "rel-2"
+        },
+        {
+          "relationId": "rel-3"
+        },
+        {
+          "relationId": "rel-4"
+        },
+        {
+          "relationId": "rel-5"
+        },
+        {
+          "relationId": "rel-6"
+        },
+        {
+          "relationId": "rel-7"
+        },
+        {
+          "relationId": "rel-8"
+        },
+        {
+          "relationId": "rel-9"
+        },
+        {
+          "relationId": "rel-10"
+        },
+        {
+          "relationId": "rel-11"
+        },
+        {
+          "relationId": "rel-12"
+        },
+        {
+          "relationId": "rel-13"
+        },
+        {
+          "relationId": "rel-14"
+        },
+        {
+          "relationId": "rel-15"
+        },
+        {
+          "relationId": "rel-16"
+        }
+      ]
+    },
+    {
+      "id": "solution",
+      "name": "Типовое решение",
+      "viewNodes": [
+        {
+          "elementId": "role-steward",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "elementId": "role-de",
+          "x": 280,
+          "y": 40
+        },
+        {
+          "elementId": "proc-dg",
+          "x": 40,
+          "y": 170
+        },
+        {
+          "elementId": "svc-data",
+          "x": 280,
+          "y": 170
+        },
+        {
+          "elementId": "app-dcat",
+          "x": 40,
+          "y": 300
+        },
+        {
+          "elementId": "app-etl",
+          "x": 280,
+          "y": 300
+        },
+        {
+          "elementId": "do-meta",
+          "x": 40,
+          "y": 430
+        },
+        {
+          "elementId": "do-dq",
+          "x": 280,
+          "y": 430
+        },
+        {
+          "elementId": "req-policy",
+          "x": 40,
+          "y": 560
+        },
+        {
+          "elementId": "req-catalog",
+          "x": 280,
+          "y": 560
+        },
+        {
+          "elementId": "req-dq",
+          "x": 520,
+          "y": 560
+        },
+        {
+          "elementId": "req-lineage",
+          "x": 760,
+          "y": 560
+        },
+        {
+          "elementId": "req-ret",
+          "x": 1000,
+          "y": 560
+        }
+      ],
+      "viewEdges": [
+        {
+          "relationId": "rel-17"
+        },
+        {
+          "relationId": "rel-18"
+        },
+        {
+          "relationId": "rel-19"
+        },
+        {
+          "relationId": "rel-20"
+        },
+        {
+          "relationId": "rel-21"
+        },
+        {
+          "relationId": "rel-22"
+        },
+        {
+          "relationId": "rel-23"
+        },
+        {
+          "relationId": "rel-24"
+        },
+        {
+          "relationId": "rel-25"
+        },
+        {
+          "relationId": "rel-26"
+        },
+        {
+          "relationId": "rel-27"
+        },
+        {
+          "relationId": "rel-28"
+        }
+      ]
+    },
+    {
+      "id": "groupings",
+      "name": "Группировки и требования",
+      "viewNodes": [
+        {
+          "elementId": "grp-analytical-datasets",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "elementId": "sys-dwh",
+          "x": 40,
+          "y": 170
+        },
+        {
+          "elementId": "req-catalog",
+          "x": 40,
+          "y": 300
+        },
+        {
+          "elementId": "req-dq",
+          "x": 280,
+          "y": 300
+        },
+        {
+          "elementId": "req-lineage",
+          "x": 520,
+          "y": 300
+        },
+        {
+          "elementId": "req-ret",
+          "x": 760,
+          "y": 300
+        }
+      ],
+      "viewEdges": [
+        {
+          "relationId": "rel-29"
+        },
+        {
+          "relationId": "rel-30"
+        },
+        {
+          "relationId": "rel-31"
+        },
+        {
+          "relationId": "rel-32"
+        }
+      ]
+    },
+    {
+      "id": "roadmap",
+      "name": "Дорожная карта",
+      "viewNodes": [
+        {
+          "elementId": "pl-0",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "elementId": "pl-1",
+          "x": 280,
+          "y": 40
+        },
+        {
+          "elementId": "pl-2",
+          "x": 520,
+          "y": 40
+        },
+        {
+          "elementId": "pl-3",
+          "x": 760,
+          "y": 40
+        },
+        {
+          "elementId": "asm-gap-1",
+          "x": 40,
+          "y": 170
+        },
+        {
+          "elementId": "asm-gap-2",
+          "x": 280,
+          "y": 170
+        },
+        {
+          "elementId": "asm-gap-3",
+          "x": 520,
+          "y": 170
+        },
+        {
+          "elementId": "wp-1",
+          "x": 40,
+          "y": 300
+        },
+        {
+          "elementId": "wp-2",
+          "x": 280,
+          "y": 300
+        },
+        {
+          "elementId": "wp-3",
+          "x": 520,
+          "y": 300
+        },
+        {
+          "elementId": "dl-1",
+          "x": 40,
+          "y": 430
+        },
+        {
+          "elementId": "dl-2",
+          "x": 280,
+          "y": 430
+        },
+        {
+          "elementId": "dl-3",
+          "x": 520,
+          "y": 430
+        }
+      ],
+      "viewEdges": [
+        {
+          "relationId": "rel-33"
+        },
+        {
+          "relationId": "rel-34"
+        },
+        {
+          "relationId": "rel-35"
+        },
+        {
+          "relationId": "rel-36"
+        },
+        {
+          "relationId": "rel-37"
+        },
+        {
+          "relationId": "rel-38"
+        },
+        {
+          "relationId": "rel-39"
+        },
+        {
+          "relationId": "rel-40"
+        },
+        {
+          "relationId": "rel-41"
+        },
+        {
+          "relationId": "rel-42"
+        },
+        {
+          "relationId": "rel-43"
+        },
+        {
+          "relationId": "rel-44"
+        }
+      ]
+    }
+  ]
+}

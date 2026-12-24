@@ -1,20 +1,20 @@
 # Формат модуля процесса
 
-Модуль процесса — одна папка `processes/<раздел>/<процесс>/` (для пилота `pilots/secrets-management/`) с описанием, манифестом, требованиями и типовой моделью.
+Модуль процесса — одна папка `processes/<раздел>/<процесс>/` с описанием, манифестом, требованиями и типовой моделью.
 
 ```text
 <процесс>/
   process.md                  описание процесса
-  module.yaml                 манифест модуля
+  requirements-module.yaml    манифест модуля
   requirements/T-<DOM>-NNN.md типовые требования (формат mess-systems/requirements)
   reference-model.arch.json   типовое решение для linked-workspace
 ```
 
-Стандарт модели: **ArchiMate 4** (The Open Group, C260, апрель 2026). Проверка версии: [`archimate-version-check.md`](../../archimate-version-check.md). Если выйдет следующая версия, меняется поле `metamodel` в манифесте и каталог типов в linked-workspace; структура модуля остаётся прежней.
+Стандарт модели: **ArchiMate 4** (The Open Group, C260, апрель 2026; сверено 24.12.2026). Если выйдет следующая версия, меняется поле `metamodel` в манифесте и каталог типов в linked-workspace; структура модуля остаётся прежней.
 
 Название и место модуля в каталоге берутся из открытых стандартов (см. [`TAXONOMY.md`](TAXONOMY.md)); идентификатор модуля — `M-<источник>-<код>` или `M-<ТЕМА>` для сквозной темы, как `M-SECRETS`.
 
-## 1. Манифест `module.yaml`
+## 1. Манифест `requirements-module.yaml`
 
 ```yaml
 id: M-SECRETS
@@ -102,10 +102,10 @@ Resource, Capability, Value Stream, Course of Action. Для процесса Ca
 | `personal-data-systems` | системы, обрабатывающие персональные данные | секреты только из хранилища, ротация, журнал доступа к секретам |
 | `ci-cd-pipelines` | конвейеры сборки и развёртывания | краткоживущие токены задания, сканирование секретов с блокировкой |
 
-Подробно — в [`pilots/secrets-management/requirements-module.yaml`](pilots/secrets-management/requirements-module.yaml).
+Подробно — в [`processes/security-devsecops/secrets-management/requirements-module.yaml`](processes/security-devsecops/secrets-management/requirements-module.yaml).
 
 ## 5. Типовая модель `reference-model.arch.json`
 
 - Формат `.archjson` linked-workspace: `elements`, `relations`, `views`, без координат в элементах.
 - Виды: «Мотивация», «Типовое решение», «Дорожная карта», при необходимости «Группировки и требования».
-- Пока linked-workspace работает с каталогом 3.2, модель с типами ArchiMate 4 не пройдёт `mess-arch validate:archjson`. Она станет рабочей после обновления метамодели linked-workspace до ArchiMate 4.
+- Все типовые модели `reference-model.arch.json` валидируются актуальным валидатором ArchiMate 4 из [mess-systems/linked-workspace](https://github.com/mess-systems/linked-workspace) (`validate:archjson`).

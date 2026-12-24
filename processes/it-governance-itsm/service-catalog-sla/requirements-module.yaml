@@ -1,0 +1,67 @@
+# Манифест модуля M-SERVICE-SLA «Каталог услуг, дизайн сервисов и SLA».
+# Требования описаны в requirements/T-<DOM>-NNN.md в формате каталога mess-systems/requirements.
+# Режимы принятия те же, что в adoption.yaml репозитория requirements: inherit, refine, waive.
+
+id: M-SERVICE-SLA
+title: 'Каталог услуг, дизайн сервисов и SLA'
+domain: it-governance-itsm
+metamodel: archimate-4
+status: draft
+owner: role-service-owner
+
+requirements:
+  catalog: https://github.com/mess-systems/requirements
+  release: 0.1.0
+  reused:
+    - {id: T-OBS-001, title: Метрики работы в формате OpenMetrics, stage: 2}
+  new:
+    - {id: T-ITSM-001, file: requirements/T-ITSM-001.md, stage: 1}
+    - {id: T-ITSM-002, file: requirements/T-ITSM-002.md, stage: 2}
+    - {id: T-ITSM-003, file: requirements/T-ITSM-003.md, stage: 2}
+
+proposed_set:
+  id: service-catalog-sla-baseline
+  kind: set
+  title: 'Каталог услуг, дизайн сервисов и SLA'
+  items: [T-OBS-001, T-ITSM-001, T-ITSM-002, T-ITSM-003]
+
+motivation:
+  stakeholders: [stk-cust, stk-so, stk-sd]
+  drivers: [drv-expect, drv-hidden]
+  goals: [goal-cat, goal-sla]
+  requirement_links:
+    req-catalog: T-ITSM-001
+    req-sla: T-ITSM-002
+    req-design: T-ITSM-003
+    req-metrics: T-OBS-001
+
+groupings:
+  - id: customer-facing-services
+    title: Услуги для потребителей
+    membership: 'внешние и внутренние услуги, видимые бизнес-пользователям'
+    attach:
+      - {id: T-ITSM-001, mode: inherit}
+      - {id: T-ITSM-002, mode: inherit}
+      - {id: T-ITSM-003, mode: inherit}
+
+inheritance_rules:
+  - Требование привязывается к группировке связью Aggregation от группировки к Requirement.
+  - Вложенная группировка наследует требования родительской; циклы запрещены.
+  - Элемент в нескольких группировках получает объединение требований без дублей.
+  - Действующие требования вычисляются, в элемент не копируются; для каждого видно источник (группировка и модуль).
+  - Исключение или уточнение задаётся только через adoption.yaml проекта (waive с причиной, владельцем и сроком пересмотра; refine со ссылкой by).
+  - Изменение членства или привязки, предложенное агентом, применяется только после принятия proposal человеком.
+
+standards:
+  - {standard: COBIT 7, ids: [APO08, APO09]}
+  - {standard: ITIL (Version 5) / ITIL 4, ids: [Service level management, Service catalog management, Service design, Relationship management]}
+
+mappings:
+  - framework: COBIT 7
+    url: https://www.isaca.org/resources/cobit
+    ids: [APO08, APO09]
+  - framework: ITIL (Version 5) / ITIL 4
+    url: https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154
+    ids: [Service level management, Service catalog management, Service design, Relationship management]
+
+reference_model: reference-model.arch.json

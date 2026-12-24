@@ -1,0 +1,964 @@
+{
+  "$schema": "https://mess.systems/schemas/linked-workspace/archjson/1.json",
+  "name": "M-ORG-KM Организационные изменения, кадры и знания: типовое решение",
+  "elements": [
+    {
+      "id": "stk-hr",
+      "type": "STAKEHOLDER",
+      "name": "HR и руководители команд"
+    },
+    {
+      "id": "stk-users",
+      "type": "STAKEHOLDER",
+      "name": "Конечные пользователи"
+    },
+    {
+      "id": "stk-ops",
+      "type": "STAKEHOLDER",
+      "name": "Эксплуатация и поддержка"
+    },
+    {
+      "id": "drv-busfactor",
+      "type": "DRIVER",
+      "name": "Критичные знания хранятся только у отдельных сотрудников"
+    },
+    {
+      "id": "drv-resist",
+      "type": "DRIVER",
+      "name": "Внедрённые инструменты не используются из-за неготовности людей"
+    },
+    {
+      "id": "asm-km",
+      "type": "ASSESSMENT",
+      "name": "Полнота матрицы компетенций и базы знаний"
+    },
+    {
+      "id": "goal-skills",
+      "type": "GOAL",
+      "name": "Компетенции команд соответствуют целевым технологиям"
+    },
+    {
+      "id": "goal-adopt",
+      "type": "GOAL",
+      "name": "Организационные изменения принимаются с измеримой готовностью"
+    },
+    {
+      "id": "goal-kb",
+      "type": "GOAL",
+      "name": "Знания структурированы, доступны и регулярно обновляются"
+    },
+    {
+      "id": "out-kb-fresh",
+      "type": "OUTCOME",
+      "name": "Актуальность базы знаний"
+    },
+    {
+      "id": "out-adopt",
+      "type": "OUTCOME",
+      "name": "Принятие изменений"
+    },
+    {
+      "id": "prn-docs",
+      "type": "PRINCIPLE",
+      "name": "Знание считается сохранённым, только когда оно записано и доступно команде"
+    },
+    {
+      "id": "prn-people",
+      "type": "PRINCIPLE",
+      "name": "Технический запуск сопровождается обучением и поддержкой перехода"
+    },
+    {
+      "id": "req-ocm",
+      "type": "REQUIREMENT",
+      "name": "План организационных изменений",
+      "properties": {
+        "requirementId": "T-GOV-014"
+      }
+    },
+    {
+      "id": "req-skills",
+      "type": "REQUIREMENT",
+      "name": "Матрица компетенций и дублирование",
+      "properties": {
+        "requirementId": "T-GOV-015"
+      }
+    },
+    {
+      "id": "req-kb",
+      "type": "REQUIREMENT",
+      "name": "База знаний с владельцем и ревизией",
+      "properties": {
+        "requirementId": "T-COLLAB-001"
+      }
+    },
+    {
+      "id": "req-handover",
+      "type": "REQUIREMENT",
+      "name": "Передача знаний при изменениях и уходе",
+      "properties": {
+        "requirementId": "T-COLLAB-002"
+      }
+    },
+    {
+      "id": "req-transfer",
+      "type": "REQUIREMENT",
+      "name": "Отзыв ролей при переводе",
+      "properties": {
+        "requirementId": "T-IAM-015"
+      }
+    },
+    {
+      "id": "req-offboard",
+      "type": "REQUIREMENT",
+      "name": "Блокировка доступа при увольнении",
+      "properties": {
+        "requirementId": "T-IAM-016"
+      }
+    },
+    {
+      "id": "role-km",
+      "type": "ROLE",
+      "name": "Менеджер знаний"
+    },
+    {
+      "id": "role-hr-lead",
+      "type": "ROLE",
+      "name": "Руководитель команды / HR-партнёр"
+    },
+    {
+      "id": "proc-ocm",
+      "type": "PROCESS",
+      "name": "Сопровождение орг-изменений и обучения"
+    },
+    {
+      "id": "proc-km",
+      "type": "PROCESS",
+      "name": "Жизненный цикл базы знаний"
+    },
+    {
+      "id": "app-wiki",
+      "type": "APPLICATION_COMPONENT",
+      "name": "Платформа базы знаний"
+    },
+    {
+      "id": "app-lms",
+      "type": "APPLICATION_COMPONENT",
+      "name": "Система обучения и онбординга"
+    },
+    {
+      "id": "do-kb",
+      "type": "DATA_OBJECT",
+      "name": "База операционных знаний"
+    },
+    {
+      "id": "do-skills",
+      "type": "DATA_OBJECT",
+      "name": "Матрица компетенций"
+    },
+    {
+      "id": "svc-km",
+      "type": "SERVICE",
+      "name": "Поиск и доступ к знаниям"
+    },
+    {
+      "id": "sys-team-wiki",
+      "type": "APPLICATION_COMPONENT",
+      "name": "Пространство документации команды"
+    },
+    {
+      "id": "grp-operational-teams",
+      "type": "GROUPING",
+      "name": "Операционные и продуктовые команды",
+      "properties": {
+        "groupingId": "operational-teams"
+      },
+      "memberIds": [
+        "sys-team-wiki"
+      ]
+    },
+    {
+      "id": "pl-0",
+      "type": "PLATEAU",
+      "name": "PL-0 «Разрозненные заметки»"
+    },
+    {
+      "id": "asm-gap-1",
+      "type": "ASSESSMENT",
+      "name": "ASM-1: нет единой базы знаний и владельцев"
+    },
+    {
+      "id": "wp-1",
+      "type": "WORK_PACKAGE",
+      "name": "WP-1 Единая база знаний"
+    },
+    {
+      "id": "dl-1",
+      "type": "DELIVERABLE",
+      "name": "DL-1 Структура wiki и правила ревизии"
+    },
+    {
+      "id": "pl-1",
+      "type": "PLATEAU",
+      "name": "PL-1 «База с владельцами»"
+    },
+    {
+      "id": "asm-gap-2",
+      "type": "ASSESSMENT",
+      "name": "ASM-2: нет планов компетенций и передачи дел"
+    },
+    {
+      "id": "wp-2",
+      "type": "WORK_PACKAGE",
+      "name": "WP-2 Матрица навыков и оффбординг"
+    },
+    {
+      "id": "dl-2",
+      "type": "DELIVERABLE",
+      "name": "DL-2 Чек-листы онбординга, передачи дел и матрица навыков"
+    },
+    {
+      "id": "pl-2",
+      "type": "PLATEAU",
+      "name": "PL-2 «Управляемые изменения»"
+    },
+    {
+      "id": "asm-gap-3",
+      "type": "ASSESSMENT",
+      "name": "ASM-3: нет метрик полезности и устаревания знаний"
+    },
+    {
+      "id": "wp-3",
+      "type": "WORK_PACKAGE",
+      "name": "WP-3 Автоконтроль устаревания"
+    },
+    {
+      "id": "dl-3",
+      "type": "DELIVERABLE",
+      "name": "DL-3 Уведомления о ревизии и метрики поиска"
+    },
+    {
+      "id": "pl-3",
+      "type": "PLATEAU",
+      "name": "PL-3 «Обучающаяся организация»"
+    }
+  ],
+  "relations": [
+    {
+      "id": "rel-1",
+      "type": "ASSOCIATION",
+      "source": "stk-hr",
+      "target": "drv-busfactor"
+    },
+    {
+      "id": "rel-2",
+      "type": "ASSOCIATION",
+      "source": "stk-users",
+      "target": "drv-resist"
+    },
+    {
+      "id": "rel-3",
+      "type": "ASSOCIATION",
+      "source": "stk-ops",
+      "target": "drv-busfactor"
+    },
+    {
+      "id": "rel-4",
+      "type": "ASSOCIATION",
+      "source": "drv-busfactor",
+      "target": "asm-km"
+    },
+    {
+      "id": "rel-5",
+      "type": "ASSOCIATION",
+      "source": "drv-resist",
+      "target": "asm-km"
+    },
+    {
+      "id": "rel-6",
+      "type": "INFLUENCE",
+      "source": "asm-km",
+      "target": "goal-skills"
+    },
+    {
+      "id": "rel-7",
+      "type": "INFLUENCE",
+      "source": "asm-km",
+      "target": "goal-adopt"
+    },
+    {
+      "id": "rel-8",
+      "type": "INFLUENCE",
+      "source": "asm-km",
+      "target": "goal-kb"
+    },
+    {
+      "id": "rel-9",
+      "type": "REALIZATION",
+      "source": "out-kb-fresh",
+      "target": "goal-skills"
+    },
+    {
+      "id": "rel-10",
+      "type": "REALIZATION",
+      "source": "out-adopt",
+      "target": "goal-adopt"
+    },
+    {
+      "id": "rel-11",
+      "type": "INFLUENCE",
+      "source": "prn-docs",
+      "target": "goal-skills"
+    },
+    {
+      "id": "rel-12",
+      "type": "INFLUENCE",
+      "source": "prn-people",
+      "target": "goal-adopt"
+    },
+    {
+      "id": "rel-13",
+      "type": "REALIZATION",
+      "source": "req-ocm",
+      "target": "goal-skills"
+    },
+    {
+      "id": "rel-14",
+      "type": "REALIZATION",
+      "source": "req-skills",
+      "target": "goal-adopt"
+    },
+    {
+      "id": "rel-15",
+      "type": "REALIZATION",
+      "source": "req-kb",
+      "target": "goal-kb"
+    },
+    {
+      "id": "rel-16",
+      "type": "REALIZATION",
+      "source": "req-handover",
+      "target": "goal-skills"
+    },
+    {
+      "id": "rel-17",
+      "type": "REALIZATION",
+      "source": "req-transfer",
+      "target": "goal-adopt"
+    },
+    {
+      "id": "rel-18",
+      "type": "REALIZATION",
+      "source": "req-offboard",
+      "target": "goal-kb"
+    },
+    {
+      "id": "rel-19",
+      "type": "ASSIGNMENT",
+      "source": "role-km",
+      "target": "proc-km"
+    },
+    {
+      "id": "rel-20",
+      "type": "ASSIGNMENT",
+      "source": "role-hr-lead",
+      "target": "proc-ocm"
+    },
+    {
+      "id": "rel-21",
+      "type": "REALIZATION",
+      "source": "proc-km",
+      "target": "svc-km"
+    },
+    {
+      "id": "rel-22",
+      "type": "SERVING",
+      "source": "app-wiki",
+      "target": "proc-km"
+    },
+    {
+      "id": "rel-23",
+      "type": "SERVING",
+      "source": "app-lms",
+      "target": "proc-ocm"
+    },
+    {
+      "id": "rel-24",
+      "type": "ACCESS",
+      "source": "app-wiki",
+      "target": "do-kb"
+    },
+    {
+      "id": "rel-25",
+      "type": "ACCESS",
+      "source": "proc-ocm",
+      "target": "do-skills"
+    },
+    {
+      "id": "rel-26",
+      "type": "REALIZATION",
+      "source": "proc-ocm",
+      "target": "req-ocm"
+    },
+    {
+      "id": "rel-27",
+      "type": "REALIZATION",
+      "source": "do-skills",
+      "target": "req-skills"
+    },
+    {
+      "id": "rel-28",
+      "type": "REALIZATION",
+      "source": "app-wiki",
+      "target": "req-kb"
+    },
+    {
+      "id": "rel-29",
+      "type": "REALIZATION",
+      "source": "proc-km",
+      "target": "req-handover"
+    },
+    {
+      "id": "rel-30",
+      "type": "REALIZATION",
+      "source": "proc-ocm",
+      "target": "req-transfer"
+    },
+    {
+      "id": "rel-31",
+      "type": "REALIZATION",
+      "source": "proc-ocm",
+      "target": "req-offboard"
+    },
+    {
+      "id": "rel-32",
+      "type": "AGGREGATION",
+      "source": "grp-operational-teams",
+      "target": "req-kb",
+      "properties": {
+        "module": "M-ORG-KM"
+      }
+    },
+    {
+      "id": "rel-33",
+      "type": "AGGREGATION",
+      "source": "grp-operational-teams",
+      "target": "req-handover",
+      "properties": {
+        "module": "M-ORG-KM"
+      }
+    },
+    {
+      "id": "rel-34",
+      "type": "AGGREGATION",
+      "source": "grp-operational-teams",
+      "target": "req-skills",
+      "properties": {
+        "module": "M-ORG-KM"
+      }
+    },
+    {
+      "id": "rel-35",
+      "type": "ASSOCIATION",
+      "source": "asm-gap-1",
+      "target": "pl-0"
+    },
+    {
+      "id": "rel-36",
+      "type": "ASSOCIATION",
+      "source": "asm-gap-1",
+      "target": "pl-1"
+    },
+    {
+      "id": "rel-37",
+      "type": "REALIZATION",
+      "source": "wp-1",
+      "target": "dl-1"
+    },
+    {
+      "id": "rel-38",
+      "type": "REALIZATION",
+      "source": "wp-1",
+      "target": "pl-1"
+    },
+    {
+      "id": "rel-39",
+      "type": "ASSOCIATION",
+      "source": "asm-gap-2",
+      "target": "pl-1"
+    },
+    {
+      "id": "rel-40",
+      "type": "ASSOCIATION",
+      "source": "asm-gap-2",
+      "target": "pl-2"
+    },
+    {
+      "id": "rel-41",
+      "type": "REALIZATION",
+      "source": "wp-2",
+      "target": "dl-2"
+    },
+    {
+      "id": "rel-42",
+      "type": "REALIZATION",
+      "source": "wp-2",
+      "target": "pl-2"
+    },
+    {
+      "id": "rel-43",
+      "type": "ASSOCIATION",
+      "source": "asm-gap-3",
+      "target": "pl-2"
+    },
+    {
+      "id": "rel-44",
+      "type": "ASSOCIATION",
+      "source": "asm-gap-3",
+      "target": "pl-3"
+    },
+    {
+      "id": "rel-45",
+      "type": "REALIZATION",
+      "source": "wp-3",
+      "target": "dl-3"
+    },
+    {
+      "id": "rel-46",
+      "type": "REALIZATION",
+      "source": "wp-3",
+      "target": "pl-3"
+    }
+  ],
+  "views": [
+    {
+      "id": "motivation",
+      "name": "Мотивация",
+      "viewNodes": [
+        {
+          "elementId": "stk-hr",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "elementId": "stk-users",
+          "x": 280,
+          "y": 40
+        },
+        {
+          "elementId": "stk-ops",
+          "x": 520,
+          "y": 40
+        },
+        {
+          "elementId": "drv-busfactor",
+          "x": 40,
+          "y": 170
+        },
+        {
+          "elementId": "drv-resist",
+          "x": 280,
+          "y": 170
+        },
+        {
+          "elementId": "asm-km",
+          "x": 40,
+          "y": 300
+        },
+        {
+          "elementId": "goal-skills",
+          "x": 40,
+          "y": 430
+        },
+        {
+          "elementId": "goal-adopt",
+          "x": 280,
+          "y": 430
+        },
+        {
+          "elementId": "goal-kb",
+          "x": 520,
+          "y": 430
+        },
+        {
+          "elementId": "out-kb-fresh",
+          "x": 40,
+          "y": 560
+        },
+        {
+          "elementId": "out-adopt",
+          "x": 280,
+          "y": 560
+        },
+        {
+          "elementId": "prn-docs",
+          "x": 520,
+          "y": 560
+        },
+        {
+          "elementId": "prn-people",
+          "x": 760,
+          "y": 560
+        },
+        {
+          "elementId": "req-ocm",
+          "x": 40,
+          "y": 690
+        },
+        {
+          "elementId": "req-skills",
+          "x": 280,
+          "y": 690
+        },
+        {
+          "elementId": "req-kb",
+          "x": 520,
+          "y": 690
+        },
+        {
+          "elementId": "req-handover",
+          "x": 760,
+          "y": 690
+        },
+        {
+          "elementId": "req-transfer",
+          "x": 1000,
+          "y": 690
+        },
+        {
+          "elementId": "req-offboard",
+          "x": 1240,
+          "y": 690
+        }
+      ],
+      "viewEdges": [
+        {
+          "relationId": "rel-1"
+        },
+        {
+          "relationId": "rel-2"
+        },
+        {
+          "relationId": "rel-3"
+        },
+        {
+          "relationId": "rel-4"
+        },
+        {
+          "relationId": "rel-5"
+        },
+        {
+          "relationId": "rel-6"
+        },
+        {
+          "relationId": "rel-7"
+        },
+        {
+          "relationId": "rel-8"
+        },
+        {
+          "relationId": "rel-9"
+        },
+        {
+          "relationId": "rel-10"
+        },
+        {
+          "relationId": "rel-11"
+        },
+        {
+          "relationId": "rel-12"
+        },
+        {
+          "relationId": "rel-13"
+        },
+        {
+          "relationId": "rel-14"
+        },
+        {
+          "relationId": "rel-15"
+        },
+        {
+          "relationId": "rel-16"
+        },
+        {
+          "relationId": "rel-17"
+        },
+        {
+          "relationId": "rel-18"
+        }
+      ]
+    },
+    {
+      "id": "solution",
+      "name": "Типовое решение",
+      "viewNodes": [
+        {
+          "elementId": "role-km",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "elementId": "role-hr-lead",
+          "x": 280,
+          "y": 40
+        },
+        {
+          "elementId": "proc-ocm",
+          "x": 40,
+          "y": 170
+        },
+        {
+          "elementId": "proc-km",
+          "x": 280,
+          "y": 170
+        },
+        {
+          "elementId": "svc-km",
+          "x": 520,
+          "y": 170
+        },
+        {
+          "elementId": "app-wiki",
+          "x": 40,
+          "y": 300
+        },
+        {
+          "elementId": "app-lms",
+          "x": 280,
+          "y": 300
+        },
+        {
+          "elementId": "do-kb",
+          "x": 40,
+          "y": 430
+        },
+        {
+          "elementId": "do-skills",
+          "x": 280,
+          "y": 430
+        },
+        {
+          "elementId": "req-ocm",
+          "x": 40,
+          "y": 560
+        },
+        {
+          "elementId": "req-skills",
+          "x": 280,
+          "y": 560
+        },
+        {
+          "elementId": "req-kb",
+          "x": 520,
+          "y": 560
+        },
+        {
+          "elementId": "req-handover",
+          "x": 760,
+          "y": 560
+        },
+        {
+          "elementId": "req-transfer",
+          "x": 1000,
+          "y": 560
+        },
+        {
+          "elementId": "req-offboard",
+          "x": 1240,
+          "y": 560
+        }
+      ],
+      "viewEdges": [
+        {
+          "relationId": "rel-19"
+        },
+        {
+          "relationId": "rel-20"
+        },
+        {
+          "relationId": "rel-21"
+        },
+        {
+          "relationId": "rel-22"
+        },
+        {
+          "relationId": "rel-23"
+        },
+        {
+          "relationId": "rel-24"
+        },
+        {
+          "relationId": "rel-25"
+        },
+        {
+          "relationId": "rel-26"
+        },
+        {
+          "relationId": "rel-27"
+        },
+        {
+          "relationId": "rel-28"
+        },
+        {
+          "relationId": "rel-29"
+        },
+        {
+          "relationId": "rel-30"
+        },
+        {
+          "relationId": "rel-31"
+        }
+      ]
+    },
+    {
+      "id": "groupings",
+      "name": "Группировки и требования",
+      "viewNodes": [
+        {
+          "elementId": "grp-operational-teams",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "elementId": "sys-team-wiki",
+          "x": 40,
+          "y": 170
+        },
+        {
+          "elementId": "req-kb",
+          "x": 40,
+          "y": 300
+        },
+        {
+          "elementId": "req-handover",
+          "x": 280,
+          "y": 300
+        },
+        {
+          "elementId": "req-skills",
+          "x": 520,
+          "y": 300
+        }
+      ],
+      "viewEdges": [
+        {
+          "relationId": "rel-32"
+        },
+        {
+          "relationId": "rel-33"
+        },
+        {
+          "relationId": "rel-34"
+        }
+      ]
+    },
+    {
+      "id": "roadmap",
+      "name": "Дорожная карта",
+      "viewNodes": [
+        {
+          "elementId": "pl-0",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "elementId": "pl-1",
+          "x": 280,
+          "y": 40
+        },
+        {
+          "elementId": "pl-2",
+          "x": 520,
+          "y": 40
+        },
+        {
+          "elementId": "pl-3",
+          "x": 760,
+          "y": 40
+        },
+        {
+          "elementId": "asm-gap-1",
+          "x": 40,
+          "y": 170
+        },
+        {
+          "elementId": "asm-gap-2",
+          "x": 280,
+          "y": 170
+        },
+        {
+          "elementId": "asm-gap-3",
+          "x": 520,
+          "y": 170
+        },
+        {
+          "elementId": "wp-1",
+          "x": 40,
+          "y": 300
+        },
+        {
+          "elementId": "wp-2",
+          "x": 280,
+          "y": 300
+        },
+        {
+          "elementId": "wp-3",
+          "x": 520,
+          "y": 300
+        },
+        {
+          "elementId": "dl-1",
+          "x": 40,
+          "y": 430
+        },
+        {
+          "elementId": "dl-2",
+          "x": 280,
+          "y": 430
+        },
+        {
+          "elementId": "dl-3",
+          "x": 520,
+          "y": 430
+        }
+      ],
+      "viewEdges": [
+        {
+          "relationId": "rel-35"
+        },
+        {
+          "relationId": "rel-36"
+        },
+        {
+          "relationId": "rel-37"
+        },
+        {
+          "relationId": "rel-38"
+        },
+        {
+          "relationId": "rel-39"
+        },
+        {
+          "relationId": "rel-40"
+        },
+        {
+          "relationId": "rel-41"
+        },
+        {
+          "relationId": "rel-42"
+        },
+        {
+          "relationId": "rel-43"
+        },
+        {
+          "relationId": "rel-44"
+        },
+        {
+          "relationId": "rel-45"
+        },
+        {
+          "relationId": "rel-46"
+        }
+      ]
+    }
+  ]
+}

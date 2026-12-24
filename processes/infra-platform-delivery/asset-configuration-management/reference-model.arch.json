@@ -1,0 +1,789 @@
+{
+  "$schema": "https://mess.systems/schemas/linked-workspace/archjson/1.json",
+  "name": "M-CMDB-ITAM Управление активами и конфигурациями (ITAM и CMDB): типовое решение",
+  "elements": [
+    {
+      "id": "stk-cfg",
+      "type": "STAKEHOLDER",
+      "name": "Менеджер конфигураций и активов"
+    },
+    {
+      "id": "stk-sec",
+      "type": "STAKEHOLDER",
+      "name": "Информационная безопасность"
+    },
+    {
+      "id": "stk-fin",
+      "type": "STAKEHOLDER",
+      "name": "Финансы"
+    },
+    {
+      "id": "drv-shadow",
+      "type": "DRIVER",
+      "name": "Неучтённые серверы и сервисы остаются без обновлений и защиты"
+    },
+    {
+      "id": "drv-impact",
+      "type": "DRIVER",
+      "name": "Непонятно, какие услуги пострадают при отказе компонента"
+    },
+    {
+      "id": "asm-cmdb",
+      "type": "ASSESSMENT",
+      "name": "Полнота и свежесть данных ITAM/CMDB"
+    },
+    {
+      "id": "goal-inv",
+      "type": "GOAL",
+      "name": "Все ИТ-активы учтены от приобретения до списания"
+    },
+    {
+      "id": "goal-deps",
+      "type": "GOAL",
+      "name": "Связи между конфигурационными единицами доступны для оценки влияния"
+    },
+    {
+      "id": "out-owned",
+      "type": "OUTCOME",
+      "name": "Покрытие учётом"
+    },
+    {
+      "id": "out-lic",
+      "type": "OUTCOME",
+      "name": "Учёт лицензий"
+    },
+    {
+      "id": "prn-auto",
+      "type": "PRINCIPLE",
+      "name": "Фактический состав ресурсов собирается автоматически из источников"
+    },
+    {
+      "id": "prn-owner",
+      "type": "PRINCIPLE",
+      "name": "У каждого актива и конфигурационной единицы есть владелец"
+    },
+    {
+      "id": "req-cmdb",
+      "type": "REQUIREMENT",
+      "name": "Реестр CMDB и зависимости",
+      "properties": {
+        "requirementId": "T-GOV-019"
+      }
+    },
+    {
+      "id": "req-itam",
+      "type": "REQUIREMENT",
+      "name": "Жизненный цикл активов и лицензий",
+      "properties": {
+        "requirementId": "T-GOV-020"
+      }
+    },
+    {
+      "id": "req-device",
+      "type": "REQUIREMENT",
+      "name": "Контроль состояния устройств",
+      "properties": {
+        "requirementId": "T-DEVICE-001"
+      }
+    },
+    {
+      "id": "role-cfg",
+      "type": "ROLE",
+      "name": "Менеджер конфигураций и активов"
+    },
+    {
+      "id": "proc-cfg",
+      "type": "PROCESS",
+      "name": "Ведение и сверка CMDB/ITAM"
+    },
+    {
+      "id": "app-cmdb",
+      "type": "APPLICATION_COMPONENT",
+      "name": "Платформа CMDB / каталог сервисов"
+    },
+    {
+      "id": "app-disc",
+      "type": "APPLICATION_COMPONENT",
+      "name": "Сборщик автообнаружения"
+    },
+    {
+      "id": "do-ci",
+      "type": "DATA_OBJECT",
+      "name": "Реестр CI и активов"
+    },
+    {
+      "id": "svc-cmdb",
+      "type": "SERVICE",
+      "name": "Сервис данных об активах и связях"
+    },
+    {
+      "id": "sys-endpoint-fleet",
+      "type": "DEVICE",
+      "name": "Парк рабочих устройств"
+    },
+    {
+      "id": "grp-managed-assets",
+      "type": "GROUPING",
+      "name": "Управляемые активы и конфигурации",
+      "properties": {
+        "groupingId": "managed-assets"
+      },
+      "memberIds": [
+        "sys-endpoint-fleet"
+      ]
+    },
+    {
+      "id": "pl-0",
+      "type": "PLATEAU",
+      "name": "PL-0 «Табличный учёт»"
+    },
+    {
+      "id": "asm-gap-1",
+      "type": "ASSESSMENT",
+      "name": "ASM-1: нет единой модели CI"
+    },
+    {
+      "id": "wp-1",
+      "type": "WORK_PACKAGE",
+      "name": "WP-1 Модель CMDB и первичная инвентаризация"
+    },
+    {
+      "id": "dl-1",
+      "type": "DELIVERABLE",
+      "name": "DL-1 Базовый реестр критичных систем и владельцев"
+    },
+    {
+      "id": "pl-1",
+      "type": "PLATEAU",
+      "name": "PL-1 «Инвентаризованная база»"
+    },
+    {
+      "id": "asm-gap-2",
+      "type": "ASSESSMENT",
+      "name": "ASM-2: данные не обновляются автоматически"
+    },
+    {
+      "id": "wp-2",
+      "type": "WORK_PACKAGE",
+      "name": "WP-2 Интеграция автообнаружения и MDM"
+    },
+    {
+      "id": "dl-2",
+      "type": "DELIVERABLE",
+      "name": "DL-2 Конвейер синхронизации с облаком, кластерами и MDM"
+    },
+    {
+      "id": "pl-2",
+      "type": "PLATEAU",
+      "name": "PL-2 «Актуальный граф зависимостей»"
+    },
+    {
+      "id": "asm-gap-3",
+      "type": "ASSESSMENT",
+      "name": "ASM-3: нет сверки расхождений"
+    },
+    {
+      "id": "wp-3",
+      "type": "WORK_PACKAGE",
+      "name": "WP-3 Контроль полноты и аудит лицензий"
+    },
+    {
+      "id": "dl-3",
+      "type": "DELIVERABLE",
+      "name": "DL-3 Регулярные отчёты о расхождениях и неиспользуемых активах"
+    },
+    {
+      "id": "pl-3",
+      "type": "PLATEAU",
+      "name": "PL-3 «Достоверный источник правды»"
+    }
+  ],
+  "relations": [
+    {
+      "id": "rel-1",
+      "type": "ASSOCIATION",
+      "source": "stk-cfg",
+      "target": "drv-shadow"
+    },
+    {
+      "id": "rel-2",
+      "type": "ASSOCIATION",
+      "source": "stk-sec",
+      "target": "drv-impact"
+    },
+    {
+      "id": "rel-3",
+      "type": "ASSOCIATION",
+      "source": "stk-fin",
+      "target": "drv-shadow"
+    },
+    {
+      "id": "rel-4",
+      "type": "ASSOCIATION",
+      "source": "drv-shadow",
+      "target": "asm-cmdb"
+    },
+    {
+      "id": "rel-5",
+      "type": "ASSOCIATION",
+      "source": "drv-impact",
+      "target": "asm-cmdb"
+    },
+    {
+      "id": "rel-6",
+      "type": "INFLUENCE",
+      "source": "asm-cmdb",
+      "target": "goal-inv"
+    },
+    {
+      "id": "rel-7",
+      "type": "INFLUENCE",
+      "source": "asm-cmdb",
+      "target": "goal-deps"
+    },
+    {
+      "id": "rel-8",
+      "type": "REALIZATION",
+      "source": "out-owned",
+      "target": "goal-inv"
+    },
+    {
+      "id": "rel-9",
+      "type": "REALIZATION",
+      "source": "out-lic",
+      "target": "goal-deps"
+    },
+    {
+      "id": "rel-10",
+      "type": "INFLUENCE",
+      "source": "prn-auto",
+      "target": "goal-inv"
+    },
+    {
+      "id": "rel-11",
+      "type": "INFLUENCE",
+      "source": "prn-owner",
+      "target": "goal-deps"
+    },
+    {
+      "id": "rel-12",
+      "type": "REALIZATION",
+      "source": "req-cmdb",
+      "target": "goal-inv"
+    },
+    {
+      "id": "rel-13",
+      "type": "REALIZATION",
+      "source": "req-itam",
+      "target": "goal-deps"
+    },
+    {
+      "id": "rel-14",
+      "type": "REALIZATION",
+      "source": "req-device",
+      "target": "goal-inv"
+    },
+    {
+      "id": "rel-15",
+      "type": "ASSIGNMENT",
+      "source": "role-cfg",
+      "target": "proc-cfg"
+    },
+    {
+      "id": "rel-16",
+      "type": "REALIZATION",
+      "source": "proc-cfg",
+      "target": "svc-cmdb"
+    },
+    {
+      "id": "rel-17",
+      "type": "SERVING",
+      "source": "app-cmdb",
+      "target": "proc-cfg"
+    },
+    {
+      "id": "rel-18",
+      "type": "FLOW",
+      "source": "app-disc",
+      "target": "app-cmdb"
+    },
+    {
+      "id": "rel-19",
+      "type": "ACCESS",
+      "source": "app-cmdb",
+      "target": "do-ci"
+    },
+    {
+      "id": "rel-20",
+      "type": "REALIZATION",
+      "source": "app-cmdb",
+      "target": "req-cmdb"
+    },
+    {
+      "id": "rel-21",
+      "type": "REALIZATION",
+      "source": "proc-cfg",
+      "target": "req-itam"
+    },
+    {
+      "id": "rel-22",
+      "type": "REALIZATION",
+      "source": "app-disc",
+      "target": "req-device"
+    },
+    {
+      "id": "rel-23",
+      "type": "AGGREGATION",
+      "source": "grp-managed-assets",
+      "target": "req-cmdb",
+      "properties": {
+        "module": "M-CMDB-ITAM"
+      }
+    },
+    {
+      "id": "rel-24",
+      "type": "AGGREGATION",
+      "source": "grp-managed-assets",
+      "target": "req-itam",
+      "properties": {
+        "module": "M-CMDB-ITAM"
+      }
+    },
+    {
+      "id": "rel-25",
+      "type": "AGGREGATION",
+      "source": "grp-managed-assets",
+      "target": "req-device",
+      "properties": {
+        "module": "M-CMDB-ITAM"
+      }
+    },
+    {
+      "id": "rel-26",
+      "type": "ASSOCIATION",
+      "source": "asm-gap-1",
+      "target": "pl-0"
+    },
+    {
+      "id": "rel-27",
+      "type": "ASSOCIATION",
+      "source": "asm-gap-1",
+      "target": "pl-1"
+    },
+    {
+      "id": "rel-28",
+      "type": "REALIZATION",
+      "source": "wp-1",
+      "target": "dl-1"
+    },
+    {
+      "id": "rel-29",
+      "type": "REALIZATION",
+      "source": "wp-1",
+      "target": "pl-1"
+    },
+    {
+      "id": "rel-30",
+      "type": "ASSOCIATION",
+      "source": "asm-gap-2",
+      "target": "pl-1"
+    },
+    {
+      "id": "rel-31",
+      "type": "ASSOCIATION",
+      "source": "asm-gap-2",
+      "target": "pl-2"
+    },
+    {
+      "id": "rel-32",
+      "type": "REALIZATION",
+      "source": "wp-2",
+      "target": "dl-2"
+    },
+    {
+      "id": "rel-33",
+      "type": "REALIZATION",
+      "source": "wp-2",
+      "target": "pl-2"
+    },
+    {
+      "id": "rel-34",
+      "type": "ASSOCIATION",
+      "source": "asm-gap-3",
+      "target": "pl-2"
+    },
+    {
+      "id": "rel-35",
+      "type": "ASSOCIATION",
+      "source": "asm-gap-3",
+      "target": "pl-3"
+    },
+    {
+      "id": "rel-36",
+      "type": "REALIZATION",
+      "source": "wp-3",
+      "target": "dl-3"
+    },
+    {
+      "id": "rel-37",
+      "type": "REALIZATION",
+      "source": "wp-3",
+      "target": "pl-3"
+    }
+  ],
+  "views": [
+    {
+      "id": "motivation",
+      "name": "Мотивация",
+      "viewNodes": [
+        {
+          "elementId": "stk-cfg",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "elementId": "stk-sec",
+          "x": 280,
+          "y": 40
+        },
+        {
+          "elementId": "stk-fin",
+          "x": 520,
+          "y": 40
+        },
+        {
+          "elementId": "drv-shadow",
+          "x": 40,
+          "y": 170
+        },
+        {
+          "elementId": "drv-impact",
+          "x": 280,
+          "y": 170
+        },
+        {
+          "elementId": "asm-cmdb",
+          "x": 40,
+          "y": 300
+        },
+        {
+          "elementId": "goal-inv",
+          "x": 40,
+          "y": 430
+        },
+        {
+          "elementId": "goal-deps",
+          "x": 280,
+          "y": 430
+        },
+        {
+          "elementId": "out-owned",
+          "x": 40,
+          "y": 560
+        },
+        {
+          "elementId": "out-lic",
+          "x": 280,
+          "y": 560
+        },
+        {
+          "elementId": "prn-auto",
+          "x": 520,
+          "y": 560
+        },
+        {
+          "elementId": "prn-owner",
+          "x": 760,
+          "y": 560
+        },
+        {
+          "elementId": "req-cmdb",
+          "x": 40,
+          "y": 690
+        },
+        {
+          "elementId": "req-itam",
+          "x": 280,
+          "y": 690
+        },
+        {
+          "elementId": "req-device",
+          "x": 520,
+          "y": 690
+        }
+      ],
+      "viewEdges": [
+        {
+          "relationId": "rel-1"
+        },
+        {
+          "relationId": "rel-2"
+        },
+        {
+          "relationId": "rel-3"
+        },
+        {
+          "relationId": "rel-4"
+        },
+        {
+          "relationId": "rel-5"
+        },
+        {
+          "relationId": "rel-6"
+        },
+        {
+          "relationId": "rel-7"
+        },
+        {
+          "relationId": "rel-8"
+        },
+        {
+          "relationId": "rel-9"
+        },
+        {
+          "relationId": "rel-10"
+        },
+        {
+          "relationId": "rel-11"
+        },
+        {
+          "relationId": "rel-12"
+        },
+        {
+          "relationId": "rel-13"
+        },
+        {
+          "relationId": "rel-14"
+        }
+      ]
+    },
+    {
+      "id": "solution",
+      "name": "Типовое решение",
+      "viewNodes": [
+        {
+          "elementId": "role-cfg",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "elementId": "proc-cfg",
+          "x": 40,
+          "y": 170
+        },
+        {
+          "elementId": "svc-cmdb",
+          "x": 280,
+          "y": 170
+        },
+        {
+          "elementId": "app-cmdb",
+          "x": 40,
+          "y": 300
+        },
+        {
+          "elementId": "app-disc",
+          "x": 280,
+          "y": 300
+        },
+        {
+          "elementId": "do-ci",
+          "x": 40,
+          "y": 430
+        },
+        {
+          "elementId": "req-cmdb",
+          "x": 40,
+          "y": 560
+        },
+        {
+          "elementId": "req-itam",
+          "x": 280,
+          "y": 560
+        },
+        {
+          "elementId": "req-device",
+          "x": 520,
+          "y": 560
+        }
+      ],
+      "viewEdges": [
+        {
+          "relationId": "rel-15"
+        },
+        {
+          "relationId": "rel-16"
+        },
+        {
+          "relationId": "rel-17"
+        },
+        {
+          "relationId": "rel-18"
+        },
+        {
+          "relationId": "rel-19"
+        },
+        {
+          "relationId": "rel-20"
+        },
+        {
+          "relationId": "rel-21"
+        },
+        {
+          "relationId": "rel-22"
+        }
+      ]
+    },
+    {
+      "id": "groupings",
+      "name": "Группировки и требования",
+      "viewNodes": [
+        {
+          "elementId": "grp-managed-assets",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "elementId": "sys-endpoint-fleet",
+          "x": 40,
+          "y": 170
+        },
+        {
+          "elementId": "req-cmdb",
+          "x": 40,
+          "y": 300
+        },
+        {
+          "elementId": "req-itam",
+          "x": 280,
+          "y": 300
+        },
+        {
+          "elementId": "req-device",
+          "x": 520,
+          "y": 300
+        }
+      ],
+      "viewEdges": [
+        {
+          "relationId": "rel-23"
+        },
+        {
+          "relationId": "rel-24"
+        },
+        {
+          "relationId": "rel-25"
+        }
+      ]
+    },
+    {
+      "id": "roadmap",
+      "name": "Дорожная карта",
+      "viewNodes": [
+        {
+          "elementId": "pl-0",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "elementId": "pl-1",
+          "x": 280,
+          "y": 40
+        },
+        {
+          "elementId": "pl-2",
+          "x": 520,
+          "y": 40
+        },
+        {
+          "elementId": "pl-3",
+          "x": 760,
+          "y": 40
+        },
+        {
+          "elementId": "asm-gap-1",
+          "x": 40,
+          "y": 170
+        },
+        {
+          "elementId": "asm-gap-2",
+          "x": 280,
+          "y": 170
+        },
+        {
+          "elementId": "asm-gap-3",
+          "x": 520,
+          "y": 170
+        },
+        {
+          "elementId": "wp-1",
+          "x": 40,
+          "y": 300
+        },
+        {
+          "elementId": "wp-2",
+          "x": 280,
+          "y": 300
+        },
+        {
+          "elementId": "wp-3",
+          "x": 520,
+          "y": 300
+        },
+        {
+          "elementId": "dl-1",
+          "x": 40,
+          "y": 430
+        },
+        {
+          "elementId": "dl-2",
+          "x": 280,
+          "y": 430
+        },
+        {
+          "elementId": "dl-3",
+          "x": 520,
+          "y": 430
+        }
+      ],
+      "viewEdges": [
+        {
+          "relationId": "rel-26"
+        },
+        {
+          "relationId": "rel-27"
+        },
+        {
+          "relationId": "rel-28"
+        },
+        {
+          "relationId": "rel-29"
+        },
+        {
+          "relationId": "rel-30"
+        },
+        {
+          "relationId": "rel-31"
+        },
+        {
+          "relationId": "rel-32"
+        },
+        {
+          "relationId": "rel-33"
+        },
+        {
+          "relationId": "rel-34"
+        },
+        {
+          "relationId": "rel-35"
+        },
+        {
+          "relationId": "rel-36"
+        },
+        {
+          "relationId": "rel-37"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1007 @@
+{
+  "$schema": "https://mess.systems/schemas/linked-workspace/archjson/1.json",
+  "name": "M-AI-GOV Управление ИИ, политики, роли и риски ИИ: типовое решение",
+  "elements": [
+    {
+      "id": "stk-aigov",
+      "type": "STAKEHOLDER",
+      "name": "Комитет по управлению ИИ"
+    },
+    {
+      "id": "stk-ml",
+      "type": "STAKEHOLDER",
+      "name": "ML- и AI-команды"
+    },
+    {
+      "id": "stk-legal",
+      "type": "STAKEHOLDER",
+      "name": "Юристы и комплаенс"
+    },
+    {
+      "id": "drv-shadow-ai",
+      "type": "DRIVER",
+      "name": "Сотрудники используют внешние ИИ-инструменты без учёта и контроля данных"
+    },
+    {
+      "id": "drv-roles",
+      "type": "DRIVER",
+      "name": "Не разграничена ответственность между владельцем модели, данными и безопасностью"
+    },
+    {
+      "id": "asm-aigov",
+      "type": "ASSESSMENT",
+      "name": "Зрелость управления ИИ и полнота реестра систем"
+    },
+    {
+      "id": "goal-pol",
+      "type": "GOAL",
+      "name": "Действует утверждённая политика и матрица ролей для ИИ и MLSecOps"
+    },
+    {
+      "id": "goal-reg",
+      "type": "GOAL",
+      "name": "Все системы ИИ, модели и агенты учтены в едином реестре"
+    },
+    {
+      "id": "goal-info",
+      "type": "GOAL",
+      "name": "Пользователи и заинтересованные стороны информированы о применении ИИ"
+    },
+    {
+      "id": "out-reg",
+      "type": "OUTCOME",
+      "name": "Полнота реестра ИИ"
+    },
+    {
+      "id": "out-roles",
+      "type": "OUTCOME",
+      "name": "Закреплённые роли"
+    },
+    {
+      "id": "prn-human",
+      "type": "PRINCIPLE",
+      "name": "Ответственность за решения ИИ всегда остаётся на назначенном человеке"
+    },
+    {
+      "id": "prn-transp",
+      "type": "PRINCIPLE",
+      "name": "Взаимодействие с системой ИИ не должно маскироваться под действия человека"
+    },
+    {
+      "id": "req-policy",
+      "type": "REQUIREMENT",
+      "name": "Политика ИИ и роли MLSecOps",
+      "properties": {
+        "requirementId": "T-AI-007"
+      }
+    },
+    {
+      "id": "req-reg",
+      "type": "REQUIREMENT",
+      "name": "Реестр систем ИИ и уровней риска",
+      "properties": {
+        "requirementId": "T-AI-008"
+      }
+    },
+    {
+      "id": "req-transp",
+      "type": "REQUIREMENT",
+      "name": "Информирование о применении ИИ",
+      "properties": {
+        "requirementId": "T-AI-009"
+      }
+    },
+    {
+      "id": "req-agentreg",
+      "type": "REQUIREMENT",
+      "name": "Реестр агентов и инструментов",
+      "properties": {
+        "requirementId": "T-ADLC-005"
+      }
+    },
+    {
+      "id": "req-gw",
+      "type": "REQUIREMENT",
+      "name": "Вызовы моделей через AI-шлюз",
+      "properties": {
+        "requirementId": "T-AI-001"
+      }
+    },
+    {
+      "id": "req-attr",
+      "type": "REQUIREMENT",
+      "name": "Атрибуция вызовов человеку и прогону",
+      "properties": {
+        "requirementId": "T-AI-002"
+      }
+    },
+    {
+      "id": "req-audit",
+      "type": "REQUIREMENT",
+      "name": "Журнал аудита действий агентов",
+      "properties": {
+        "requirementId": "T-GOV-001"
+      }
+    },
+    {
+      "id": "role-aigov",
+      "type": "ROLE",
+      "name": "Ответственный за управление ИИ"
+    },
+    {
+      "id": "role-mlsec",
+      "type": "ROLE",
+      "name": "Инженер MLSecOps"
+    },
+    {
+      "id": "proc-aigov",
+      "type": "PROCESS",
+      "name": "Управление политиками и реестром ИИ"
+    },
+    {
+      "id": "app-aireg",
+      "type": "APPLICATION_COMPONENT",
+      "name": "Реестр ИИ-систем и агентов"
+    },
+    {
+      "id": "app-aigw",
+      "type": "APPLICATION_COMPONENT",
+      "name": "Корпоративный AI-шлюз"
+    },
+    {
+      "id": "app-mlkb",
+      "type": "APPLICATION_COMPONENT",
+      "name": "База знаний MLSecOps"
+    },
+    {
+      "id": "do-aipol",
+      "type": "DATA_OBJECT",
+      "name": "Политика ИИ и матрица ролей"
+    },
+    {
+      "id": "svc-aigov",
+      "type": "SERVICE",
+      "name": "Сервис допуска и учёта систем ИИ"
+    },
+    {
+      "id": "sys-corp-agent",
+      "type": "APPLICATION_COMPONENT",
+      "name": "Внутренний AI-ассистент"
+    },
+    {
+      "id": "grp-ai-systems-inventory",
+      "type": "GROUPING",
+      "name": "Все системы ИИ и агенты",
+      "properties": {
+        "groupingId": "ai-systems-inventory"
+      },
+      "memberIds": [
+        "sys-corp-agent"
+      ]
+    },
+    {
+      "id": "pl-0",
+      "type": "PLATEAU",
+      "name": "PL-0 «Стихийное внедрение ИИ»"
+    },
+    {
+      "id": "asm-gap-1",
+      "type": "ASSESSMENT",
+      "name": "ASM-1: нет политики, ролей и AI-шлюза"
+    },
+    {
+      "id": "wp-1",
+      "type": "WORK_PACKAGE",
+      "name": "WP-1 Политика ИИ и единый AI-шлюз"
+    },
+    {
+      "id": "dl-1",
+      "type": "DELIVERABLE",
+      "name": "DL-1 Политика, роли MLSecOps и обязательный шлюз"
+    },
+    {
+      "id": "pl-1",
+      "type": "PLATEAU",
+      "name": "PL-1 «Учтённый ИИ»"
+    },
+    {
+      "id": "asm-gap-2",
+      "type": "ASSESSMENT",
+      "name": "ASM-2: нет прозрачности и базы знаний"
+    },
+    {
+      "id": "wp-2",
+      "type": "WORK_PACKAGE",
+      "name": "WP-2 Реестр агентов и база знаний MLSecOps"
+    },
+    {
+      "id": "dl-2",
+      "type": "DELIVERABLE",
+      "name": "DL-2 Полный реестр систем/инструментов и БЗ"
+    },
+    {
+      "id": "pl-2",
+      "type": "PLATEAU",
+      "name": "PL-2 «Управляемая программа ИИ»"
+    },
+    {
+      "id": "asm-gap-3",
+      "type": "ASSESSMENT",
+      "name": "ASM-3: нет непрерывной переаттестации"
+    },
+    {
+      "id": "wp-3",
+      "type": "WORK_PACKAGE",
+      "name": "WP-3 Регулярный аудит и уведомления"
+    },
+    {
+      "id": "dl-3",
+      "type": "DELIVERABLE",
+      "name": "DL-3 Цикл пересмотра реестра и информирование пользователей"
+    },
+    {
+      "id": "pl-3",
+      "type": "PLATEAU",
+      "name": "PL-3 «Ответственный AI-native масштаб»"
+    }
+  ],
+  "relations": [
+    {
+      "id": "rel-1",
+      "type": "ASSOCIATION",
+      "source": "stk-aigov",
+      "target": "drv-shadow-ai"
+    },
+    {
+      "id": "rel-2",
+      "type": "ASSOCIATION",
+      "source": "stk-ml",
+      "target": "drv-roles"
+    },
+    {
+      "id": "rel-3",
+      "type": "ASSOCIATION",
+      "source": "stk-legal",
+      "target": "drv-shadow-ai"
+    },
+    {
+      "id": "rel-4",
+      "type": "ASSOCIATION",
+      "source": "drv-shadow-ai",
+      "target": "asm-aigov"
+    },
+    {
+      "id": "rel-5",
+      "type": "ASSOCIATION",
+      "source": "drv-roles",
+      "target": "asm-aigov"
+    },
+    {
+      "id": "rel-6",
+      "type": "INFLUENCE",
+      "source": "asm-aigov",
+      "target": "goal-pol"
+    },
+    {
+      "id": "rel-7",
+      "type": "INFLUENCE",
+      "source": "asm-aigov",
+      "target": "goal-reg"
+    },
+    {
+      "id": "rel-8",
+      "type": "INFLUENCE",
+      "source": "asm-aigov",
+      "target": "goal-info"
+    },
+    {
+      "id": "rel-9",
+      "type": "REALIZATION",
+      "source": "out-reg",
+      "target": "goal-pol"
+    },
+    {
+      "id": "rel-10",
+      "type": "REALIZATION",
+      "source": "out-roles",
+      "target": "goal-reg"
+    },
+    {
+      "id": "rel-11",
+      "type": "INFLUENCE",
+      "source": "prn-human",
+      "target": "goal-pol"
+    },
+    {
+      "id": "rel-12",
+      "type": "INFLUENCE",
+      "source": "prn-transp",
+      "target": "goal-reg"
+    },
+    {
+      "id": "rel-13",
+      "type": "REALIZATION",
+      "source": "req-policy",
+      "target": "goal-pol"
+    },
+    {
+      "id": "rel-14",
+      "type": "REALIZATION",
+      "source": "req-reg",
+      "target": "goal-reg"
+    },
+    {
+      "id": "rel-15",
+      "type": "REALIZATION",
+      "source": "req-transp",
+      "target": "goal-info"
+    },
+    {
+      "id": "rel-16",
+      "type": "REALIZATION",
+      "source": "req-agentreg",
+      "target": "goal-pol"
+    },
+    {
+      "id": "rel-17",
+      "type": "REALIZATION",
+      "source": "req-gw",
+      "target": "goal-reg"
+    },
+    {
+      "id": "rel-18",
+      "type": "REALIZATION",
+      "source": "req-attr",
+      "target": "goal-info"
+    },
+    {
+      "id": "rel-19",
+      "type": "REALIZATION",
+      "source": "req-audit",
+      "target": "goal-pol"
+    },
+    {
+      "id": "rel-20",
+      "type": "ASSIGNMENT",
+      "source": "role-aigov",
+      "target": "proc-aigov"
+    },
+    {
+      "id": "rel-21",
+      "type": "ASSIGNMENT",
+      "source": "role-mlsec",
+      "target": "app-mlkb"
+    },
+    {
+      "id": "rel-22",
+      "type": "REALIZATION",
+      "source": "proc-aigov",
+      "target": "svc-aigov"
+    },
+    {
+      "id": "rel-23",
+      "type": "SERVING",
+      "source": "app-aireg",
+      "target": "proc-aigov"
+    },
+    {
+      "id": "rel-24",
+      "type": "FLOW",
+      "source": "app-aigw",
+      "target": "app-aireg"
+    },
+    {
+      "id": "rel-25",
+      "type": "SERVING",
+      "source": "app-mlkb",
+      "target": "proc-aigov"
+    },
+    {
+      "id": "rel-26",
+      "type": "ACCESS",
+      "source": "proc-aigov",
+      "target": "do-aipol"
+    },
+    {
+      "id": "rel-27",
+      "type": "REALIZATION",
+      "source": "do-aipol",
+      "target": "req-policy"
+    },
+    {
+      "id": "rel-28",
+      "type": "REALIZATION",
+      "source": "app-aireg",
+      "target": "req-reg"
+    },
+    {
+      "id": "rel-29",
+      "type": "REALIZATION",
+      "source": "proc-aigov",
+      "target": "req-transp"
+    },
+    {
+      "id": "rel-30",
+      "type": "REALIZATION",
+      "source": "app-aireg",
+      "target": "req-agentreg"
+    },
+    {
+      "id": "rel-31",
+      "type": "REALIZATION",
+      "source": "app-aigw",
+      "target": "req-gw"
+    },
+    {
+      "id": "rel-32",
+      "type": "REALIZATION",
+      "source": "app-aigw",
+      "target": "req-attr"
+    },
+    {
+      "id": "rel-33",
+      "type": "REALIZATION",
+      "source": "app-aigw",
+      "target": "req-audit"
+    },
+    {
+      "id": "rel-34",
+      "type": "AGGREGATION",
+      "source": "grp-ai-systems-inventory",
+      "target": "req-gw",
+      "properties": {
+        "module": "M-AI-GOV"
+      }
+    },
+    {
+      "id": "rel-35",
+      "type": "AGGREGATION",
+      "source": "grp-ai-systems-inventory",
+      "target": "req-attr",
+      "properties": {
+        "module": "M-AI-GOV"
+      }
+    },
+    {
+      "id": "rel-36",
+      "type": "AGGREGATION",
+      "source": "grp-ai-systems-inventory",
+      "target": "req-reg",
+      "properties": {
+        "module": "M-AI-GOV"
+      }
+    },
+    {
+      "id": "rel-37",
+      "type": "AGGREGATION",
+      "source": "grp-ai-systems-inventory",
+      "target": "req-agentreg",
+      "properties": {
+        "module": "M-AI-GOV"
+      }
+    },
+    {
+      "id": "rel-38",
+      "type": "ASSOCIATION",
+      "source": "asm-gap-1",
+      "target": "pl-0"
+    },
+    {
+      "id": "rel-39",
+      "type": "ASSOCIATION",
+      "source": "asm-gap-1",
+      "target": "pl-1"
+    },
+    {
+      "id": "rel-40",
+      "type": "REALIZATION",
+      "source": "wp-1",
+      "target": "dl-1"
+    },
+    {
+      "id": "rel-41",
+      "type": "REALIZATION",
+      "source": "wp-1",
+      "target": "pl-1"
+    },
+    {
+      "id": "rel-42",
+      "type": "ASSOCIATION",
+      "source": "asm-gap-2",
+      "target": "pl-1"
+    },
+    {
+      "id": "rel-43",
+      "type": "ASSOCIATION",
+      "source": "asm-gap-2",
+      "target": "pl-2"
+    },
+    {
+      "id": "rel-44",
+      "type": "REALIZATION",
+      "source": "wp-2",
+      "target": "dl-2"
+    },
+    {
+      "id": "rel-45",
+      "type": "REALIZATION",
+      "source": "wp-2",
+      "target": "pl-2"
+    },
+    {
+      "id": "rel-46",
+      "type": "ASSOCIATION",
+      "source": "asm-gap-3",
+      "target": "pl-2"
+    },
+    {
+      "id": "rel-47",
+      "type": "ASSOCIATION",
+      "source": "asm-gap-3",
+      "target": "pl-3"
+    },
+    {
+      "id": "rel-48",
+      "type": "REALIZATION",
+      "source": "wp-3",
+      "target": "dl-3"
+    },
+    {
+      "id": "rel-49",
+      "type": "REALIZATION",
+      "source": "wp-3",
+      "target": "pl-3"
+    }
+  ],
+  "views": [
+    {
+      "id": "motivation",
+      "name": "Мотивация",
+      "viewNodes": [
+        {
+          "elementId": "stk-aigov",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "elementId": "stk-ml",
+          "x": 280,
+          "y": 40
+        },
+        {
+          "elementId": "stk-legal",
+          "x": 520,
+          "y": 40
+        },
+        {
+          "elementId": "drv-shadow-ai",
+          "x": 40,
+          "y": 170
+        },
+        {
+          "elementId": "drv-roles",
+          "x": 280,
+          "y": 170
+        },
+        {
+          "elementId": "asm-aigov",
+          "x": 40,
+          "y": 300
+        },
+        {
+          "elementId": "goal-pol",
+          "x": 40,
+          "y": 430
+        },
+        {
+          "elementId": "goal-reg",
+          "x": 280,
+          "y": 430
+        },
+        {
+          "elementId": "goal-info",
+          "x": 520,
+          "y": 430
+        },
+        {
+          "elementId": "out-reg",
+          "x": 40,
+          "y": 560
+        },
+        {
+          "elementId": "out-roles",
+          "x": 280,
+          "y": 560
+        },
+        {
+          "elementId": "prn-human",
+          "x": 520,
+          "y": 560
+        },
+        {
+          "elementId": "prn-transp",
+          "x": 760,
+          "y": 560
+        },
+        {
+          "elementId": "req-policy",
+          "x": 40,
+          "y": 690
+        },
+        {
+          "elementId": "req-reg",
+          "x": 280,
+          "y": 690
+        },
+        {
+          "elementId": "req-transp",
+          "x": 520,
+          "y": 690
+        },
+        {
+          "elementId": "req-agentreg",
+          "x": 760,
+          "y": 690
+        },
+        {
+          "elementId": "req-gw",
+          "x": 1000,
+          "y": 690
+        },
+        {
+          "elementId": "req-attr",
+          "x": 1240,
+          "y": 690
+        },
+        {
+          "elementId": "req-audit",
+          "x": 40,
+          "y": 820
+        }
+      ],
+      "viewEdges": [
+        {
+          "relationId": "rel-1"
+        },
+        {
+          "relationId": "rel-2"
+        },
+        {
+          "relationId": "rel-3"
+        },
+        {
+          "relationId": "rel-4"
+        },
+        {
+          "relationId": "rel-5"
+        },
+        {
+          "relationId": "rel-6"
+        },
+        {
+          "relationId": "rel-7"
+        },
+        {
+          "relationId": "rel-8"
+        },
+        {
+          "relationId": "rel-9"
+        },
+        {
+          "relationId": "rel-10"
+        },
+        {
+          "relationId": "rel-11"
+        },
+        {
+          "relationId": "rel-12"
+        },
+        {
+          "relationId": "rel-13"
+        },
+        {
+          "relationId": "rel-14"
+        },
+        {
+          "relationId": "rel-15"
+        },
+        {
+          "relationId": "rel-16"
+        },
+        {
+          "relationId": "rel-17"
+        },
+        {
+          "relationId": "rel-18"
+        },
+        {
+          "relationId": "rel-19"
+        }
+      ]
+    },
+    {
+      "id": "solution",
+      "name": "Типовое решение",
+      "viewNodes": [
+        {
+          "elementId": "role-aigov",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "elementId": "role-mlsec",
+          "x": 280,
+          "y": 40
+        },
+        {
+          "elementId": "proc-aigov",
+          "x": 40,
+          "y": 170
+        },
+        {
+          "elementId": "svc-aigov",
+          "x": 280,
+          "y": 170
+        },
+        {
+          "elementId": "app-aireg",
+          "x": 40,
+          "y": 300
+        },
+        {
+          "elementId": "app-aigw",
+          "x": 280,
+          "y": 300
+        },
+        {
+          "elementId": "app-mlkb",
+          "x": 520,
+          "y": 300
+        },
+        {
+          "elementId": "do-aipol",
+          "x": 40,
+          "y": 430
+        },
+        {
+          "elementId": "req-policy",
+          "x": 40,
+          "y": 560
+        },
+        {
+          "elementId": "req-reg",
+          "x": 280,
+          "y": 560
+        },
+        {
+          "elementId": "req-transp",
+          "x": 520,
+          "y": 560
+        },
+        {
+          "elementId": "req-agentreg",
+          "x": 760,
+          "y": 560
+        },
+        {
+          "elementId": "req-gw",
+          "x": 1000,
+          "y": 560
+        },
+        {
+          "elementId": "req-attr",
+          "x": 1240,
+          "y": 560
+        },
+        {
+          "elementId": "req-audit",
+          "x": 40,
+          "y": 690
+        }
+      ],
+      "viewEdges": [
+        {
+          "relationId": "rel-20"
+        },
+        {
+          "relationId": "rel-21"
+        },
+        {
+          "relationId": "rel-22"
+        },
+        {
+          "relationId": "rel-23"
+        },
+        {
+          "relationId": "rel-24"
+        },
+        {
+          "relationId": "rel-25"
+        },
+        {
+          "relationId": "rel-26"
+        },
+        {
+          "relationId": "rel-27"
+        },
+        {
+          "relationId": "rel-28"
+        },
+        {
+          "relationId": "rel-29"
+        },
+        {
+          "relationId": "rel-30"
+        },
+        {
+          "relationId": "rel-31"
+        },
+        {
+          "relationId": "rel-32"
+        },
+        {
+          "relationId": "rel-33"
+        }
+      ]
+    },
+    {
+      "id": "groupings",
+      "name": "Группировки и требования",
+      "viewNodes": [
+        {
+          "elementId": "grp-ai-systems-inventory",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "elementId": "sys-corp-agent",
+          "x": 40,
+          "y": 170
+        },
+        {
+          "elementId": "req-gw",
+          "x": 40,
+          "y": 300
+        },
+        {
+          "elementId": "req-attr",
+          "x": 280,
+          "y": 300
+        },
+        {
+          "elementId": "req-reg",
+          "x": 520,
+          "y": 300
+        },
+        {
+          "elementId": "req-agentreg",
+          "x": 760,
+          "y": 300
+        }
+      ],
+      "viewEdges": [
+        {
+          "relationId": "rel-34"
+        },
+        {
+          "relationId": "rel-35"
+        },
+        {
+          "relationId": "rel-36"
+        },
+        {
+          "relationId": "rel-37"
+        }
+      ]
+    },
+    {
+      "id": "roadmap",
+      "name": "Дорожная карта",
+      "viewNodes": [
+        {
+          "elementId": "pl-0",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "elementId": "pl-1",
+          "x": 280,
+          "y": 40
+        },
+        {
+          "elementId": "pl-2",
+          "x": 520,
+          "y": 40
+        },
+        {
+          "elementId": "pl-3",
+          "x": 760,
+          "y": 40
+        },
+        {
+          "elementId": "asm-gap-1",
+          "x": 40,
+          "y": 170
+        },
+        {
+          "elementId": "asm-gap-2",
+          "x": 280,
+          "y": 170
+        },
+        {
+          "elementId": "asm-gap-3",
+          "x": 520,
+          "y": 170
+        },
+        {
+          "elementId": "wp-1",
+          "x": 40,
+          "y": 300
+        },
+        {
+          "elementId": "wp-2",
+          "x": 280,
+          "y": 300
+        },
+        {
+          "elementId": "wp-3",
+          "x": 520,
+          "y": 300
+        },
+        {
+          "elementId": "dl-1",
+          "x": 40,
+          "y": 430
+        },
+        {
+          "elementId": "dl-2",
+          "x": 280,
+          "y": 430
+        },
+        {
+          "elementId": "dl-3",
+          "x": 520,
+          "y": 430
+        }
+      ],
+      "viewEdges": [
+        {
+          "relationId": "rel-38"
+        },
+        {
+          "relationId": "rel-39"
+        },
+        {
+          "relationId": "rel-40"
+        },
+        {
+          "relationId": "rel-41"
+        },
+        {
+          "relationId": "rel-42"
+        },
+        {
+          "relationId": "rel-43"
+        },
+        {
+          "relationId": "rel-44"
+        },
+        {
+          "relationId": "rel-45"
+        },
+        {
+          "relationId": "rel-46"
+        },
+        {
+          "relationId": "rel-47"
+        },
+        {
+          "relationId": "rel-48"
+        },
+        {
+          "relationId": "rel-49"
+        }
+      ]
+    }
+  ]
+}

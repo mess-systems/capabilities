@@ -1,0 +1,122 @@
+# Манифест модуля M-IAM «Управление идентичностями и доступом (IAM)».
+# Требования описаны в requirements/T-<DOM>-NNN.md в формате каталога mess-systems/requirements.
+# Режимы принятия те же, что в adoption.yaml репозитория requirements: inherit, refine, waive.
+
+id: M-IAM
+title: Управление идентичностями и доступом (IAM)
+domain: security-devsecops
+metamodel: archimate-4
+status: draft
+owner: role-iam-engineers
+
+requirements:
+  catalog: https://github.com/mess-systems/requirements
+  release: 0.1.0
+  reused:
+    - {id: T-IAM-001, title: Вход пользователей через корпоративный IdP по OpenID Connect, stage: 1}
+    - {id: T-IAM-002, title: Второй фактор для каждого интерактивного входа, stage: 1}
+    - {id: T-IAM-003, title: Роли и членство из групп поставщика идентичностей, stage: 1}
+    - {id: T-IAM-004, title: Изоляция чтения между проектами, stage: 2}
+    - {id: T-IAM-005, title: Настраиваемые роли и права, stage: 2}
+    - {id: T-IAM-006, title: Автоматическое заведение и отключение учётных записей, stage: 2}
+    - {id: T-IAM-007, title: Фоновые задачи от сервисной учётной записи, stage: 2}
+    - {id: T-IAM-009, title: Реестр сервисных и технических учётных записей с владельцем, stage: 1}
+    - {id: T-IAM-010, title: Отдельная административная учётная запись для привилегированных действий, stage: 1}
+    - {id: T-IAM-011, title: Привилегированный доступ на ограниченное время и с основанием, stage: 2}
+    - {id: T-IAM-012, title: 'Аварийная учётная запись: запечатанный секрет, оповещение, смена после использования', stage: 2}
+    - {id: T-IAM-013, title: Проверка конфликтов обязанностей при выдаче прав, stage: 3}
+    - {id: T-IAM-014, title: Периодический пересмотр прав доступа, stage: 2}
+    - {id: T-IAM-015, title: Отзыв прежних ролей при переводе сотрудника, stage: 2}
+    - {id: T-IAM-016, title: Блокировка доступа при увольнении и окончании договора, stage: 1}
+    - {id: T-IAM-017, title: Автоматическая блокировка неиспользуемых учётных записей, stage: 2}
+    - {id: T-IAM-018, title: Фишингоустойчивый второй фактор для привилегированных и внешних пользователей, stage: 2}
+    - {id: T-IAM-019, title: Запрет SMS и голосовых вызовов как фактора аутентификации, stage: 2}
+    - {id: T-IAM-020, title: Регистрация и восстановление аутентификаторов без ослабления защиты, stage: 2}
+    - {id: T-IAM-021, title: Отзыв утерянного аутентификатора в заданный срок, stage: 1}
+    - {id: T-IAM-022, title: Верхний предел срока жизни сессий и токенов, stage: 1}
+    - {id: T-IAM-023, title: 'Требования к паролям там, где пароли остаются', stage: 1}
+    - {id: T-IAM-028, title: Именная внешняя учётная запись с датой окончания, stage: 1}
+    - {id: T-IAM-029, title: Доступ подрядчика к продуктивной среде только через контролируемый канал, stage: 2}
+    - {id: T-IAM-030, title: 'Заявка на доступ с основанием, владельцем и сроком', stage: 1}
+    - {id: T-IAM-031, title: Паспорт роли с владельцем и периодом пересмотра, stage: 2}
+    - {id: T-IAM-032, title: Журнал событий аутентификации, stage: 1}
+    - {id: T-IAM-033, title: 'Журнал изменений учётных записей, ролей и согласований', stage: 1}
+    - {id: T-IAM-034, title: Уникальные идентификаторы учётных записей без повторного использования, stage: 1}
+    - {id: T-IAM-035, title: Запрет паролей по умолчанию и общих паролей, stage: 1}
+  new:
+    - {id: T-IAM-042, file: requirements/T-IAM-042.md, stage: 2}
+    - {id: T-IAM-043, file: requirements/T-IAM-043.md, stage: 3}
+    - {id: T-IAM-044, file: requirements/T-IAM-044.md, stage: 3}
+
+proposed_set:
+  id: iam-baseline
+  kind: set
+  title: Управление идентичностями и доступом
+  includes: [ent-baseline@0.1]
+  items: [T-IAM-001, T-IAM-002, T-IAM-003, T-IAM-004, T-IAM-005, T-IAM-006, T-IAM-007, T-IAM-009, T-IAM-010, T-IAM-011, T-IAM-012, T-IAM-013, T-IAM-014, T-IAM-015, T-IAM-016, T-IAM-017, T-IAM-018, T-IAM-019, T-IAM-020, T-IAM-021, T-IAM-022, T-IAM-023, T-IAM-028, T-IAM-029, T-IAM-030, T-IAM-031, T-IAM-032, T-IAM-033, T-IAM-034, T-IAM-035, T-IAM-042, T-IAM-043, T-IAM-044]
+
+motivation:
+  stakeholders: [stk-iam, stk-users, stk-sec]
+  drivers: [drv-orphan, drv-phish, drv-priv]
+  goals: [goal-sso, goal-least, goal-priv]
+  requirement_links:
+    req-oidc: T-IAM-001
+    req-mfa: T-IAM-002
+    req-phish: T-IAM-018
+    req-jit: T-IAM-011
+    req-review: T-IAM-014
+    req-offboard: T-IAM-016
+    req-b2b: T-IAM-028
+    req-logout: T-IAM-042
+    req-pdp: T-IAM-043
+    req-pam: T-IAM-044
+    req-authlog: T-IAM-032
+
+groupings:
+  - id: human-facing-apps
+    title: Приложения с интерактивным входом
+    membership: внутренние и внешние веб-сервисы и панели управления
+    attach:
+      - {id: T-IAM-001, mode: inherit}
+      - {id: T-IAM-002, mode: inherit}
+      - {id: T-IAM-022, mode: inherit}
+      - {id: T-IAM-032, mode: inherit}
+  - id: privileged-systems
+    title: Привилегированные системы управления
+    membership: 'кластеры, облачные консоли, БД и инфраструктурные панели'
+    attach:
+      - {id: T-IAM-010, mode: inherit}
+      - {id: T-IAM-011, mode: inherit}
+      - {id: T-IAM-018, mode: inherit}
+      - {id: T-IAM-044, mode: inherit}
+
+inheritance_rules:
+  - Требование привязывается к группировке связью Aggregation от группировки к Requirement.
+  - Вложенная группировка наследует требования родительской; циклы запрещены.
+  - Элемент в нескольких группировках получает объединение требований без дублей.
+  - Действующие требования вычисляются, в элемент не копируются; для каждого видно источник (группировка и модуль).
+  - Исключение или уточнение задаётся только через adoption.yaml проекта (waive с причиной, владельцем и сроком пересмотра; refine со ссылкой by).
+  - Изменение членства или привязки, предложенное агентом, применяется только после принятия proposal человеком.
+
+standards:
+  - {standard: NIST CSF 2.0, ids: [PR.AA]}
+  - {standard: COBIT 7, ids: [DSS05]}
+  - {standard: ITIL (Version 5) / ITIL 4, ids: [Information security management]}
+  - {standard: DevSecOps Assessment Framework, ids: [T-PROD-ACCESS]}
+
+mappings:
+  - framework: NIST CSF 2.0
+    url: https://www.nist.gov/cyberframework
+    ids: [PR.AA]
+  - framework: COBIT 7
+    url: https://www.isaca.org/resources/cobit
+    ids: [DSS05]
+  - framework: ITIL (Version 5) / ITIL 4
+    url: https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154
+    ids: [Information security management]
+  - framework: DevSecOps Assessment Framework
+    url: https://github.com/Jet-Security-Team/DevSecOps-Assessment-Framework
+    license: Beer-Ware Revision 42
+    ids: [T-PROD-ACCESS]
+
+reference_model: reference-model.arch.json

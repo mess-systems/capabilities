@@ -1,0 +1,66 @@
+# Манифест модуля M-DATA-MGT «Управление данными».
+# Требования описаны в requirements/T-<DOM>-NNN.md в формате каталога mess-systems/requirements.
+# Режимы принятия те же, что в adoption.yaml репозитория requirements: inherit, refine, waive.
+
+id: M-DATA-MGT
+title: Управление данными
+domain: it-governance-itsm
+metamodel: archimate-4
+status: draft
+owner: role-data-governance
+
+requirements:
+  catalog: https://github.com/mess-systems/requirements
+  release: 0.1.0
+  reused:
+    - {id: T-GOV-002, title: Сроки хранения всех видов данных, stage: 1}
+  new:
+    - {id: T-GOV-021, file: requirements/T-GOV-021.md, stage: 1}
+    - {id: T-DATA-001, file: requirements/T-DATA-001.md, stage: 1}
+    - {id: T-DATA-002, file: requirements/T-DATA-002.md, stage: 2}
+    - {id: T-DATA-003, file: requirements/T-DATA-003.md, stage: 2}
+
+proposed_set:
+  id: data-management-baseline
+  kind: set
+  title: Управление данными
+  items: [T-GOV-002, T-GOV-021, T-DATA-001, T-DATA-002, T-DATA-003]
+
+motivation:
+  stakeholders: [stk-dgo, stk-de, stk-biz]
+  drivers: [drv-dup, drv-unknown]
+  goals: [goal-cat, goal-qual]
+  requirement_links:
+    req-policy: T-GOV-021
+    req-catalog: T-DATA-001
+    req-dq: T-DATA-002
+    req-lineage: T-DATA-003
+    req-ret: T-GOV-002
+
+groupings:
+  - id: analytical-datasets
+    title: Аналитические витрины и мастер-данные
+    membership: 'наборы данных, используемые в отчётности и межсистемном обмене'
+    attach:
+      - {id: T-DATA-001, mode: inherit}
+      - {id: T-DATA-002, mode: inherit}
+      - {id: T-DATA-003, mode: inherit}
+      - {id: T-GOV-002, mode: inherit}
+
+inheritance_rules:
+  - Требование привязывается к группировке связью Aggregation от группировки к Requirement.
+  - Вложенная группировка наследует требования родительской; циклы запрещены.
+  - Элемент в нескольких группировках получает объединение требований без дублей.
+  - Действующие требования вычисляются, в элемент не копируются; для каждого видно источник (группировка и модуль).
+  - Исключение или уточнение задаётся только через adoption.yaml проекта (waive с причиной, владельцем и сроком пересмотра; refine со ссылкой by).
+  - Изменение членства или привязки, предложенное агентом, применяется только после принятия proposal человеком.
+
+standards:
+  - {standard: COBIT 7, ids: [APO14]}
+
+mappings:
+  - framework: COBIT 7
+    url: https://www.isaca.org/resources/cobit
+    ids: [APO14]
+
+reference_model: reference-model.arch.json

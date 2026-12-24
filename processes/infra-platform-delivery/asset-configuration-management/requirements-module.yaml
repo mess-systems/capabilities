@@ -1,0 +1,69 @@
+# Манифест модуля M-CMDB-ITAM «Управление активами и конфигурациями (ITAM и CMDB)».
+# Требования описаны в requirements/T-<DOM>-NNN.md в формате каталога mess-systems/requirements.
+# Режимы принятия те же, что в adoption.yaml репозитория requirements: inherit, refine, waive.
+
+id: M-CMDB-ITAM
+title: Управление активами и конфигурациями (ITAM и CMDB)
+domain: infra-platform-delivery
+metamodel: archimate-4
+status: draft
+owner: role-configuration-manager
+
+requirements:
+  catalog: https://github.com/mess-systems/requirements
+  release: 0.1.0
+  reused:
+    - {id: T-DEVICE-001, title: Допуск к корпоративным данным по состоянию устройства, stage: 2}
+  new:
+    - {id: T-GOV-019, file: requirements/T-GOV-019.md, stage: 1}
+    - {id: T-GOV-020, file: requirements/T-GOV-020.md, stage: 2}
+
+proposed_set:
+  id: cmdb-itam-baseline
+  kind: set
+  title: Управление активами и конфигурациями
+  items: [T-DEVICE-001, T-GOV-019, T-GOV-020]
+
+motivation:
+  stakeholders: [stk-cfg, stk-sec, stk-fin]
+  drivers: [drv-shadow, drv-impact]
+  goals: [goal-inv, goal-deps]
+  requirement_links:
+    req-cmdb: T-GOV-019
+    req-itam: T-GOV-020
+    req-device: T-DEVICE-001
+
+groupings:
+  - id: managed-assets
+    title: Управляемые активы и конфигурации
+    membership: 'серверы, кластеры, сервисы, устройства и лицензируемое ПО'
+    attach:
+      - {id: T-GOV-019, mode: inherit}
+      - {id: T-GOV-020, mode: inherit}
+      - {id: T-DEVICE-001, mode: inherit}
+
+inheritance_rules:
+  - Требование привязывается к группировке связью Aggregation от группировки к Requirement.
+  - Вложенная группировка наследует требования родительской; циклы запрещены.
+  - Элемент в нескольких группировках получает объединение требований без дублей.
+  - Действующие требования вычисляются, в элемент не копируются; для каждого видно источник (группировка и модуль).
+  - Исключение или уточнение задаётся только через adoption.yaml проекта (waive с причиной, владельцем и сроком пересмотра; refine со ссылкой by).
+  - Изменение членства или привязки, предложенное агентом, применяется только после принятия proposal человеком.
+
+standards:
+  - {standard: COBIT 7, ids: [BAI09, BAI10]}
+  - {standard: ITIL (Version 5) / ITIL 4, ids: [IT asset management, Service configuration management]}
+  - {standard: NIST CSF 2.0, ids: [ID.AM]}
+
+mappings:
+  - framework: COBIT 7
+    url: https://www.isaca.org/resources/cobit
+    ids: [BAI09, BAI10]
+  - framework: ITIL (Version 5) / ITIL 4
+    url: https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154
+    ids: [IT asset management, Service configuration management]
+  - framework: NIST CSF 2.0
+    url: https://www.nist.gov/cyberframework
+    ids: [ID.AM]
+
+reference_model: reference-model.arch.json

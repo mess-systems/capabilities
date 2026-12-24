@@ -1,0 +1,997 @@
+{
+  "$schema": "https://mess.systems/schemas/linked-workspace/archjson/1.json",
+  "name": "M-OPS-OBS Эксплуатация, наблюдаемость, доступность и мощности: типовое решение",
+  "elements": [
+    {
+      "id": "stk-sre",
+      "type": "STAKEHOLDER",
+      "name": "SRE и эксплуатация"
+    },
+    {
+      "id": "stk-dev",
+      "type": "STAKEHOLDER",
+      "name": "Команды разработки"
+    },
+    {
+      "id": "stk-fin",
+      "type": "STAKEHOLDER",
+      "name": "Планирование бюджета"
+    },
+    {
+      "id": "drv-blind",
+      "type": "DRIVER",
+      "name": "О сбоях узнают от пользователей раньше систем мониторинга"
+    },
+    {
+      "id": "drv-cap",
+      "type": "DRIVER",
+      "name": "Нехватка ресурсов на пиках вызывает деградацию критичных сервисов"
+    },
+    {
+      "id": "asm-obs",
+      "type": "ASSESSMENT",
+      "name": "Зрелость наблюдаемости и планирования мощностей"
+    },
+    {
+      "id": "goal-vis",
+      "type": "GOAL",
+      "name": "Все критичные сервисы передают стандартизированную телеметрию"
+    },
+    {
+      "id": "goal-slo",
+      "type": "GOAL",
+      "name": "Доступность и производительность измеряются через SLI/SLO"
+    },
+    {
+      "id": "out-mttd",
+      "type": "OUTCOME",
+      "name": "Время обнаружения сбоев"
+    },
+    {
+      "id": "out-cap",
+      "type": "OUTCOME",
+      "name": "Отсутствие исчерпания ёмкости"
+    },
+    {
+      "id": "prn-sympt",
+      "type": "PRINCIPLE",
+      "name": "Оповещения строятся по симптомам влияния на пользователя и бюджету ошибок"
+    },
+    {
+      "id": "prn-std",
+      "type": "PRINCIPLE",
+      "name": "Телеметрия собирается в открытых форматах"
+    },
+    {
+      "id": "req-metrics",
+      "type": "REQUIREMENT",
+      "name": "Метрики в формате OpenMetrics",
+      "properties": {
+        "requirementId": "T-OBS-001"
+      }
+    },
+    {
+      "id": "req-alerts",
+      "type": "REQUIREMENT",
+      "name": "Правила оповещения для отказов",
+      "properties": {
+        "requirementId": "T-OBS-002"
+      }
+    },
+    {
+      "id": "req-logs",
+      "type": "REQUIREMENT",
+      "name": "Централизованные логи и трассировки",
+      "properties": {
+        "requirementId": "T-OBS-003"
+      }
+    },
+    {
+      "id": "req-slo",
+      "type": "REQUIREMENT",
+      "name": "SLI/SLO и дашборды состояния",
+      "properties": {
+        "requirementId": "T-OBS-004"
+      }
+    },
+    {
+      "id": "req-cap",
+      "type": "REQUIREMENT",
+      "name": "Контроль и прогноз мощностей",
+      "properties": {
+        "requirementId": "T-OBS-005"
+      }
+    },
+    {
+      "id": "req-corr",
+      "type": "REQUIREMENT",
+      "name": "Дедупликация и корреляция событий",
+      "properties": {
+        "requirementId": "T-OBS-006"
+      }
+    },
+    {
+      "id": "req-otlp-ai",
+      "type": "REQUIREMENT",
+      "name": "Трассировки ИИ-вызовов по OTLP",
+      "properties": {
+        "requirementId": "T-AI-003"
+      }
+    },
+    {
+      "id": "role-sre",
+      "type": "ROLE",
+      "name": "Инженер надёжности (SRE)"
+    },
+    {
+      "id": "proc-obs",
+      "type": "PROCESS",
+      "name": "Мониторинг и управление событиями"
+    },
+    {
+      "id": "proc-cap",
+      "type": "PROCESS",
+      "name": "Управление доступностью и мощностями"
+    },
+    {
+      "id": "app-otel",
+      "type": "APPLICATION_COMPONENT",
+      "name": "Сборщик телеметрии (OTLP)"
+    },
+    {
+      "id": "app-tsdb",
+      "type": "APPLICATION_COMPONENT",
+      "name": "Хранилище метрик, логов и трейсов"
+    },
+    {
+      "id": "app-alert",
+      "type": "APPLICATION_COMPONENT",
+      "name": "Менеджер оповещений и дашбордов"
+    },
+    {
+      "id": "do-slo",
+      "type": "DATA_OBJECT",
+      "name": "Спецификации SLO и runbook"
+    },
+    {
+      "id": "svc-obs",
+      "type": "SERVICE",
+      "name": "Платформа наблюдаемости"
+    },
+    {
+      "id": "sys-api-core",
+      "type": "APPLICATION_COMPONENT",
+      "name": "Основной сервис API"
+    },
+    {
+      "id": "grp-observable-services",
+      "type": "GROUPING",
+      "name": "Продуктивные наблюдаемые сервисы",
+      "properties": {
+        "groupingId": "observable-services"
+      },
+      "memberIds": [
+        "sys-api-core"
+      ]
+    },
+    {
+      "id": "pl-0",
+      "type": "PLATEAU",
+      "name": "PL-0 «Базовые проверки доступности»"
+    },
+    {
+      "id": "asm-gap-1",
+      "type": "ASSESSMENT",
+      "name": "ASM-1: нет централизованной телеметрии"
+    },
+    {
+      "id": "wp-1",
+      "type": "WORK_PACKAGE",
+      "name": "WP-1 Сбор метрик и логов"
+    },
+    {
+      "id": "dl-1",
+      "type": "DELIVERABLE",
+      "name": "DL-1 OpenMetrics, OTLP-коллектор и хранилище"
+    },
+    {
+      "id": "pl-1",
+      "type": "PLATEAU",
+      "name": "PL-1 «Единая наблюдаемость»"
+    },
+    {
+      "id": "asm-gap-2",
+      "type": "ASSESSMENT",
+      "name": "ASM-2: нет SLO и слишком много шума"
+    },
+    {
+      "id": "wp-2",
+      "type": "WORK_PACKAGE",
+      "name": "WP-2 SLI/SLO и корреляция алертов"
+    },
+    {
+      "id": "dl-2",
+      "type": "DELIVERABLE",
+      "name": "DL-2 Дашборды SLO, runbook и правила дедупликации"
+    },
+    {
+      "id": "pl-2",
+      "type": "PLATEAU",
+      "name": "PL-2 «Управляемая надёжность»"
+    },
+    {
+      "id": "asm-gap-3",
+      "type": "ASSESSMENT",
+      "name": "ASM-3: нет прогноза мощностей и автотестов нагрузки"
+    },
+    {
+      "id": "wp-3",
+      "type": "WORK_PACKAGE",
+      "name": "WP-3 Планирование ёмкости"
+    },
+    {
+      "id": "dl-3",
+      "type": "DELIVERABLE",
+      "name": "DL-3 Прогнозы ресурсов и нагрузочные сценарии"
+    },
+    {
+      "id": "pl-3",
+      "type": "PLATEAU",
+      "name": "PL-3 «Предсказуемая эксплуатация»"
+    }
+  ],
+  "relations": [
+    {
+      "id": "rel-1",
+      "type": "ASSOCIATION",
+      "source": "stk-sre",
+      "target": "drv-blind"
+    },
+    {
+      "id": "rel-2",
+      "type": "ASSOCIATION",
+      "source": "stk-dev",
+      "target": "drv-cap"
+    },
+    {
+      "id": "rel-3",
+      "type": "ASSOCIATION",
+      "source": "stk-fin",
+      "target": "drv-blind"
+    },
+    {
+      "id": "rel-4",
+      "type": "ASSOCIATION",
+      "source": "drv-blind",
+      "target": "asm-obs"
+    },
+    {
+      "id": "rel-5",
+      "type": "ASSOCIATION",
+      "source": "drv-cap",
+      "target": "asm-obs"
+    },
+    {
+      "id": "rel-6",
+      "type": "INFLUENCE",
+      "source": "asm-obs",
+      "target": "goal-vis"
+    },
+    {
+      "id": "rel-7",
+      "type": "INFLUENCE",
+      "source": "asm-obs",
+      "target": "goal-slo"
+    },
+    {
+      "id": "rel-8",
+      "type": "REALIZATION",
+      "source": "out-mttd",
+      "target": "goal-vis"
+    },
+    {
+      "id": "rel-9",
+      "type": "REALIZATION",
+      "source": "out-cap",
+      "target": "goal-slo"
+    },
+    {
+      "id": "rel-10",
+      "type": "INFLUENCE",
+      "source": "prn-sympt",
+      "target": "goal-vis"
+    },
+    {
+      "id": "rel-11",
+      "type": "INFLUENCE",
+      "source": "prn-std",
+      "target": "goal-slo"
+    },
+    {
+      "id": "rel-12",
+      "type": "REALIZATION",
+      "source": "req-metrics",
+      "target": "goal-vis"
+    },
+    {
+      "id": "rel-13",
+      "type": "REALIZATION",
+      "source": "req-alerts",
+      "target": "goal-slo"
+    },
+    {
+      "id": "rel-14",
+      "type": "REALIZATION",
+      "source": "req-logs",
+      "target": "goal-vis"
+    },
+    {
+      "id": "rel-15",
+      "type": "REALIZATION",
+      "source": "req-slo",
+      "target": "goal-slo"
+    },
+    {
+      "id": "rel-16",
+      "type": "REALIZATION",
+      "source": "req-cap",
+      "target": "goal-vis"
+    },
+    {
+      "id": "rel-17",
+      "type": "REALIZATION",
+      "source": "req-corr",
+      "target": "goal-slo"
+    },
+    {
+      "id": "rel-18",
+      "type": "REALIZATION",
+      "source": "req-otlp-ai",
+      "target": "goal-vis"
+    },
+    {
+      "id": "rel-19",
+      "type": "ASSIGNMENT",
+      "source": "role-sre",
+      "target": "proc-obs"
+    },
+    {
+      "id": "rel-20",
+      "type": "ASSIGNMENT",
+      "source": "role-sre",
+      "target": "proc-cap"
+    },
+    {
+      "id": "rel-21",
+      "type": "REALIZATION",
+      "source": "proc-obs",
+      "target": "svc-obs"
+    },
+    {
+      "id": "rel-22",
+      "type": "FLOW",
+      "source": "app-otel",
+      "target": "app-tsdb"
+    },
+    {
+      "id": "rel-23",
+      "type": "FLOW",
+      "source": "app-tsdb",
+      "target": "app-alert"
+    },
+    {
+      "id": "rel-24",
+      "type": "SERVING",
+      "source": "app-alert",
+      "target": "proc-obs"
+    },
+    {
+      "id": "rel-25",
+      "type": "SERVING",
+      "source": "app-tsdb",
+      "target": "proc-cap"
+    },
+    {
+      "id": "rel-26",
+      "type": "ACCESS",
+      "source": "proc-cap",
+      "target": "do-slo"
+    },
+    {
+      "id": "rel-27",
+      "type": "REALIZATION",
+      "source": "app-otel",
+      "target": "req-metrics"
+    },
+    {
+      "id": "rel-28",
+      "type": "REALIZATION",
+      "source": "app-alert",
+      "target": "req-alerts"
+    },
+    {
+      "id": "rel-29",
+      "type": "REALIZATION",
+      "source": "app-tsdb",
+      "target": "req-logs"
+    },
+    {
+      "id": "rel-30",
+      "type": "REALIZATION",
+      "source": "do-slo",
+      "target": "req-slo"
+    },
+    {
+      "id": "rel-31",
+      "type": "REALIZATION",
+      "source": "proc-cap",
+      "target": "req-cap"
+    },
+    {
+      "id": "rel-32",
+      "type": "REALIZATION",
+      "source": "app-alert",
+      "target": "req-corr"
+    },
+    {
+      "id": "rel-33",
+      "type": "REALIZATION",
+      "source": "app-otel",
+      "target": "req-otlp-ai"
+    },
+    {
+      "id": "rel-34",
+      "type": "AGGREGATION",
+      "source": "grp-observable-services",
+      "target": "req-metrics",
+      "properties": {
+        "module": "M-OPS-OBS"
+      }
+    },
+    {
+      "id": "rel-35",
+      "type": "AGGREGATION",
+      "source": "grp-observable-services",
+      "target": "req-alerts",
+      "properties": {
+        "module": "M-OPS-OBS"
+      }
+    },
+    {
+      "id": "rel-36",
+      "type": "AGGREGATION",
+      "source": "grp-observable-services",
+      "target": "req-logs",
+      "properties": {
+        "module": "M-OPS-OBS"
+      }
+    },
+    {
+      "id": "rel-37",
+      "type": "AGGREGATION",
+      "source": "grp-observable-services",
+      "target": "req-slo",
+      "properties": {
+        "module": "M-OPS-OBS"
+      }
+    },
+    {
+      "id": "rel-38",
+      "type": "ASSOCIATION",
+      "source": "asm-gap-1",
+      "target": "pl-0"
+    },
+    {
+      "id": "rel-39",
+      "type": "ASSOCIATION",
+      "source": "asm-gap-1",
+      "target": "pl-1"
+    },
+    {
+      "id": "rel-40",
+      "type": "REALIZATION",
+      "source": "wp-1",
+      "target": "dl-1"
+    },
+    {
+      "id": "rel-41",
+      "type": "REALIZATION",
+      "source": "wp-1",
+      "target": "pl-1"
+    },
+    {
+      "id": "rel-42",
+      "type": "ASSOCIATION",
+      "source": "asm-gap-2",
+      "target": "pl-1"
+    },
+    {
+      "id": "rel-43",
+      "type": "ASSOCIATION",
+      "source": "asm-gap-2",
+      "target": "pl-2"
+    },
+    {
+      "id": "rel-44",
+      "type": "REALIZATION",
+      "source": "wp-2",
+      "target": "dl-2"
+    },
+    {
+      "id": "rel-45",
+      "type": "REALIZATION",
+      "source": "wp-2",
+      "target": "pl-2"
+    },
+    {
+      "id": "rel-46",
+      "type": "ASSOCIATION",
+      "source": "asm-gap-3",
+      "target": "pl-2"
+    },
+    {
+      "id": "rel-47",
+      "type": "ASSOCIATION",
+      "source": "asm-gap-3",
+      "target": "pl-3"
+    },
+    {
+      "id": "rel-48",
+      "type": "REALIZATION",
+      "source": "wp-3",
+      "target": "dl-3"
+    },
+    {
+      "id": "rel-49",
+      "type": "REALIZATION",
+      "source": "wp-3",
+      "target": "pl-3"
+    }
+  ],
+  "views": [
+    {
+      "id": "motivation",
+      "name": "Мотивация",
+      "viewNodes": [
+        {
+          "elementId": "stk-sre",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "elementId": "stk-dev",
+          "x": 280,
+          "y": 40
+        },
+        {
+          "elementId": "stk-fin",
+          "x": 520,
+          "y": 40
+        },
+        {
+          "elementId": "drv-blind",
+          "x": 40,
+          "y": 170
+        },
+        {
+          "elementId": "drv-cap",
+          "x": 280,
+          "y": 170
+        },
+        {
+          "elementId": "asm-obs",
+          "x": 40,
+          "y": 300
+        },
+        {
+          "elementId": "goal-vis",
+          "x": 40,
+          "y": 430
+        },
+        {
+          "elementId": "goal-slo",
+          "x": 280,
+          "y": 430
+        },
+        {
+          "elementId": "out-mttd",
+          "x": 40,
+          "y": 560
+        },
+        {
+          "elementId": "out-cap",
+          "x": 280,
+          "y": 560
+        },
+        {
+          "elementId": "prn-sympt",
+          "x": 520,
+          "y": 560
+        },
+        {
+          "elementId": "prn-std",
+          "x": 760,
+          "y": 560
+        },
+        {
+          "elementId": "req-metrics",
+          "x": 40,
+          "y": 690
+        },
+        {
+          "elementId": "req-alerts",
+          "x": 280,
+          "y": 690
+        },
+        {
+          "elementId": "req-logs",
+          "x": 520,
+          "y": 690
+        },
+        {
+          "elementId": "req-slo",
+          "x": 760,
+          "y": 690
+        },
+        {
+          "elementId": "req-cap",
+          "x": 1000,
+          "y": 690
+        },
+        {
+          "elementId": "req-corr",
+          "x": 1240,
+          "y": 690
+        },
+        {
+          "elementId": "req-otlp-ai",
+          "x": 40,
+          "y": 820
+        }
+      ],
+      "viewEdges": [
+        {
+          "relationId": "rel-1"
+        },
+        {
+          "relationId": "rel-2"
+        },
+        {
+          "relationId": "rel-3"
+        },
+        {
+          "relationId": "rel-4"
+        },
+        {
+          "relationId": "rel-5"
+        },
+        {
+          "relationId": "rel-6"
+        },
+        {
+          "relationId": "rel-7"
+        },
+        {
+          "relationId": "rel-8"
+        },
+        {
+          "relationId": "rel-9"
+        },
+        {
+          "relationId": "rel-10"
+        },
+        {
+          "relationId": "rel-11"
+        },
+        {
+          "relationId": "rel-12"
+        },
+        {
+          "relationId": "rel-13"
+        },
+        {
+          "relationId": "rel-14"
+        },
+        {
+          "relationId": "rel-15"
+        },
+        {
+          "relationId": "rel-16"
+        },
+        {
+          "relationId": "rel-17"
+        },
+        {
+          "relationId": "rel-18"
+        }
+      ]
+    },
+    {
+      "id": "solution",
+      "name": "Типовое решение",
+      "viewNodes": [
+        {
+          "elementId": "role-sre",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "elementId": "proc-obs",
+          "x": 40,
+          "y": 170
+        },
+        {
+          "elementId": "proc-cap",
+          "x": 280,
+          "y": 170
+        },
+        {
+          "elementId": "svc-obs",
+          "x": 520,
+          "y": 170
+        },
+        {
+          "elementId": "app-otel",
+          "x": 40,
+          "y": 300
+        },
+        {
+          "elementId": "app-tsdb",
+          "x": 280,
+          "y": 300
+        },
+        {
+          "elementId": "app-alert",
+          "x": 520,
+          "y": 300
+        },
+        {
+          "elementId": "do-slo",
+          "x": 40,
+          "y": 430
+        },
+        {
+          "elementId": "req-metrics",
+          "x": 40,
+          "y": 560
+        },
+        {
+          "elementId": "req-alerts",
+          "x": 280,
+          "y": 560
+        },
+        {
+          "elementId": "req-logs",
+          "x": 520,
+          "y": 560
+        },
+        {
+          "elementId": "req-slo",
+          "x": 760,
+          "y": 560
+        },
+        {
+          "elementId": "req-cap",
+          "x": 1000,
+          "y": 560
+        },
+        {
+          "elementId": "req-corr",
+          "x": 1240,
+          "y": 560
+        },
+        {
+          "elementId": "req-otlp-ai",
+          "x": 40,
+          "y": 690
+        }
+      ],
+      "viewEdges": [
+        {
+          "relationId": "rel-19"
+        },
+        {
+          "relationId": "rel-20"
+        },
+        {
+          "relationId": "rel-21"
+        },
+        {
+          "relationId": "rel-22"
+        },
+        {
+          "relationId": "rel-23"
+        },
+        {
+          "relationId": "rel-24"
+        },
+        {
+          "relationId": "rel-25"
+        },
+        {
+          "relationId": "rel-26"
+        },
+        {
+          "relationId": "rel-27"
+        },
+        {
+          "relationId": "rel-28"
+        },
+        {
+          "relationId": "rel-29"
+        },
+        {
+          "relationId": "rel-30"
+        },
+        {
+          "relationId": "rel-31"
+        },
+        {
+          "relationId": "rel-32"
+        },
+        {
+          "relationId": "rel-33"
+        }
+      ]
+    },
+    {
+      "id": "groupings",
+      "name": "Группировки и требования",
+      "viewNodes": [
+        {
+          "elementId": "grp-observable-services",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "elementId": "sys-api-core",
+          "x": 40,
+          "y": 170
+        },
+        {
+          "elementId": "req-metrics",
+          "x": 40,
+          "y": 300
+        },
+        {
+          "elementId": "req-alerts",
+          "x": 280,
+          "y": 300
+        },
+        {
+          "elementId": "req-logs",
+          "x": 520,
+          "y": 300
+        },
+        {
+          "elementId": "req-slo",
+          "x": 760,
+          "y": 300
+        }
+      ],
+      "viewEdges": [
+        {
+          "relationId": "rel-34"
+        },
+        {
+          "relationId": "rel-35"
+        },
+        {
+          "relationId": "rel-36"
+        },
+        {
+          "relationId": "rel-37"
+        }
+      ]
+    },
+    {
+      "id": "roadmap",
+      "name": "Дорожная карта",
+      "viewNodes": [
+        {
+          "elementId": "pl-0",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "elementId": "pl-1",
+          "x": 280,
+          "y": 40
+        },
+        {
+          "elementId": "pl-2",
+          "x": 520,
+          "y": 40
+        },
+        {
+          "elementId": "pl-3",
+          "x": 760,
+          "y": 40
+        },
+        {
+          "elementId": "asm-gap-1",
+          "x": 40,
+          "y": 170
+        },
+        {
+          "elementId": "asm-gap-2",
+          "x": 280,
+          "y": 170
+        },
+        {
+          "elementId": "asm-gap-3",
+          "x": 520,
+          "y": 170
+        },
+        {
+          "elementId": "wp-1",
+          "x": 40,
+          "y": 300
+        },
+        {
+          "elementId": "wp-2",
+          "x": 280,
+          "y": 300
+        },
+        {
+          "elementId": "wp-3",
+          "x": 520,
+          "y": 300
+        },
+        {
+          "elementId": "dl-1",
+          "x": 40,
+          "y": 430
+        },
+        {
+          "elementId": "dl-2",
+          "x": 280,
+          "y": 430
+        },
+        {
+          "elementId": "dl-3",
+          "x": 520,
+          "y": 430
+        }
+      ],
+      "viewEdges": [
+        {
+          "relationId": "rel-38"
+        },
+        {
+          "relationId": "rel-39"
+        },
+        {
+          "relationId": "rel-40"
+        },
+        {
+          "relationId": "rel-41"
+        },
+        {
+          "relationId": "rel-42"
+        },
+        {
+          "relationId": "rel-43"
+        },
+        {
+          "relationId": "rel-44"
+        },
+        {
+          "relationId": "rel-45"
+        },
+        {
+          "relationId": "rel-46"
+        },
+        {
+          "relationId": "rel-47"
+        },
+        {
+          "relationId": "rel-48"
+        },
+        {
+          "relationId": "rel-49"
+        }
+      ]
+    }
+  ]
+}

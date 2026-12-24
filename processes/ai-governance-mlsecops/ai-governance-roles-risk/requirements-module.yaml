@@ -1,0 +1,79 @@
+# Манифест модуля M-AI-GOV «Управление ИИ, политики, роли и риски ИИ».
+# Требования описаны в requirements/T-<DOM>-NNN.md в формате каталога mess-systems/requirements.
+# Режимы принятия те же, что в adoption.yaml репозитория requirements: inherit, refine, waive.
+
+id: M-AI-GOV
+title: 'Управление ИИ, политики, роли и риски ИИ'
+domain: ai-governance-mlsecops
+metamodel: archimate-4
+status: draft
+owner: role-ai-governance
+
+requirements:
+  catalog: https://github.com/mess-systems/requirements
+  release: 0.1.0
+  reused:
+    - {id: T-AI-001, title: Вызовы моделей только через корпоративный AI-шлюз, stage: 1}
+    - {id: T-AI-002, title: Атрибуция вызова модели человеку и прогону, stage: 1}
+    - {id: T-GOV-001, title: Журнал аудита действий пользователей и агентов, stage: 1}
+  new:
+    - {id: T-AI-007, file: requirements/T-AI-007.md, stage: 1}
+    - {id: T-AI-008, file: requirements/T-AI-008.md, stage: 1}
+    - {id: T-AI-009, file: requirements/T-AI-009.md, stage: 2}
+    - {id: T-ADLC-005, file: requirements/T-ADLC-005.md, stage: 2}
+
+proposed_set:
+  id: ai-governance-baseline
+  kind: set
+  title: 'Управление ИИ, политики и роли'
+  items: [T-AI-001, T-AI-002, T-GOV-001, T-AI-007, T-AI-008, T-AI-009, T-ADLC-005]
+
+motivation:
+  stakeholders: [stk-aigov, stk-ml, stk-legal]
+  drivers: [drv-shadow-ai, drv-roles]
+  goals: [goal-pol, goal-reg, goal-info]
+  requirement_links:
+    req-policy: T-AI-007
+    req-reg: T-AI-008
+    req-transp: T-AI-009
+    req-agentreg: T-ADLC-005
+    req-gw: T-AI-001
+    req-attr: T-AI-002
+    req-audit: T-GOV-001
+
+groupings:
+  - id: ai-systems-inventory
+    title: Все системы ИИ и агенты
+    membership: продуктивные и пилотные решения на базе ML/LLM и агентов
+    attach:
+      - {id: T-AI-001, mode: inherit}
+      - {id: T-AI-002, mode: inherit}
+      - {id: T-AI-008, mode: inherit}
+      - {id: T-ADLC-005, mode: inherit}
+
+inheritance_rules:
+  - Требование привязывается к группировке связью Aggregation от группировки к Requirement.
+  - Вложенная группировка наследует требования родительской; циклы запрещены.
+  - Элемент в нескольких группировках получает объединение требований без дублей.
+  - Действующие требования вычисляются, в элемент не копируются; для каждого видно источник (группировка и модуль).
+  - Исключение или уточнение задаётся только через adoption.yaml проекта (waive с причиной, владельцем и сроком пересмотра; refine со ссылкой by).
+  - Изменение членства или привязки, предложенное агентом, применяется только после принятия proposal человеком.
+
+standards:
+  - {standard: NIST AI RMF 1.0, ids: [GOVERN]}
+  - {standard: 'ISO/IEC 42001:2023', ids: [A.2, A.3, A.4, A.8]}
+  - {standard: DevSecOps Assessment Framework, ids: [P-MLEDU-KB, P-MLROLE-RESP]}
+
+mappings:
+  - framework: NIST AI RMF 1.0
+    url: https://www.nist.gov/itl/ai-risk-management-framework
+    ids: [GOVERN]
+  - framework: 'ISO/IEC 42001:2023'
+    url: https://www.iso.org/standard/81230.html
+    ids: [A.2, A.3, A.4, A.8]
+  - framework: DevSecOps Assessment Framework
+    url: https://github.com/Jet-Security-Team/DevSecOps-Assessment-Framework
+    license: Beer-Ware Revision 42
+    ids: [P-MLEDU-KB, P-MLROLE-RESP]
+
+reference_model: reference-model.arch.json

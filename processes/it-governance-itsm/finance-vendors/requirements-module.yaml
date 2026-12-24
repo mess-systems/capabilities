@@ -1,0 +1,75 @@
+# Манифест модуля M-FIN-VENDOR «Бюджет, затраты и поставщики».
+# Требования описаны в requirements/T-<DOM>-NNN.md в формате каталога mess-systems/requirements.
+# Режимы принятия те же, что в adoption.yaml репозитория requirements: inherit, refine, waive.
+
+id: M-FIN-VENDOR
+title: 'Бюджет, затраты и поставщики'
+domain: it-governance-itsm
+metamodel: archimate-4
+status: draft
+owner: role-it-finance
+
+requirements:
+  catalog: https://github.com/mess-systems/requirements
+  release: 0.1.0
+  reused:
+    - {id: T-AI-004, title: Бюджеты расходов на модели с блокировкой, stage: 2}
+    - {id: T-IAM-028, title: Именная внешняя учётная запись с датой окончания, stage: 2}
+  new:
+    - {id: T-BIZ-001, file: requirements/T-BIZ-001.md, stage: 1}
+    - {id: T-BIZ-002, file: requirements/T-BIZ-002.md, stage: 2}
+    - {id: T-BIZ-003, file: requirements/T-BIZ-003.md, stage: 1}
+
+proposed_set:
+  id: finance-vendors-baseline
+  kind: set
+  title: 'Бюджет, затраты и поставщики'
+  items: [T-AI-004, T-IAM-028, T-BIZ-001, T-BIZ-002, T-BIZ-003]
+
+motivation:
+  stakeholders: [stk-fin, stk-proc, stk-owners]
+  drivers: [drv-cost, drv-lockin, drv-shadow-saas]
+  goals: [goal-budget, goal-vendor]
+  requirement_links:
+    req-budget: T-BIZ-001
+    req-alloc: T-BIZ-002
+    req-vendor: T-BIZ-003
+    req-aibudget: T-AI-004
+    req-extacc: T-IAM-028
+
+groupings:
+  - id: critical-vendors
+    title: Критичные поставщики
+    membership: 'поставщики облачных, инфраструктурных и бизнес-критичных сервисов'
+    attach:
+      - {id: T-BIZ-003, mode: inherit}
+      - {id: T-IAM-028, mode: inherit}
+  - id: cost-centers
+    title: Бюджетные единицы и продукты
+    membership: продукты и сервисы с собственным бюджетом потребления
+    attach:
+      - {id: T-BIZ-001, mode: inherit}
+      - {id: T-BIZ-002, mode: inherit}
+      - {id: T-AI-004, mode: inherit}
+
+inheritance_rules:
+  - Требование привязывается к группировке связью Aggregation от группировки к Requirement.
+  - Вложенная группировка наследует требования родительской; циклы запрещены.
+  - Элемент в нескольких группировках получает объединение требований без дублей.
+  - Действующие требования вычисляются, в элемент не копируются; для каждого видно источник (группировка и модуль).
+  - Исключение или уточнение задаётся только через adoption.yaml проекта (waive с причиной, владельцем и сроком пересмотра; refine со ссылкой by).
+  - Изменение членства или привязки, предложенное агентом, применяется только после принятия proposal человеком.
+
+standards:
+  - {standard: COBIT 7, ids: [APO06, APO10]}
+  - {standard: ITIL (Version 5) / ITIL 4, ids: [Service financial management, Supplier management]}
+
+mappings:
+  - framework: COBIT 7
+    url: https://www.isaca.org/resources/cobit
+    ids: [APO06, APO10]
+  - framework: ITIL (Version 5) / ITIL 4
+    url: https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154
+    ids: [Service financial management, Supplier management]
+
+reference_model: reference-model.arch.json

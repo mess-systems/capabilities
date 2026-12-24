@@ -1,0 +1,1280 @@
+{
+  "$schema": "https://mess.systems/schemas/linked-workspace/archjson/1.json",
+  "name": "M-IAM Управление идентичностями и доступом (IAM): типовое решение",
+  "elements": [
+    {
+      "id": "stk-iam",
+      "type": "STAKEHOLDER",
+      "name": "Команда IAM"
+    },
+    {
+      "id": "stk-users",
+      "type": "STAKEHOLDER",
+      "name": "Сотрудники и подрядчики"
+    },
+    {
+      "id": "stk-sec",
+      "type": "STAKEHOLDER",
+      "name": "Безопасность и аудит"
+    },
+    {
+      "id": "drv-orphan",
+      "type": "DRIVER",
+      "name": "Уволенные сотрудники и подрядчики сохраняют активные доступы"
+    },
+    {
+      "id": "drv-phish",
+      "type": "DRIVER",
+      "name": "Утечка паролей и отсутствие устойчивой MFA ведут к компрометации"
+    },
+    {
+      "id": "drv-priv",
+      "type": "DRIVER",
+      "name": "Избыточные постоянные права администраторов расширяют радиус поражения"
+    },
+    {
+      "id": "asm-iam",
+      "type": "ASSESSMENT",
+      "name": "Охват SSO, MFA и пересмотра прав"
+    },
+    {
+      "id": "goal-sso",
+      "type": "GOAL",
+      "name": "Интерактивный вход во все системы идёт через корпоративный IdP с MFA"
+    },
+    {
+      "id": "goal-least",
+      "type": "GOAL",
+      "name": "Доступы выдаются на минимально нужный объём и регулярно пересматриваются"
+    },
+    {
+      "id": "goal-priv",
+      "type": "GOAL",
+      "name": "Привилегированный и внешний доступ ограничен по времени и журналируется"
+    },
+    {
+      "id": "out-sso",
+      "type": "OUTCOME",
+      "name": "Покрытие SSO/MFA"
+    },
+    {
+      "id": "out-review",
+      "type": "OUTCOME",
+      "name": "Своевременная ревизия прав"
+    },
+    {
+      "id": "prn-zero",
+      "type": "PRINCIPLE",
+      "name": "Проверка идентичности и авторизация выполняются на каждом обращении"
+    },
+    {
+      "id": "prn-least",
+      "type": "PRINCIPLE",
+      "name": "Права минимальны по умолчанию и выдаются на основании заявки"
+    },
+    {
+      "id": "req-oidc",
+      "type": "REQUIREMENT",
+      "name": "Вход через IdP по OIDC",
+      "properties": {
+        "requirementId": "T-IAM-001"
+      }
+    },
+    {
+      "id": "req-mfa",
+      "type": "REQUIREMENT",
+      "name": "MFA для интерактивного входа",
+      "properties": {
+        "requirementId": "T-IAM-002"
+      }
+    },
+    {
+      "id": "req-phish",
+      "type": "REQUIREMENT",
+      "name": "Фишингоустойчивый второй фактор",
+      "properties": {
+        "requirementId": "T-IAM-018"
+      }
+    },
+    {
+      "id": "req-jit",
+      "type": "REQUIREMENT",
+      "name": "Временный привилегированный доступ",
+      "properties": {
+        "requirementId": "T-IAM-011"
+      }
+    },
+    {
+      "id": "req-review",
+      "type": "REQUIREMENT",
+      "name": "Периодический пересмотр прав",
+      "properties": {
+        "requirementId": "T-IAM-014"
+      }
+    },
+    {
+      "id": "req-offboard",
+      "type": "REQUIREMENT",
+      "name": "Блокировка при увольнении",
+      "properties": {
+        "requirementId": "T-IAM-016"
+      }
+    },
+    {
+      "id": "req-b2b",
+      "type": "REQUIREMENT",
+      "name": "Именные внешние учётные записи",
+      "properties": {
+        "requirementId": "T-IAM-028"
+      }
+    },
+    {
+      "id": "req-logout",
+      "type": "REQUIREMENT",
+      "name": "Централизованный отзыв сессий",
+      "properties": {
+        "requirementId": "T-IAM-042"
+      }
+    },
+    {
+      "id": "req-pdp",
+      "type": "REQUIREMENT",
+      "name": "Декларативные политики авторизации",
+      "properties": {
+        "requirementId": "T-IAM-043"
+      }
+    },
+    {
+      "id": "req-pam",
+      "type": "REQUIREMENT",
+      "name": "Контроль привилегированных сеансов",
+      "properties": {
+        "requirementId": "T-IAM-044"
+      }
+    },
+    {
+      "id": "req-authlog",
+      "type": "REQUIREMENT",
+      "name": "Журнал событий аутентификации",
+      "properties": {
+        "requirementId": "T-IAM-032"
+      }
+    },
+    {
+      "id": "req-t-iam-022",
+      "type": "REQUIREMENT",
+      "name": "Верхний предел срока жизни сессий и токенов",
+      "properties": {
+        "requirementId": "T-IAM-022"
+      }
+    },
+    {
+      "id": "req-t-iam-010",
+      "type": "REQUIREMENT",
+      "name": "Отдельная административная учётная запись для привилегированных действий",
+      "properties": {
+        "requirementId": "T-IAM-010"
+      }
+    },
+    {
+      "id": "role-iam",
+      "type": "ROLE",
+      "name": "Инженер IAM"
+    },
+    {
+      "id": "role-own",
+      "type": "ROLE",
+      "name": "Владелец роли / ресурса"
+    },
+    {
+      "id": "proc-iga",
+      "type": "PROCESS",
+      "name": "Жизненный цикл учётных записей и ревизия прав"
+    },
+    {
+      "id": "app-idp",
+      "type": "APPLICATION_COMPONENT",
+      "name": "Поставщик идентичностей (IdP)"
+    },
+    {
+      "id": "app-pdp",
+      "type": "APPLICATION_COMPONENT",
+      "name": "Сервис политик авторизации (PDP)"
+    },
+    {
+      "id": "app-pam",
+      "type": "APPLICATION_COMPONENT",
+      "name": "Шлюз привилегированного доступа"
+    },
+    {
+      "id": "do-roles",
+      "type": "DATA_OBJECT",
+      "name": "Реестр ролей и прав"
+    },
+    {
+      "id": "svc-iam",
+      "type": "SERVICE",
+      "name": "Сервис аутентификации и авторизации"
+    },
+    {
+      "id": "sys-admin-ui",
+      "type": "APPLICATION_COMPONENT",
+      "name": "Административный портал"
+    },
+    {
+      "id": "grp-human-facing-apps",
+      "type": "GROUPING",
+      "name": "Приложения с интерактивным входом",
+      "properties": {
+        "groupingId": "human-facing-apps"
+      },
+      "memberIds": [
+        "sys-admin-ui"
+      ]
+    },
+    {
+      "id": "sys-prod-console",
+      "type": "APPLICATION_COMPONENT",
+      "name": "Консоль управления продуктивом"
+    },
+    {
+      "id": "grp-privileged-systems",
+      "type": "GROUPING",
+      "name": "Привилегированные системы управления",
+      "properties": {
+        "groupingId": "privileged-systems"
+      },
+      "memberIds": [
+        "sys-prod-console"
+      ]
+    },
+    {
+      "id": "pl-0",
+      "type": "PLATEAU",
+      "name": "PL-0 «Разрозненные локальные логины»"
+    },
+    {
+      "id": "asm-gap-1",
+      "type": "ASSESSMENT",
+      "name": "ASM-1: нет единого IdP и MFA"
+    },
+    {
+      "id": "wp-1",
+      "type": "WORK_PACKAGE",
+      "name": "WP-1 Внедрение IdP и MFA"
+    },
+    {
+      "id": "dl-1",
+      "type": "DELIVERABLE",
+      "name": "DL-1 SSO/OIDC, MFA и запрет общих паролей"
+    },
+    {
+      "id": "pl-1",
+      "type": "PLATEAU",
+      "name": "PL-1 «Единый вход»"
+    },
+    {
+      "id": "asm-gap-2",
+      "type": "ASSESSMENT",
+      "name": "ASM-2: нет автоматического ЖЦ и пересмотра прав"
+    },
+    {
+      "id": "wp-2",
+      "type": "WORK_PACKAGE",
+      "name": "WP-2 Автоматизация ЖЦ и ревизия"
+    },
+    {
+      "id": "dl-2",
+      "type": "DELIVERABLE",
+      "name": "DL-2 Интеграция с HR, блокировка при увольнении и ревью прав"
+    },
+    {
+      "id": "pl-2",
+      "type": "PLATEAU",
+      "name": "PL-2 «Управляемый доступ»"
+    },
+    {
+      "id": "asm-gap-3",
+      "type": "ASSESSMENT",
+      "name": "ASM-3: нет централизованного PDP и записи сеансов"
+    },
+    {
+      "id": "wp-3",
+      "type": "WORK_PACKAGE",
+      "name": "WP-3 PDP и шлюз PAM"
+    },
+    {
+      "id": "dl-3",
+      "type": "DELIVERABLE",
+      "name": "DL-3 Политики авторизации как код и контроль сеансов"
+    },
+    {
+      "id": "pl-3",
+      "type": "PLATEAU",
+      "name": "PL-3 «Зрелый IAM / Zero Trust»"
+    }
+  ],
+  "relations": [
+    {
+      "id": "rel-1",
+      "type": "ASSOCIATION",
+      "source": "stk-iam",
+      "target": "drv-orphan"
+    },
+    {
+      "id": "rel-2",
+      "type": "ASSOCIATION",
+      "source": "stk-users",
+      "target": "drv-phish"
+    },
+    {
+      "id": "rel-3",
+      "type": "ASSOCIATION",
+      "source": "stk-sec",
+      "target": "drv-priv"
+    },
+    {
+      "id": "rel-4",
+      "type": "ASSOCIATION",
+      "source": "drv-orphan",
+      "target": "asm-iam"
+    },
+    {
+      "id": "rel-5",
+      "type": "ASSOCIATION",
+      "source": "drv-phish",
+      "target": "asm-iam"
+    },
+    {
+      "id": "rel-6",
+      "type": "ASSOCIATION",
+      "source": "drv-priv",
+      "target": "asm-iam"
+    },
+    {
+      "id": "rel-7",
+      "type": "INFLUENCE",
+      "source": "asm-iam",
+      "target": "goal-sso"
+    },
+    {
+      "id": "rel-8",
+      "type": "INFLUENCE",
+      "source": "asm-iam",
+      "target": "goal-least"
+    },
+    {
+      "id": "rel-9",
+      "type": "INFLUENCE",
+      "source": "asm-iam",
+      "target": "goal-priv"
+    },
+    {
+      "id": "rel-10",
+      "type": "REALIZATION",
+      "source": "out-sso",
+      "target": "goal-sso"
+    },
+    {
+      "id": "rel-11",
+      "type": "REALIZATION",
+      "source": "out-review",
+      "target": "goal-least"
+    },
+    {
+      "id": "rel-12",
+      "type": "INFLUENCE",
+      "source": "prn-zero",
+      "target": "goal-sso"
+    },
+    {
+      "id": "rel-13",
+      "type": "INFLUENCE",
+      "source": "prn-least",
+      "target": "goal-least"
+    },
+    {
+      "id": "rel-14",
+      "type": "REALIZATION",
+      "source": "req-oidc",
+      "target": "goal-sso"
+    },
+    {
+      "id": "rel-15",
+      "type": "REALIZATION",
+      "source": "req-mfa",
+      "target": "goal-least"
+    },
+    {
+      "id": "rel-16",
+      "type": "REALIZATION",
+      "source": "req-phish",
+      "target": "goal-priv"
+    },
+    {
+      "id": "rel-17",
+      "type": "REALIZATION",
+      "source": "req-jit",
+      "target": "goal-sso"
+    },
+    {
+      "id": "rel-18",
+      "type": "REALIZATION",
+      "source": "req-review",
+      "target": "goal-least"
+    },
+    {
+      "id": "rel-19",
+      "type": "REALIZATION",
+      "source": "req-offboard",
+      "target": "goal-priv"
+    },
+    {
+      "id": "rel-20",
+      "type": "REALIZATION",
+      "source": "req-b2b",
+      "target": "goal-sso"
+    },
+    {
+      "id": "rel-21",
+      "type": "REALIZATION",
+      "source": "req-logout",
+      "target": "goal-least"
+    },
+    {
+      "id": "rel-22",
+      "type": "REALIZATION",
+      "source": "req-pdp",
+      "target": "goal-priv"
+    },
+    {
+      "id": "rel-23",
+      "type": "REALIZATION",
+      "source": "req-pam",
+      "target": "goal-sso"
+    },
+    {
+      "id": "rel-24",
+      "type": "REALIZATION",
+      "source": "req-authlog",
+      "target": "goal-least"
+    },
+    {
+      "id": "rel-25",
+      "type": "ASSIGNMENT",
+      "source": "role-iam",
+      "target": "app-idp"
+    },
+    {
+      "id": "rel-26",
+      "type": "ASSIGNMENT",
+      "source": "role-own",
+      "target": "proc-iga"
+    },
+    {
+      "id": "rel-27",
+      "type": "REALIZATION",
+      "source": "app-idp",
+      "target": "svc-iam"
+    },
+    {
+      "id": "rel-28",
+      "type": "REALIZATION",
+      "source": "app-pdp",
+      "target": "svc-iam"
+    },
+    {
+      "id": "rel-29",
+      "type": "SERVING",
+      "source": "app-pam",
+      "target": "proc-iga"
+    },
+    {
+      "id": "rel-30",
+      "type": "ACCESS",
+      "source": "proc-iga",
+      "target": "do-roles"
+    },
+    {
+      "id": "rel-31",
+      "type": "SERVING",
+      "source": "app-idp",
+      "target": "app-pdp"
+    },
+    {
+      "id": "rel-32",
+      "type": "REALIZATION",
+      "source": "app-idp",
+      "target": "req-oidc"
+    },
+    {
+      "id": "rel-33",
+      "type": "REALIZATION",
+      "source": "app-idp",
+      "target": "req-mfa"
+    },
+    {
+      "id": "rel-34",
+      "type": "REALIZATION",
+      "source": "app-idp",
+      "target": "req-phish"
+    },
+    {
+      "id": "rel-35",
+      "type": "REALIZATION",
+      "source": "app-pam",
+      "target": "req-jit"
+    },
+    {
+      "id": "rel-36",
+      "type": "REALIZATION",
+      "source": "proc-iga",
+      "target": "req-review"
+    },
+    {
+      "id": "rel-37",
+      "type": "REALIZATION",
+      "source": "proc-iga",
+      "target": "req-offboard"
+    },
+    {
+      "id": "rel-38",
+      "type": "REALIZATION",
+      "source": "app-idp",
+      "target": "req-b2b"
+    },
+    {
+      "id": "rel-39",
+      "type": "REALIZATION",
+      "source": "app-idp",
+      "target": "req-logout"
+    },
+    {
+      "id": "rel-40",
+      "type": "REALIZATION",
+      "source": "app-pdp",
+      "target": "req-pdp"
+    },
+    {
+      "id": "rel-41",
+      "type": "REALIZATION",
+      "source": "app-pam",
+      "target": "req-pam"
+    },
+    {
+      "id": "rel-42",
+      "type": "REALIZATION",
+      "source": "app-idp",
+      "target": "req-authlog"
+    },
+    {
+      "id": "rel-43",
+      "type": "AGGREGATION",
+      "source": "grp-human-facing-apps",
+      "target": "req-oidc",
+      "properties": {
+        "module": "M-IAM"
+      }
+    },
+    {
+      "id": "rel-44",
+      "type": "AGGREGATION",
+      "source": "grp-human-facing-apps",
+      "target": "req-mfa",
+      "properties": {
+        "module": "M-IAM"
+      }
+    },
+    {
+      "id": "rel-45",
+      "type": "AGGREGATION",
+      "source": "grp-human-facing-apps",
+      "target": "req-t-iam-022",
+      "properties": {
+        "module": "M-IAM"
+      }
+    },
+    {
+      "id": "rel-46",
+      "type": "AGGREGATION",
+      "source": "grp-human-facing-apps",
+      "target": "req-authlog",
+      "properties": {
+        "module": "M-IAM"
+      }
+    },
+    {
+      "id": "rel-47",
+      "type": "AGGREGATION",
+      "source": "grp-privileged-systems",
+      "target": "req-t-iam-010",
+      "properties": {
+        "module": "M-IAM"
+      }
+    },
+    {
+      "id": "rel-48",
+      "type": "AGGREGATION",
+      "source": "grp-privileged-systems",
+      "target": "req-jit",
+      "properties": {
+        "module": "M-IAM"
+      }
+    },
+    {
+      "id": "rel-49",
+      "type": "AGGREGATION",
+      "source": "grp-privileged-systems",
+      "target": "req-phish",
+      "properties": {
+        "module": "M-IAM"
+      }
+    },
+    {
+      "id": "rel-50",
+      "type": "AGGREGATION",
+      "source": "grp-privileged-systems",
+      "target": "req-pam",
+      "properties": {
+        "module": "M-IAM"
+      }
+    },
+    {
+      "id": "rel-51",
+      "type": "ASSOCIATION",
+      "source": "asm-gap-1",
+      "target": "pl-0"
+    },
+    {
+      "id": "rel-52",
+      "type": "ASSOCIATION",
+      "source": "asm-gap-1",
+      "target": "pl-1"
+    },
+    {
+      "id": "rel-53",
+      "type": "REALIZATION",
+      "source": "wp-1",
+      "target": "dl-1"
+    },
+    {
+      "id": "rel-54",
+      "type": "REALIZATION",
+      "source": "wp-1",
+      "target": "pl-1"
+    },
+    {
+      "id": "rel-55",
+      "type": "ASSOCIATION",
+      "source": "asm-gap-2",
+      "target": "pl-1"
+    },
+    {
+      "id": "rel-56",
+      "type": "ASSOCIATION",
+      "source": "asm-gap-2",
+      "target": "pl-2"
+    },
+    {
+      "id": "rel-57",
+      "type": "REALIZATION",
+      "source": "wp-2",
+      "target": "dl-2"
+    },
+    {
+      "id": "rel-58",
+      "type": "REALIZATION",
+      "source": "wp-2",
+      "target": "pl-2"
+    },
+    {
+      "id": "rel-59",
+      "type": "ASSOCIATION",
+      "source": "asm-gap-3",
+      "target": "pl-2"
+    },
+    {
+      "id": "rel-60",
+      "type": "ASSOCIATION",
+      "source": "asm-gap-3",
+      "target": "pl-3"
+    },
+    {
+      "id": "rel-61",
+      "type": "REALIZATION",
+      "source": "wp-3",
+      "target": "dl-3"
+    },
+    {
+      "id": "rel-62",
+      "type": "REALIZATION",
+      "source": "wp-3",
+      "target": "pl-3"
+    }
+  ],
+  "views": [
+    {
+      "id": "motivation",
+      "name": "Мотивация",
+      "viewNodes": [
+        {
+          "elementId": "stk-iam",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "elementId": "stk-users",
+          "x": 280,
+          "y": 40
+        },
+        {
+          "elementId": "stk-sec",
+          "x": 520,
+          "y": 40
+        },
+        {
+          "elementId": "drv-orphan",
+          "x": 40,
+          "y": 170
+        },
+        {
+          "elementId": "drv-phish",
+          "x": 280,
+          "y": 170
+        },
+        {
+          "elementId": "drv-priv",
+          "x": 520,
+          "y": 170
+        },
+        {
+          "elementId": "asm-iam",
+          "x": 40,
+          "y": 300
+        },
+        {
+          "elementId": "goal-sso",
+          "x": 40,
+          "y": 430
+        },
+        {
+          "elementId": "goal-least",
+          "x": 280,
+          "y": 430
+        },
+        {
+          "elementId": "goal-priv",
+          "x": 520,
+          "y": 430
+        },
+        {
+          "elementId": "out-sso",
+          "x": 40,
+          "y": 560
+        },
+        {
+          "elementId": "out-review",
+          "x": 280,
+          "y": 560
+        },
+        {
+          "elementId": "prn-zero",
+          "x": 520,
+          "y": 560
+        },
+        {
+          "elementId": "prn-least",
+          "x": 760,
+          "y": 560
+        },
+        {
+          "elementId": "req-oidc",
+          "x": 40,
+          "y": 690
+        },
+        {
+          "elementId": "req-mfa",
+          "x": 280,
+          "y": 690
+        },
+        {
+          "elementId": "req-phish",
+          "x": 520,
+          "y": 690
+        },
+        {
+          "elementId": "req-jit",
+          "x": 760,
+          "y": 690
+        },
+        {
+          "elementId": "req-review",
+          "x": 1000,
+          "y": 690
+        },
+        {
+          "elementId": "req-offboard",
+          "x": 1240,
+          "y": 690
+        },
+        {
+          "elementId": "req-b2b",
+          "x": 40,
+          "y": 820
+        },
+        {
+          "elementId": "req-logout",
+          "x": 280,
+          "y": 820
+        },
+        {
+          "elementId": "req-pdp",
+          "x": 520,
+          "y": 820
+        },
+        {
+          "elementId": "req-pam",
+          "x": 760,
+          "y": 820
+        },
+        {
+          "elementId": "req-authlog",
+          "x": 1000,
+          "y": 820
+        }
+      ],
+      "viewEdges": [
+        {
+          "relationId": "rel-1"
+        },
+        {
+          "relationId": "rel-2"
+        },
+        {
+          "relationId": "rel-3"
+        },
+        {
+          "relationId": "rel-4"
+        },
+        {
+          "relationId": "rel-5"
+        },
+        {
+          "relationId": "rel-6"
+        },
+        {
+          "relationId": "rel-7"
+        },
+        {
+          "relationId": "rel-8"
+        },
+        {
+          "relationId": "rel-9"
+        },
+        {
+          "relationId": "rel-10"
+        },
+        {
+          "relationId": "rel-11"
+        },
+        {
+          "relationId": "rel-12"
+        },
+        {
+          "relationId": "rel-13"
+        },
+        {
+          "relationId": "rel-14"
+        },
+        {
+          "relationId": "rel-15"
+        },
+        {
+          "relationId": "rel-16"
+        },
+        {
+          "relationId": "rel-17"
+        },
+        {
+          "relationId": "rel-18"
+        },
+        {
+          "relationId": "rel-19"
+        },
+        {
+          "relationId": "rel-20"
+        },
+        {
+          "relationId": "rel-21"
+        },
+        {
+          "relationId": "rel-22"
+        },
+        {
+          "relationId": "rel-23"
+        },
+        {
+          "relationId": "rel-24"
+        }
+      ]
+    },
+    {
+      "id": "solution",
+      "name": "Типовое решение",
+      "viewNodes": [
+        {
+          "elementId": "role-iam",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "elementId": "role-own",
+          "x": 280,
+          "y": 40
+        },
+        {
+          "elementId": "proc-iga",
+          "x": 40,
+          "y": 170
+        },
+        {
+          "elementId": "svc-iam",
+          "x": 280,
+          "y": 170
+        },
+        {
+          "elementId": "app-idp",
+          "x": 40,
+          "y": 300
+        },
+        {
+          "elementId": "app-pdp",
+          "x": 280,
+          "y": 300
+        },
+        {
+          "elementId": "app-pam",
+          "x": 520,
+          "y": 300
+        },
+        {
+          "elementId": "do-roles",
+          "x": 40,
+          "y": 430
+        },
+        {
+          "elementId": "req-oidc",
+          "x": 40,
+          "y": 560
+        },
+        {
+          "elementId": "req-mfa",
+          "x": 280,
+          "y": 560
+        },
+        {
+          "elementId": "req-phish",
+          "x": 520,
+          "y": 560
+        },
+        {
+          "elementId": "req-jit",
+          "x": 760,
+          "y": 560
+        },
+        {
+          "elementId": "req-review",
+          "x": 1000,
+          "y": 560
+        },
+        {
+          "elementId": "req-offboard",
+          "x": 1240,
+          "y": 560
+        },
+        {
+          "elementId": "req-b2b",
+          "x": 40,
+          "y": 690
+        },
+        {
+          "elementId": "req-logout",
+          "x": 280,
+          "y": 690
+        },
+        {
+          "elementId": "req-pdp",
+          "x": 520,
+          "y": 690
+        },
+        {
+          "elementId": "req-pam",
+          "x": 760,
+          "y": 690
+        },
+        {
+          "elementId": "req-authlog",
+          "x": 1000,
+          "y": 690
+        }
+      ],
+      "viewEdges": [
+        {
+          "relationId": "rel-25"
+        },
+        {
+          "relationId": "rel-26"
+        },
+        {
+          "relationId": "rel-27"
+        },
+        {
+          "relationId": "rel-28"
+        },
+        {
+          "relationId": "rel-29"
+        },
+        {
+          "relationId": "rel-30"
+        },
+        {
+          "relationId": "rel-31"
+        },
+        {
+          "relationId": "rel-32"
+        },
+        {
+          "relationId": "rel-33"
+        },
+        {
+          "relationId": "rel-34"
+        },
+        {
+          "relationId": "rel-35"
+        },
+        {
+          "relationId": "rel-36"
+        },
+        {
+          "relationId": "rel-37"
+        },
+        {
+          "relationId": "rel-38"
+        },
+        {
+          "relationId": "rel-39"
+        },
+        {
+          "relationId": "rel-40"
+        },
+        {
+          "relationId": "rel-41"
+        },
+        {
+          "relationId": "rel-42"
+        }
+      ]
+    },
+    {
+      "id": "groupings",
+      "name": "Группировки и требования",
+      "viewNodes": [
+        {
+          "elementId": "grp-human-facing-apps",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "elementId": "grp-privileged-systems",
+          "x": 280,
+          "y": 40
+        },
+        {
+          "elementId": "sys-admin-ui",
+          "x": 40,
+          "y": 170
+        },
+        {
+          "elementId": "sys-prod-console",
+          "x": 280,
+          "y": 170
+        },
+        {
+          "elementId": "req-oidc",
+          "x": 40,
+          "y": 300
+        },
+        {
+          "elementId": "req-mfa",
+          "x": 280,
+          "y": 300
+        },
+        {
+          "elementId": "req-t-iam-022",
+          "x": 520,
+          "y": 300
+        },
+        {
+          "elementId": "req-authlog",
+          "x": 760,
+          "y": 300
+        },
+        {
+          "elementId": "req-t-iam-010",
+          "x": 1000,
+          "y": 300
+        },
+        {
+          "elementId": "req-jit",
+          "x": 1240,
+          "y": 300
+        },
+        {
+          "elementId": "req-phish",
+          "x": 1480,
+          "y": 300
+        },
+        {
+          "elementId": "req-pam",
+          "x": 1720,
+          "y": 300
+        }
+      ],
+      "viewEdges": [
+        {
+          "relationId": "rel-43"
+        },
+        {
+          "relationId": "rel-44"
+        },
+        {
+          "relationId": "rel-45"
+        },
+        {
+          "relationId": "rel-46"
+        },
+        {
+          "relationId": "rel-47"
+        },
+        {
+          "relationId": "rel-48"
+        },
+        {
+          "relationId": "rel-49"
+        },
+        {
+          "relationId": "rel-50"
+        }
+      ]
+    },
+    {
+      "id": "roadmap",
+      "name": "Дорожная карта",
+      "viewNodes": [
+        {
+          "elementId": "pl-0",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "elementId": "pl-1",
+          "x": 280,
+          "y": 40
+        },
+        {
+          "elementId": "pl-2",
+          "x": 520,
+          "y": 40
+        },
+        {
+          "elementId": "pl-3",
+          "x": 760,
+          "y": 40
+        },
+        {
+          "elementId": "asm-gap-1",
+          "x": 40,
+          "y": 170
+        },
+        {
+          "elementId": "asm-gap-2",
+          "x": 280,
+          "y": 170
+        },
+        {
+          "elementId": "asm-gap-3",
+          "x": 520,
+          "y": 170
+        },
+        {
+          "elementId": "wp-1",
+          "x": 40,
+          "y": 300
+        },
+        {
+          "elementId": "wp-2",
+          "x": 280,
+          "y": 300
+        },
+        {
+          "elementId": "wp-3",
+          "x": 520,
+          "y": 300
+        },
+        {
+          "elementId": "dl-1",
+          "x": 40,
+          "y": 430
+        },
+        {
+          "elementId": "dl-2",
+          "x": 280,
+          "y": 430
+        },
+        {
+          "elementId": "dl-3",
+          "x": 520,
+          "y": 430
+        }
+      ],
+      "viewEdges": [
+        {
+          "relationId": "rel-51"
+        },
+        {
+          "relationId": "rel-52"
+        },
+        {
+          "relationId": "rel-53"
+        },
+        {
+          "relationId": "rel-54"
+        },
+        {
+          "relationId": "rel-55"
+        },
+        {
+          "relationId": "rel-56"
+        },
+        {
+          "relationId": "rel-57"
+        },
+        {
+          "relationId": "rel-58"
+        },
+        {
+          "relationId": "rel-59"
+        },
+        {
+          "relationId": "rel-60"
+        },
+        {
+          "relationId": "rel-61"
+        },
+        {
+          "relationId": "rel-62"
+        }
+      ]
+    }
+  ]
+}

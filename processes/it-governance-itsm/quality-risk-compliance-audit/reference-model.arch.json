@@ -1,0 +1,1000 @@
+{
+  "$schema": "https://mess.systems/schemas/linked-workspace/archjson/1.json",
+  "name": "M-GRC-AUDIT Качество, риски ИТ, соответствие и аудит: типовое решение",
+  "elements": [
+    {
+      "id": "stk-audit",
+      "type": "STAKEHOLDER",
+      "name": "Внутренний и внешний аудит"
+    },
+    {
+      "id": "stk-legal",
+      "type": "STAKEHOLDER",
+      "name": "Комплаенс и юристы"
+    },
+    {
+      "id": "stk-exec",
+      "type": "STAKEHOLDER",
+      "name": "Руководство"
+    },
+    {
+      "id": "drv-reg",
+      "type": "DRIVER",
+      "name": "Рост регуляторных и договорных проверок"
+    },
+    {
+      "id": "drv-manual-ev",
+      "type": "DRIVER",
+      "name": "Сбор доказательств к аудиту занимает недели ручной работы"
+    },
+    {
+      "id": "drv-blind",
+      "type": "DRIVER",
+      "name": "Риски ИТ и дефекты качества выявляются после сбоев"
+    },
+    {
+      "id": "asm-grc",
+      "type": "ASSESSMENT",
+      "name": "Охват контролей и готовность к проверкам"
+    },
+    {
+      "id": "goal-risk",
+      "type": "GOAL",
+      "name": "Риски ИТ оцениваются, принимаются или снижаются осознанно"
+    },
+    {
+      "id": "goal-ctrl",
+      "type": "GOAL",
+      "name": "Внутренний контроль встроен в регулярные процессы"
+    },
+    {
+      "id": "goal-ci",
+      "type": "GOAL",
+      "name": "Отклонения качества и аудита порождают цикл улучшений"
+    },
+    {
+      "id": "out-ev",
+      "type": "OUTCOME",
+      "name": "Готовность доказательной базы"
+    },
+    {
+      "id": "out-findings",
+      "type": "OUTCOME",
+      "name": "Закрытие предписаний аудита"
+    },
+    {
+      "id": "prn-evidence",
+      "type": "PRINCIPLE",
+      "name": "Контроль считается работающим только при наличии проверяемых свидетельств"
+    },
+    {
+      "id": "prn-lines",
+      "type": "PRINCIPLE",
+      "name": "Исполнитель контролей и независимый проверяющий разделены"
+    },
+    {
+      "id": "req-quality",
+      "type": "REQUIREMENT",
+      "name": "Метрики качества и цикл улучшений",
+      "properties": {
+        "requirementId": "T-GOV-010"
+      }
+    },
+    {
+      "id": "req-risk",
+      "type": "REQUIREMENT",
+      "name": "Реестр рисков ИТ и аппетит к риску",
+      "properties": {
+        "requirementId": "T-GOV-011"
+      }
+    },
+    {
+      "id": "req-ctrl",
+      "type": "REQUIREMENT",
+      "name": "Матрица контролей и внешнего соответствия",
+      "properties": {
+        "requirementId": "T-GOV-012"
+      }
+    },
+    {
+      "id": "req-audit-plan",
+      "type": "REQUIREMENT",
+      "name": "Независимые проверки и закрытие замечаний",
+      "properties": {
+        "requirementId": "T-GOV-013"
+      }
+    },
+    {
+      "id": "req-audit-log",
+      "type": "REQUIREMENT",
+      "name": "Журнал аудита действий",
+      "properties": {
+        "requirementId": "T-GOV-001"
+      }
+    },
+    {
+      "id": "req-retention",
+      "type": "REQUIREMENT",
+      "name": "Сроки хранения данных и свидетельств",
+      "properties": {
+        "requirementId": "T-GOV-002"
+      }
+    },
+    {
+      "id": "role-risk",
+      "type": "ROLE",
+      "name": "Менеджер рисков и комплаенса"
+    },
+    {
+      "id": "role-auditor",
+      "type": "ROLE",
+      "name": "Независимый аудитор"
+    },
+    {
+      "id": "proc-risk",
+      "type": "PROCESS",
+      "name": "Управление рисками и качеством"
+    },
+    {
+      "id": "proc-comp",
+      "type": "PROCESS",
+      "name": "Внутренний контроль и аудит"
+    },
+    {
+      "id": "app-grc",
+      "type": "APPLICATION_COMPONENT",
+      "name": "Платформа GRC"
+    },
+    {
+      "id": "app-ev",
+      "type": "APPLICATION_COMPONENT",
+      "name": "Хранилище свидетельств"
+    },
+    {
+      "id": "do-risks",
+      "type": "DATA_OBJECT",
+      "name": "Реестр рисков и улучшений"
+    },
+    {
+      "id": "do-controls",
+      "type": "DATA_OBJECT",
+      "name": "Матрица контролей и отчёты аудита"
+    },
+    {
+      "id": "svc-grc",
+      "type": "SERVICE",
+      "name": "Сервис подтверждения соответствия"
+    },
+    {
+      "id": "sys-fin-core",
+      "type": "APPLICATION_COMPONENT",
+      "name": "Учётная система"
+    },
+    {
+      "id": "grp-regulated-systems",
+      "type": "GROUPING",
+      "name": "Регулируемые системы",
+      "properties": {
+        "groupingId": "regulated-systems"
+      },
+      "memberIds": [
+        "sys-fin-core"
+      ]
+    },
+    {
+      "id": "pl-0",
+      "type": "PLATEAU",
+      "name": "PL-0 «Реактивный комплаенс»"
+    },
+    {
+      "id": "asm-gap-1",
+      "type": "ASSESSMENT",
+      "name": "ASM-1: нет реестра рисков и матрицы контролей"
+    },
+    {
+      "id": "wp-1",
+      "type": "WORK_PACKAGE",
+      "name": "WP-1 Реестр рисков и матрица норм"
+    },
+    {
+      "id": "dl-1",
+      "type": "DELIVERABLE",
+      "name": "DL-1 Базовые реестры рисков и контролей"
+    },
+    {
+      "id": "pl-1",
+      "type": "PLATEAU",
+      "name": "PL-1 «Описанные контроли»"
+    },
+    {
+      "id": "asm-gap-2",
+      "type": "ASSESSMENT",
+      "name": "ASM-2: доказательства не собираются регулярно"
+    },
+    {
+      "id": "wp-2",
+      "type": "WORK_PACKAGE",
+      "name": "WP-2 Хранилище свидетельств и графики"
+    },
+    {
+      "id": "dl-2",
+      "type": "DELIVERABLE",
+      "name": "DL-2 Защищённое хранилище и график проверок"
+    },
+    {
+      "id": "pl-2",
+      "type": "PLATEAU",
+      "name": "PL-2 «Непрерывный контроль»"
+    },
+    {
+      "id": "asm-gap-3",
+      "type": "ASSESSMENT",
+      "name": "ASM-3: нет автоматической верификации контролей"
+    },
+    {
+      "id": "wp-3",
+      "type": "WORK_PACKAGE",
+      "name": "WP-3 Автоматизация проверок"
+    },
+    {
+      "id": "dl-3",
+      "type": "DELIVERABLE",
+      "name": "DL-3 Непрерывный мониторинг контролей"
+    },
+    {
+      "id": "pl-3",
+      "type": "PLATEAU",
+      "name": "PL-3 «Зрелая уверенность»"
+    }
+  ],
+  "relations": [
+    {
+      "id": "rel-1",
+      "type": "ASSOCIATION",
+      "source": "stk-audit",
+      "target": "drv-reg"
+    },
+    {
+      "id": "rel-2",
+      "type": "ASSOCIATION",
+      "source": "stk-legal",
+      "target": "drv-manual-ev"
+    },
+    {
+      "id": "rel-3",
+      "type": "ASSOCIATION",
+      "source": "stk-exec",
+      "target": "drv-blind"
+    },
+    {
+      "id": "rel-4",
+      "type": "ASSOCIATION",
+      "source": "drv-reg",
+      "target": "asm-grc"
+    },
+    {
+      "id": "rel-5",
+      "type": "ASSOCIATION",
+      "source": "drv-manual-ev",
+      "target": "asm-grc"
+    },
+    {
+      "id": "rel-6",
+      "type": "ASSOCIATION",
+      "source": "drv-blind",
+      "target": "asm-grc"
+    },
+    {
+      "id": "rel-7",
+      "type": "INFLUENCE",
+      "source": "asm-grc",
+      "target": "goal-risk"
+    },
+    {
+      "id": "rel-8",
+      "type": "INFLUENCE",
+      "source": "asm-grc",
+      "target": "goal-ctrl"
+    },
+    {
+      "id": "rel-9",
+      "type": "INFLUENCE",
+      "source": "asm-grc",
+      "target": "goal-ci"
+    },
+    {
+      "id": "rel-10",
+      "type": "REALIZATION",
+      "source": "out-ev",
+      "target": "goal-risk"
+    },
+    {
+      "id": "rel-11",
+      "type": "REALIZATION",
+      "source": "out-findings",
+      "target": "goal-ctrl"
+    },
+    {
+      "id": "rel-12",
+      "type": "INFLUENCE",
+      "source": "prn-evidence",
+      "target": "goal-risk"
+    },
+    {
+      "id": "rel-13",
+      "type": "INFLUENCE",
+      "source": "prn-lines",
+      "target": "goal-ctrl"
+    },
+    {
+      "id": "rel-14",
+      "type": "REALIZATION",
+      "source": "req-quality",
+      "target": "goal-risk"
+    },
+    {
+      "id": "rel-15",
+      "type": "REALIZATION",
+      "source": "req-risk",
+      "target": "goal-ctrl"
+    },
+    {
+      "id": "rel-16",
+      "type": "REALIZATION",
+      "source": "req-ctrl",
+      "target": "goal-ci"
+    },
+    {
+      "id": "rel-17",
+      "type": "REALIZATION",
+      "source": "req-audit-plan",
+      "target": "goal-risk"
+    },
+    {
+      "id": "rel-18",
+      "type": "REALIZATION",
+      "source": "req-audit-log",
+      "target": "goal-ctrl"
+    },
+    {
+      "id": "rel-19",
+      "type": "REALIZATION",
+      "source": "req-retention",
+      "target": "goal-ci"
+    },
+    {
+      "id": "rel-20",
+      "type": "ASSIGNMENT",
+      "source": "role-risk",
+      "target": "proc-risk"
+    },
+    {
+      "id": "rel-21",
+      "type": "ASSIGNMENT",
+      "source": "role-auditor",
+      "target": "proc-comp"
+    },
+    {
+      "id": "rel-22",
+      "type": "REALIZATION",
+      "source": "proc-comp",
+      "target": "svc-grc"
+    },
+    {
+      "id": "rel-23",
+      "type": "SERVING",
+      "source": "app-grc",
+      "target": "proc-risk"
+    },
+    {
+      "id": "rel-24",
+      "type": "SERVING",
+      "source": "app-ev",
+      "target": "proc-comp"
+    },
+    {
+      "id": "rel-25",
+      "type": "ACCESS",
+      "source": "app-grc",
+      "target": "do-risks"
+    },
+    {
+      "id": "rel-26",
+      "type": "ACCESS",
+      "source": "app-ev",
+      "target": "do-controls"
+    },
+    {
+      "id": "rel-27",
+      "type": "REALIZATION",
+      "source": "proc-risk",
+      "target": "req-quality"
+    },
+    {
+      "id": "rel-28",
+      "type": "REALIZATION",
+      "source": "do-risks",
+      "target": "req-risk"
+    },
+    {
+      "id": "rel-29",
+      "type": "REALIZATION",
+      "source": "do-controls",
+      "target": "req-ctrl"
+    },
+    {
+      "id": "rel-30",
+      "type": "REALIZATION",
+      "source": "proc-comp",
+      "target": "req-audit-plan"
+    },
+    {
+      "id": "rel-31",
+      "type": "REALIZATION",
+      "source": "app-ev",
+      "target": "req-audit-log"
+    },
+    {
+      "id": "rel-32",
+      "type": "REALIZATION",
+      "source": "app-ev",
+      "target": "req-retention"
+    },
+    {
+      "id": "rel-33",
+      "type": "AGGREGATION",
+      "source": "grp-regulated-systems",
+      "target": "req-risk",
+      "properties": {
+        "module": "M-GRC-AUDIT"
+      }
+    },
+    {
+      "id": "rel-34",
+      "type": "AGGREGATION",
+      "source": "grp-regulated-systems",
+      "target": "req-ctrl",
+      "properties": {
+        "module": "M-GRC-AUDIT"
+      }
+    },
+    {
+      "id": "rel-35",
+      "type": "AGGREGATION",
+      "source": "grp-regulated-systems",
+      "target": "req-audit-plan",
+      "properties": {
+        "module": "M-GRC-AUDIT"
+      }
+    },
+    {
+      "id": "rel-36",
+      "type": "AGGREGATION",
+      "source": "grp-regulated-systems",
+      "target": "req-retention",
+      "properties": {
+        "module": "M-GRC-AUDIT"
+      }
+    },
+    {
+      "id": "rel-37",
+      "type": "ASSOCIATION",
+      "source": "asm-gap-1",
+      "target": "pl-0"
+    },
+    {
+      "id": "rel-38",
+      "type": "ASSOCIATION",
+      "source": "asm-gap-1",
+      "target": "pl-1"
+    },
+    {
+      "id": "rel-39",
+      "type": "REALIZATION",
+      "source": "wp-1",
+      "target": "dl-1"
+    },
+    {
+      "id": "rel-40",
+      "type": "REALIZATION",
+      "source": "wp-1",
+      "target": "pl-1"
+    },
+    {
+      "id": "rel-41",
+      "type": "ASSOCIATION",
+      "source": "asm-gap-2",
+      "target": "pl-1"
+    },
+    {
+      "id": "rel-42",
+      "type": "ASSOCIATION",
+      "source": "asm-gap-2",
+      "target": "pl-2"
+    },
+    {
+      "id": "rel-43",
+      "type": "REALIZATION",
+      "source": "wp-2",
+      "target": "dl-2"
+    },
+    {
+      "id": "rel-44",
+      "type": "REALIZATION",
+      "source": "wp-2",
+      "target": "pl-2"
+    },
+    {
+      "id": "rel-45",
+      "type": "ASSOCIATION",
+      "source": "asm-gap-3",
+      "target": "pl-2"
+    },
+    {
+      "id": "rel-46",
+      "type": "ASSOCIATION",
+      "source": "asm-gap-3",
+      "target": "pl-3"
+    },
+    {
+      "id": "rel-47",
+      "type": "REALIZATION",
+      "source": "wp-3",
+      "target": "dl-3"
+    },
+    {
+      "id": "rel-48",
+      "type": "REALIZATION",
+      "source": "wp-3",
+      "target": "pl-3"
+    }
+  ],
+  "views": [
+    {
+      "id": "motivation",
+      "name": "Мотивация",
+      "viewNodes": [
+        {
+          "elementId": "stk-audit",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "elementId": "stk-legal",
+          "x": 280,
+          "y": 40
+        },
+        {
+          "elementId": "stk-exec",
+          "x": 520,
+          "y": 40
+        },
+        {
+          "elementId": "drv-reg",
+          "x": 40,
+          "y": 170
+        },
+        {
+          "elementId": "drv-manual-ev",
+          "x": 280,
+          "y": 170
+        },
+        {
+          "elementId": "drv-blind",
+          "x": 520,
+          "y": 170
+        },
+        {
+          "elementId": "asm-grc",
+          "x": 40,
+          "y": 300
+        },
+        {
+          "elementId": "goal-risk",
+          "x": 40,
+          "y": 430
+        },
+        {
+          "elementId": "goal-ctrl",
+          "x": 280,
+          "y": 430
+        },
+        {
+          "elementId": "goal-ci",
+          "x": 520,
+          "y": 430
+        },
+        {
+          "elementId": "out-ev",
+          "x": 40,
+          "y": 560
+        },
+        {
+          "elementId": "out-findings",
+          "x": 280,
+          "y": 560
+        },
+        {
+          "elementId": "prn-evidence",
+          "x": 520,
+          "y": 560
+        },
+        {
+          "elementId": "prn-lines",
+          "x": 760,
+          "y": 560
+        },
+        {
+          "elementId": "req-quality",
+          "x": 40,
+          "y": 690
+        },
+        {
+          "elementId": "req-risk",
+          "x": 280,
+          "y": 690
+        },
+        {
+          "elementId": "req-ctrl",
+          "x": 520,
+          "y": 690
+        },
+        {
+          "elementId": "req-audit-plan",
+          "x": 760,
+          "y": 690
+        },
+        {
+          "elementId": "req-audit-log",
+          "x": 1000,
+          "y": 690
+        },
+        {
+          "elementId": "req-retention",
+          "x": 1240,
+          "y": 690
+        }
+      ],
+      "viewEdges": [
+        {
+          "relationId": "rel-1"
+        },
+        {
+          "relationId": "rel-2"
+        },
+        {
+          "relationId": "rel-3"
+        },
+        {
+          "relationId": "rel-4"
+        },
+        {
+          "relationId": "rel-5"
+        },
+        {
+          "relationId": "rel-6"
+        },
+        {
+          "relationId": "rel-7"
+        },
+        {
+          "relationId": "rel-8"
+        },
+        {
+          "relationId": "rel-9"
+        },
+        {
+          "relationId": "rel-10"
+        },
+        {
+          "relationId": "rel-11"
+        },
+        {
+          "relationId": "rel-12"
+        },
+        {
+          "relationId": "rel-13"
+        },
+        {
+          "relationId": "rel-14"
+        },
+        {
+          "relationId": "rel-15"
+        },
+        {
+          "relationId": "rel-16"
+        },
+        {
+          "relationId": "rel-17"
+        },
+        {
+          "relationId": "rel-18"
+        },
+        {
+          "relationId": "rel-19"
+        }
+      ]
+    },
+    {
+      "id": "solution",
+      "name": "Типовое решение",
+      "viewNodes": [
+        {
+          "elementId": "role-risk",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "elementId": "role-auditor",
+          "x": 280,
+          "y": 40
+        },
+        {
+          "elementId": "proc-risk",
+          "x": 40,
+          "y": 170
+        },
+        {
+          "elementId": "proc-comp",
+          "x": 280,
+          "y": 170
+        },
+        {
+          "elementId": "svc-grc",
+          "x": 520,
+          "y": 170
+        },
+        {
+          "elementId": "app-grc",
+          "x": 40,
+          "y": 300
+        },
+        {
+          "elementId": "app-ev",
+          "x": 280,
+          "y": 300
+        },
+        {
+          "elementId": "do-risks",
+          "x": 40,
+          "y": 430
+        },
+        {
+          "elementId": "do-controls",
+          "x": 280,
+          "y": 430
+        },
+        {
+          "elementId": "req-quality",
+          "x": 40,
+          "y": 560
+        },
+        {
+          "elementId": "req-risk",
+          "x": 280,
+          "y": 560
+        },
+        {
+          "elementId": "req-ctrl",
+          "x": 520,
+          "y": 560
+        },
+        {
+          "elementId": "req-audit-plan",
+          "x": 760,
+          "y": 560
+        },
+        {
+          "elementId": "req-audit-log",
+          "x": 1000,
+          "y": 560
+        },
+        {
+          "elementId": "req-retention",
+          "x": 1240,
+          "y": 560
+        }
+      ],
+      "viewEdges": [
+        {
+          "relationId": "rel-20"
+        },
+        {
+          "relationId": "rel-21"
+        },
+        {
+          "relationId": "rel-22"
+        },
+        {
+          "relationId": "rel-23"
+        },
+        {
+          "relationId": "rel-24"
+        },
+        {
+          "relationId": "rel-25"
+        },
+        {
+          "relationId": "rel-26"
+        },
+        {
+          "relationId": "rel-27"
+        },
+        {
+          "relationId": "rel-28"
+        },
+        {
+          "relationId": "rel-29"
+        },
+        {
+          "relationId": "rel-30"
+        },
+        {
+          "relationId": "rel-31"
+        },
+        {
+          "relationId": "rel-32"
+        }
+      ]
+    },
+    {
+      "id": "groupings",
+      "name": "Группировки и требования",
+      "viewNodes": [
+        {
+          "elementId": "grp-regulated-systems",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "elementId": "sys-fin-core",
+          "x": 40,
+          "y": 170
+        },
+        {
+          "elementId": "req-risk",
+          "x": 40,
+          "y": 300
+        },
+        {
+          "elementId": "req-ctrl",
+          "x": 280,
+          "y": 300
+        },
+        {
+          "elementId": "req-audit-plan",
+          "x": 520,
+          "y": 300
+        },
+        {
+          "elementId": "req-retention",
+          "x": 760,
+          "y": 300
+        }
+      ],
+      "viewEdges": [
+        {
+          "relationId": "rel-33"
+        },
+        {
+          "relationId": "rel-34"
+        },
+        {
+          "relationId": "rel-35"
+        },
+        {
+          "relationId": "rel-36"
+        }
+      ]
+    },
+    {
+      "id": "roadmap",
+      "name": "Дорожная карта",
+      "viewNodes": [
+        {
+          "elementId": "pl-0",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "elementId": "pl-1",
+          "x": 280,
+          "y": 40
+        },
+        {
+          "elementId": "pl-2",
+          "x": 520,
+          "y": 40
+        },
+        {
+          "elementId": "pl-3",
+          "x": 760,
+          "y": 40
+        },
+        {
+          "elementId": "asm-gap-1",
+          "x": 40,
+          "y": 170
+        },
+        {
+          "elementId": "asm-gap-2",
+          "x": 280,
+          "y": 170
+        },
+        {
+          "elementId": "asm-gap-3",
+          "x": 520,
+          "y": 170
+        },
+        {
+          "elementId": "wp-1",
+          "x": 40,
+          "y": 300
+        },
+        {
+          "elementId": "wp-2",
+          "x": 280,
+          "y": 300
+        },
+        {
+          "elementId": "wp-3",
+          "x": 520,
+          "y": 300
+        },
+        {
+          "elementId": "dl-1",
+          "x": 40,
+          "y": 430
+        },
+        {
+          "elementId": "dl-2",
+          "x": 280,
+          "y": 430
+        },
+        {
+          "elementId": "dl-3",
+          "x": 520,
+          "y": 430
+        }
+      ],
+      "viewEdges": [
+        {
+          "relationId": "rel-37"
+        },
+        {
+          "relationId": "rel-38"
+        },
+        {
+          "relationId": "rel-39"
+        },
+        {
+          "relationId": "rel-40"
+        },
+        {
+          "relationId": "rel-41"
+        },
+        {
+          "relationId": "rel-42"
+        },
+        {
+          "relationId": "rel-43"
+        },
+        {
+          "relationId": "rel-44"
+        },
+        {
+          "relationId": "rel-45"
+        },
+        {
+          "relationId": "rel-46"
+        },
+        {
+          "relationId": "rel-47"
+        },
+        {
+          "relationId": "rel-48"
+        }
+      ]
+    }
+  ]
+}

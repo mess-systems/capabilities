@@ -1,0 +1,76 @@
+# Манифест модуля M-GRC-AUDIT «Качество, риски ИТ, соответствие и аудит».
+# Требования описаны в requirements/T-<DOM>-NNN.md в формате каталога mess-systems/requirements.
+# Режимы принятия те же, что в adoption.yaml репозитория requirements: inherit, refine, waive.
+
+id: M-GRC-AUDIT
+title: 'Качество, риски ИТ, соответствие и аудит'
+domain: it-governance-itsm
+metamodel: archimate-4
+status: draft
+owner: role-grc-manager
+
+requirements:
+  catalog: https://github.com/mess-systems/requirements
+  release: 0.1.0
+  reused:
+    - {id: T-GOV-001, title: Журнал аудита действий пользователей и агентов, stage: 1}
+    - {id: T-GOV-002, title: Сроки хранения всех видов данных, stage: 2}
+  new:
+    - {id: T-GOV-010, file: requirements/T-GOV-010.md, stage: 2}
+    - {id: T-GOV-011, file: requirements/T-GOV-011.md, stage: 1}
+    - {id: T-GOV-012, file: requirements/T-GOV-012.md, stage: 1}
+    - {id: T-GOV-013, file: requirements/T-GOV-013.md, stage: 2}
+
+proposed_set:
+  id: grc-audit-baseline
+  kind: set
+  title: 'Качество, риски ИТ, соответствие и аудит'
+  items: [T-GOV-001, T-GOV-002, T-GOV-010, T-GOV-011, T-GOV-012, T-GOV-013]
+
+motivation:
+  stakeholders: [stk-audit, stk-legal, stk-exec]
+  drivers: [drv-reg, drv-manual-ev, drv-blind]
+  goals: [goal-risk, goal-ctrl, goal-ci]
+  requirement_links:
+    req-quality: T-GOV-010
+    req-risk: T-GOV-011
+    req-ctrl: T-GOV-012
+    req-audit-plan: T-GOV-013
+    req-audit-log: T-GOV-001
+    req-retention: T-GOV-002
+
+groupings:
+  - id: regulated-systems
+    title: Регулируемые системы
+    membership: 'системы, подпадающие под требования законов и внешнего аудита'
+    attach:
+      - {id: T-GOV-011, mode: inherit}
+      - {id: T-GOV-012, mode: inherit}
+      - {id: T-GOV-013, mode: inherit}
+      - {id: T-GOV-002, mode: inherit}
+
+inheritance_rules:
+  - Требование привязывается к группировке связью Aggregation от группировки к Requirement.
+  - Вложенная группировка наследует требования родительской; циклы запрещены.
+  - Элемент в нескольких группировках получает объединение требований без дублей.
+  - Действующие требования вычисляются, в элемент не копируются; для каждого видно источник (группировка и модуль).
+  - Исключение или уточнение задаётся только через adoption.yaml проекта (waive с причиной, владельцем и сроком пересмотра; refine со ссылкой by).
+  - Изменение членства или привязки, предложенное агентом, применяется только после принятия proposal человеком.
+
+standards:
+  - {standard: COBIT 7, ids: [EDM03, APO11, APO12, DSS06, MEA01, MEA02, MEA03, MEA04]}
+  - {standard: ITIL (Version 5) / ITIL 4, ids: [Risk management, Measurement and reporting, Continual improvement]}
+  - {standard: NIST CSF 2.0, ids: [GV.RM, ID.IM]}
+
+mappings:
+  - framework: COBIT 7
+    url: https://www.isaca.org/resources/cobit
+    ids: [EDM03, APO11, APO12, DSS06, MEA01, MEA02, MEA03, MEA04]
+  - framework: ITIL (Version 5) / ITIL 4
+    url: https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154
+    ids: [Risk management, Measurement and reporting, Continual improvement]
+  - framework: NIST CSF 2.0
+    url: https://www.nist.gov/cyberframework
+    ids: [GV.RM, ID.IM]
+
+reference_model: reference-model.arch.json

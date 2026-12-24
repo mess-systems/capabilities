@@ -1,0 +1,73 @@
+# Манифест модуля M-CHG-REL «Управление изменениями и релизами».
+# Требования описаны в requirements/T-<DOM>-NNN.md в формате каталога mess-systems/requirements.
+# Режимы принятия те же, что в adoption.yaml репозитория requirements: inherit, refine, waive.
+
+id: M-CHG-REL
+title: Управление изменениями и релизами
+domain: infra-platform-delivery
+metamodel: archimate-4
+status: draft
+owner: role-change-manager
+
+requirements:
+  catalog: https://github.com/mess-systems/requirements
+  release: 0.1.0
+  reused:
+    - {id: T-GOV-001, title: Журнал аудита действий пользователей и агентов, stage: 1}
+  new:
+    - {id: T-ITSM-011, file: requirements/T-ITSM-011.md, stage: 1}
+    - {id: T-ITSM-012, file: requirements/T-ITSM-012.md, stage: 1}
+    - {id: T-ITSM-013, file: requirements/T-ITSM-013.md, stage: 2}
+    - {id: T-ITSM-014, file: requirements/T-ITSM-014.md, stage: 2}
+
+proposed_set:
+  id: change-release-baseline
+  kind: set
+  title: Управление изменениями и релизами
+  items: [T-GOV-001, T-ITSM-011, T-ITSM-012, T-ITSM-013, T-ITSM-014]
+
+motivation:
+  stakeholders: [stk-cm, stk-dev, stk-ops]
+  drivers: [drv-cab, drv-unplan]
+  goals: [goal-risk, goal-accept]
+  requirement_links:
+    req-class: T-ITSM-011
+    req-rollback: T-ITSM-012
+    req-rel: T-ITSM-013
+    req-val: T-ITSM-014
+    req-audit: T-GOV-001
+
+groupings:
+  - id: production-releases
+    title: Продуктивные релизы и изменения
+    membership: 'все изменения, попадающие в промышленную среду'
+    attach:
+      - {id: T-ITSM-011, mode: inherit}
+      - {id: T-ITSM-012, mode: inherit}
+      - {id: T-ITSM-014, mode: inherit}
+
+inheritance_rules:
+  - Требование привязывается к группировке связью Aggregation от группировки к Requirement.
+  - Вложенная группировка наследует требования родительской; циклы запрещены.
+  - Элемент в нескольких группировках получает объединение требований без дублей.
+  - Действующие требования вычисляются, в элемент не копируются; для каждого видно источник (группировка и модуль).
+  - Исключение или уточнение задаётся только через adoption.yaml проекта (waive с причиной, владельцем и сроком пересмотра; refine со ссылкой by).
+  - Изменение членства или привязки, предложенное агентом, применяется только после принятия proposal человеком.
+
+standards:
+  - {standard: COBIT 7, ids: [BAI06, BAI07]}
+  - {standard: ITIL (Version 5) / ITIL 4, ids: [Change enablement, Release management, Service validation and testing]}
+  - {standard: DORA, ids: [Streamlining change approval]}
+
+mappings:
+  - framework: COBIT 7
+    url: https://www.isaca.org/resources/cobit
+    ids: [BAI06, BAI07]
+  - framework: ITIL (Version 5) / ITIL 4
+    url: https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154
+    ids: [Change enablement, Release management, Service validation and testing]
+  - framework: DORA
+    url: https://dora.dev/capabilities/
+    ids: [Streamlining change approval]
+
+reference_model: reference-model.arch.json
